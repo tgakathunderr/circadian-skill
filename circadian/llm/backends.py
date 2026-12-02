@@ -39,11 +39,13 @@ class OpenAICompatible(LLM):
     """Any server speaking the OpenAI chat and embeddings API (vLLM, llama.cpp, LM Studio, OpenAI)."""
 
     def __init__(self, model: str, base_url: str, api_key_env: str = "OPENAI_API_KEY",
-                 embed_model: str | None = None):
+                 embed_model: str | None = None, extra: dict | None = None, reasoning_budget: int = 0):
         self.model = model
         self.embed_model = embed_model
         self.base_url = base_url.rstrip("/")
         self.api_key_env = api_key_env
+        self.extra = extra or {}                      # provider-specific request fields
+        self.reasoning_budget = reasoning_budget      # extra tokens for models that think first
         self.name = f"openai:{model}"
 
     def _headers(self) -> dict:
@@ -54,11 +56,11 @@ class OpenAICompatible(LLM):
         messages = ([{"role": "system", "content": system}] if system else []) + \
                    [{"role": "user", "content": prompt}]
         payload = {"model": self.model, "messages": messages, "temperature": temperature,
-                   "max_tokens": max_tokens}
+                   "max_tokens": max_tokens + self.reasoning_budget, **self.extra}
         if stop:
             payload["stop"] = stop
         reply = post_json(f"{self.base_url}/chat/completions", payload, self._headers())
-        return reply["choices"][0]["message"]["content"]
+        return reply["choices"][0]["message"].get("content") or ""
 
     def embed(self, texts):
         if not self.embed_model:
@@ -135,7 +137,10 @@ def make_llm(spec: str, embed_model: str | None = None) -> LLM:
         model, _, url = rest.partition("@")
         return OpenAICompatible(model, url or "https://api.openai.com/v1", embed_model=embed_model)
     if kind == "groq":
-        llm = OpenAICompatible(rest, "https://api.groq.com/openai/v1", api_key_env="GROQ_API_KEY")
+        thinks = rest.startswith("openai/gpt-oss")
+        llm = OpenAICompatible(rest, "https://api.groq.com/openai/v1", api_key_env="GROQ_API_KEY",
+                               extra={"reasoning_effort": "low"} if thinks else None,
+                               reasoning_budget=2000 if thinks else 0)
         llm.name = f"groq:{rest}"
         return llm
     raise ValueError(f"unknown backend {kind!r} in {spec!r}")
