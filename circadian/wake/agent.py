@@ -9,11 +9,13 @@ from dataclasses import dataclass
 
 from ..journal import Attempt, Experience
 from ..llm import LLM, LLMError, extract_code
+from ..llm.base import submission
 from ..store import CapabilityStore
 from ..worlds import Task, World
 
 SYSTEM = ("You are a careful Python programmer. Write a function `solve` that uses the qk library. "
-          "Reply with one ```python code block holding the complete solution, imports included.")
+          "Reply with one ```python code block holding the complete solution, imports included. "
+          "Do not include example usage or tests.")
 
 
 @dataclass
@@ -60,7 +62,7 @@ class WakeAgent:
                                           else self.config.temperature)
             except LLMError as err:
                 reply = f"# model error: {err}"
-            codes.append(extract_code(reply))
+            codes.append(submission(extract_code(reply)))
         return codes
 
     def solve(self, task: Task, day: int = 0, imagined: bool = False) -> Experience:

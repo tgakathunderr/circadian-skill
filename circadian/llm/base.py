@@ -59,3 +59,22 @@ def extract_code(text: str) -> str:
     if blocks:
         return blocks[-1].strip() + "\n"
     return text.strip() + "\n"
+
+
+def submission(code: str) -> str:
+    """Keep what a submitted solution consists of: imports, functions, classes and constants.
+
+    Small models often append "example usage" that runs at import time; a real submission would not
+    include it. Code that does not parse is returned unchanged so its error is reported.
+    """
+    import ast
+
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return code
+    keep = (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.ClassDef, ast.Assign, ast.AnnAssign)
+    body = [node for node in tree.body if isinstance(node, keep)]
+    if len(body) == len(tree.body):
+        return code
+    return ast.unparse(ast.Module(body=body, type_ignores=[])) + "\n"

@@ -83,6 +83,25 @@ json.dump(out, open("dream.json", "w", encoding="utf-8"))
 """
 
 
+def _clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[: limit - 5] + " ...]"
+
+
+def _difference(want, got) -> str:
+    """A short description of how a result differs, as a test runner would report it."""
+    if harness.same(got, want):
+        return ""
+    if isinstance(want, list) and isinstance(got, list):
+        if len(want) != len(got):
+            return f"expected {len(want)} items, got {len(got)}"
+        for i, (w, g) in enumerate(zip(want, got)):
+            if not harness.same(g, w):
+                return f"item {i} differs: expected {_clip(repr(w), 120)}, got {_clip(repr(g), 120)}"
+    if type(want) is not type(got) and not (isinstance(want, (int, float)) and isinstance(got, (int, float))):
+        return f"expected a {type(want).__name__}, got a {type(got).__name__}"
+    return ""
+
+
 def _jsonable(value):
     return json.loads(json.dumps(value))
 
@@ -211,9 +230,16 @@ class QuirkLib(World):
         return Outcome(all(right), sum(right) / len(right), right[visible], feedback, error)
 
     def _feedback(self, task: Task, got, error, note: str = "") -> str:
-        lines = ["Example:", show_input(task.cases[task.visible_case]),
-                 f"expected: {task.expected[task.visible_case]!r}"]
-        lines.append(f"error: {error}" if error else f"got:      {got!r}")
+        want = task.expected[task.visible_case]
+        lines = ["Example:", _clip(show_input(task.cases[task.visible_case]), 600),
+                 f"expected: {_clip(repr(want), 300)}"]
+        if error:
+            lines.append(f"error: {error}")
+        else:
+            lines.append(f"got:      {_clip(repr(got), 300)}")
+            diff = _difference(want, got)
+            if diff:
+                lines.append(f"difference: {diff}")
         if note:
             lines.append(note)
         return "\n".join(lines)

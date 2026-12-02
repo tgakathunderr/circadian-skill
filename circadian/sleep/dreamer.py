@@ -21,23 +21,43 @@ DREAM_PROMPT = """You are dreaming: inventing new practice problems for a progra
 {focus}
 {reference}
 {raw_kinds}
-Write {n} NEW problems. {variation}
-Each problem is its own ```python block that defines exactly:
+Write {n} NEW problem(s). {variation}
+Write each problem as one ```python block that defines exactly these four things:
+PROMPT (what to compute, naming each argument in backticks with its qk type), KINDS (the input kind
+of each argument of solve, in order), make_case(rng) (returns a dict from each argument to raw JSON
+data, varied so different cases have different answers) and reference(...) (the correct answer,
+computed from the raw data in plain Python, without qk).
 
-PROMPT = "..."          # what to compute, in terms of the data; name each argument in backticks with its qk type
-KINDS = {{"arg": "Table"}}  # the input kind of each argument of solve, in order
-def make_case(rng):      # rng is a random.Random; return a dict from each argument to raw JSON data
-    ...
-def reference(**raw):    # the correct answer, computed from the raw data in plain Python, without qk
-    ...
-
-Make make_case produce varied data, so different cases have different answers."""
+This example only shows the format; your problem must be about the situation described above.
+```python
+PROMPT = "`registry` is a qk.Registry mapping tool names to their weight in grams, and `names` a list of tool names. Return the names whose weight is above `limit`, in order, ignoring unknown names."
+KINDS = {{"registry": "Registry", "names": "raw", "limit": "raw"}}
+def make_case(rng):
+    tools = ["saw", "drill", "file", "plane", "rasp", "awl"]
+    registry = {{t: rng.randint(50, 900) for t in tools if rng.random() < 0.7}}
+    return {{"registry": registry, "names": rng.sample(tools, 4), "limit": rng.randint(100, 600)}}
+def reference(registry, names, limit):
+    return [n for n in names if n in registry and registry[n] > limit]
+```"""
 
 THEMATIC = ("Keep the same underlying difficulty, but put it in a different situation: other subject "
             "matter, names, fields and details. Make some easier and some harder than what happened.")
 RANDOM = "Make them about any use of qk at all; vary the subject matter."
 
 _BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
+_PROMPT_LINE = re.compile(r"^PROMPT\s*=", re.MULTILINE)
+
+
+def split_problems(reply: str) -> list[str]:
+    """Join every code block, then cut at each top-level ``PROMPT =``: small models often spread one
+    problem over several blocks, or put several problems in one."""
+    code = "\n".join(_BLOCK.findall(reply)) or reply
+    starts = [m.start() for m in _PROMPT_LINE.finditer(code)]
+    if not starts:
+        return []
+    header = code[: starts[0]]                      # imports written before the first problem
+    ends = starts[1:] + [len(code)]
+    return [header + code[s:e] for s, e in zip(starts, ends)]
 
 
 def focus_text(theme: Theme) -> str:
@@ -49,7 +69,7 @@ def focus_text(theme: Theme) -> str:
 
 
 class Dreamer:
-    def __init__(self, llm: LLM, world: World, per_call: int = 2, temperature: float = 0.9):
+    def __init__(self, llm: LLM, world: World, per_call: int = 1, temperature: float = 0.9):
         self.llm = llm
         self.world = world
         self.per_call = per_call
@@ -58,7 +78,7 @@ class Dreamer:
 
     def _compile_all(self, reply: str, prefix: str, seed: int, meta: dict, avoid: list) -> list[Task]:
         tasks = []
-        for j, source in enumerate(_BLOCK.findall(reply)):
+        for j, source in enumerate(split_problems(reply)):
             task = self.world.compile_dream(source, f"{prefix}-{j}", seed + j, meta)
             if isinstance(task, str):
                 self.rejected.append(task)
