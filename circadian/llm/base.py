@@ -35,19 +35,58 @@ class LLM(ABC):
         raise LLMError(f"{self.name} has no embedding endpoint; configure a separate embedder")
 
 
-def post_json(url: str, payload: dict, headers: dict | None = None, timeout: float = 600.0) -> dict:
-    """POST ``payload`` as JSON and return the decoded reply, raising ``LLMError`` on failure."""
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def post_json(url: str, payload: dict, headers: dict | None = None, timeout: float = 600.0,
+              retries: int = 8) -> dict:
+    """POST ``payload`` as JSON and return the decoded reply, raising ``LLMError`` on failure.
+
+    Rate limits and server errors are retried with backoff, honouring ``Retry-After`` when given.
+    """
+    import time
+
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(url, data=data, method="POST",
-                                     headers={"Content-Type": "application/json", **(headers or {})})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as reply:
-            return json.loads(reply.read().decode("utf-8"))
-    except urllib.error.HTTPError as err:
-        body = err.read().decode("utf-8", "replace")[:500]
-        raise LLMError(f"HTTP {err.code} from {url}: {body}") from err
-    except (urllib.error.URLError, TimeoutError) as err:
-        raise LLMError(f"cannot reach {url}: {err}") from err
+                                     headers={"Content-Type": "application/json",
+                                              "User-Agent": "circadian/0.1", **(headers or {})})
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as reply:
+                return json.loads(reply.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            body = err.read().decode("utf-8", "replace")[:500]
+            if err.code in RETRY_CODES and attempt < retries:
+                wait = err.headers.get("Retry-After")
+                try:
+                    delay = float(wait) if wait else 2.0 * 2 ** attempt
+                except ValueError:
+                    delay = 2.0 * 2 ** attempt
+                time.sleep(min(delay, 120.0))
+                continue
+            raise LLMError(f"HTTP {err.code} from {url}: {body}") from err
+        except (urllib.error.URLError, TimeoutError) as err:
+            if attempt < retries:
+                time.sleep(min(2.0 * 2 ** attempt, 60.0))
+                continue
+            raise LLMError(f"cannot reach {url}: {err}") from err
+    raise LLMError(f"gave up on {url}")
+
+
+def load_env_file(path: str = ".env") -> None:
+    """Read KEY=value lines from a local, git-ignored file into the environment (existing values win)."""
+    import os
+    from pathlib import Path
+
+    file = Path(path)
+    if not file.exists():
+        return
+    for line in file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 _FENCE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)

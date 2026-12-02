@@ -7,3 +7,4 @@ dist/
 .venv/
 reports/runs/
 *_log.txt
+.env

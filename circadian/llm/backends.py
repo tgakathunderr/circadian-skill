@@ -134,4 +134,8 @@ def make_llm(spec: str, embed_model: str | None = None) -> LLM:
     if kind == "openai":
         model, _, url = rest.partition("@")
         return OpenAICompatible(model, url or "https://api.openai.com/v1", embed_model=embed_model)
+    if kind == "groq":
+        llm = OpenAICompatible(rest, "https://api.groq.com/openai/v1", api_key_env="GROQ_API_KEY")
+        llm.name = f"groq:{rest}"
+        return llm
     raise ValueError(f"unknown backend {kind!r} in {spec!r}")

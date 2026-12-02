@@ -17,6 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from circadian.llm import make_llm
+from circadian.llm.base import load_env_file
 from circadian.sleep.night import SleepConfig
 from circadian.wake.agent import AgentConfig
 from circadian.worlds.quirklib import QuirkLib
@@ -45,6 +46,7 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
 
+    load_env_file()
     llm = make_llm(args.model)
     dreamer = make_llm(args.dreamer) if args.dreamer else None
     world = QuirkLib()
