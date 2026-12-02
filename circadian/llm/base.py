@@ -1,0 +1,61 @@
+"""The one contract every language model must meet to sit inside Circadian.
+
+Circadian never changes a model's weights. It only asks a model for text and, optionally, for
+embeddings, so any model that can do those two things can be the agent's cortex, its dreamer or its
+grader.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.error
+import urllib.request
+from abc import ABC, abstractmethod
+
+import numpy as np
+
+
+class LLMError(RuntimeError):
+    """A backend failed in a way the caller should see."""
+
+
+class LLM(ABC):
+    """A frozen language model."""
+
+    name: str = "llm"
+
+    @abstractmethod
+    def generate(self, prompt: str, *, system: str | None = None, temperature: float = 0.2,
+                 max_tokens: int = 800, stop: list[str] | None = None) -> str:
+        """Return the model's continuation of ``prompt``."""
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        """Return one row per text. Backends without embeddings raise ``LLMError``."""
+        raise LLMError(f"{self.name} has no embedding endpoint; configure a separate embedder")
+
+
+def post_json(url: str, payload: dict, headers: dict | None = None, timeout: float = 600.0) -> dict:
+    """POST ``payload`` as JSON and return the decoded reply, raising ``LLMError`` on failure."""
+    data = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(url, data=data, method="POST",
+                                     headers={"Content-Type": "application/json", **(headers or {})})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as reply:
+            return json.loads(reply.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        body = err.read().decode("utf-8", "replace")[:500]
+        raise LLMError(f"HTTP {err.code} from {url}: {body}") from err
+    except (urllib.error.URLError, TimeoutError) as err:
+        raise LLMError(f"cannot reach {url}: {err}") from err
+
+
+_FENCE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
+
+
+def extract_code(text: str) -> str:
+    """Pull the last fenced Python block out of a model reply, or the reply itself if unfenced."""
+    blocks = _FENCE.findall(text)
+    if blocks:
+        return blocks[-1].strip() + "\n"
+    return text.strip() + "\n"

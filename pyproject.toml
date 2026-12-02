@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circadian"
+version = "0.1.0"
+description = "An agent architecture that gains new capabilities by dreaming, around a frozen language model"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Vihaan Agrawal" }, { name = "UnikAI Lab" }]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["circadian*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
