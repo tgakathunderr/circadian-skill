@@ -50,27 +50,49 @@ def post_json(url: str, payload: dict, headers: dict | None = None, timeout: flo
     request = urllib.request.Request(url, data=data, method="POST",
                                      headers={"Content-Type": "application/json",
                                               "User-Agent": "circadian/0.1", **(headers or {})})
-    for attempt in range(retries + 1):
+    attempt = 0
+    while True:
         try:
             with urllib.request.urlopen(request, timeout=timeout) as reply:
                 return json.loads(reply.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
             body = err.read().decode("utf-8", "replace")[:500]
+            if err.code == 429:
+                # A rate limit is not a failure of the agent: wait as long as the provider asks,
+                # however long that is, and never let it turn into a wrong answer.
+                delay = _retry_after(err.headers.get("Retry-After"), body, attempt)
+                if delay > 60:
+                    print(f"[rate limit] waiting {delay / 60:.1f} min ({body[:120]})", flush=True)
+                time.sleep(delay)
+                attempt = min(attempt + 1, 6)
+                continue
             if err.code in RETRY_CODES and attempt < retries:
-                wait = err.headers.get("Retry-After")
-                try:
-                    delay = float(wait) if wait else 2.0 * 2 ** attempt
-                except ValueError:
-                    delay = 2.0 * 2 ** attempt
-                time.sleep(min(delay, 120.0))
+                time.sleep(min(2.0 * 2 ** attempt, 120.0))
+                attempt += 1
                 continue
             raise LLMError(f"HTTP {err.code} from {url}: {body}") from err
-        except (urllib.error.URLError, TimeoutError) as err:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
             if attempt < retries:
                 time.sleep(min(2.0 * 2 ** attempt, 60.0))
+                attempt += 1
                 continue
             raise LLMError(f"cannot reach {url}: {err}") from err
-    raise LLMError(f"gave up on {url}")
+
+
+def _retry_after(header: str | None, body: str, attempt: int) -> float:
+    """Seconds to wait: the Retry-After header, else a 'try again in 1h2m3.4s' hint, else backoff."""
+    if header:
+        try:
+            return max(1.0, float(header))
+        except ValueError:
+            pass
+    hint = re.search(r"try again in ((?:\d+h)?(?:\d+m)?(?:[\d.]+s)?)", body)
+    if hint and hint.group(1):
+        parts = re.findall(r"([\d.]+)([hms])", hint.group(1))
+        seconds = sum(float(v) * {"h": 3600, "m": 60, "s": 1}[u] for v, u in parts)
+        if seconds:
+            return seconds + 1.0
+    return min(2.0 * 2 ** attempt, 120.0)
 
 
 def load_env_file(path: str = ".env") -> None:
