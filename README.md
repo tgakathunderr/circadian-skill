@@ -39,6 +39,28 @@ off**, without forgetting old skills, and beats:
 - sleep that replays the exact day (memorising),
 - sleep on random practice (practice alone).
 
+## Use it in your own agent
+
+Circadian is a skill any agent can use, whatever framework or model it runs on. Three steps connect
+it: **recall** what applies before a task, **record** how the task went, **sleep** at the end of a day.
+
+```bash
+pip install -e path/to/Circadian
+circadian init --model groq:openai/gpt-oss-20b --library mylib=src/mylib
+circadian recall "the task"
+circadian record --task "the task" --tried @solution.py --failed --feedback "expected 3, got 4"
+circadian sleep
+```
+
+- **Agents with a shell** (Claude Code and other coding assistants): copy `skill/circadian/` into the
+  agent's skills folder (for Claude Code, `~/.claude/skills/circadian/` or `.claude/skills/circadian/`).
+  `SKILL.md` tells the agent when to recall, record and sleep.
+- **Agents that are programs** (LangChain, OpenAI Agents, custom loops): `from circadian import Mind`;
+  see `skill/circadian/reference.md`.
+
+With `--library`, dreams run against your real code, so what is learned is how it actually behaves.
+What Circadian learns must be checkable by running Python; it is not a note-taking memory.
+
 ## First world: QuirkLib
 
 Coding tasks against `qk`, a small library whose behaviour defies a language model's common sense
@@ -61,7 +83,8 @@ Backends: `ollama:<model>`, `openai:<model>@<base_url>` (any OpenAI-compatible s
 ## Layout
 
 ```
-circadian/   llm/ wake/ sleep/ store/ worlds/ journal.py lifecycle.py features.py
+circadian/   llm/ wake/ sleep/ store/ worlds/ journal.py lifecycle.py mind.py cli.py
+skill/       circadian/SKILL.md, reference.md: the drop-in skill
 eval/        baselines.py run.py
 tests/       scripted-model tests of every part and of the whole cycle
 docs/        ARCHITECTURE.md

@@ -125,8 +125,44 @@ def show_input(case: dict) -> str:
     return "\n".join(parts)
 
 
+SYSTEM = ("You are a careful Python programmer. Write a function `solve` that uses the qk library. "
+          "Reply with one ```python code block holding the complete solution, imports included. "
+          "Do not include example usage or tests.")
+
+DREAM_FORMAT = """Write each problem as one ```python block that defines exactly these four things:
+PROMPT (what to compute, naming each argument in backticks with its qk type), KINDS (the input kind
+of each argument of solve, in order), make_case(rng) (returns a dict from each argument to raw JSON
+data, varied so different cases have different answers) and reference(...) (the correct answer,
+computed from the raw data in plain Python, without qk).
+
+This example only shows the format; your problem must be about the situation described above.
+```python
+PROMPT = "`registry` is a qk.Registry mapping tool names to their weight in grams, and `names` a list of tool names. Return the names whose weight is above `limit`, in order, ignoring unknown names."
+KINDS = {"registry": "Registry", "names": "raw", "limit": "raw"}
+def make_case(rng):
+    tools = ["saw", "drill", "file", "plane", "rasp", "awl"]
+    registry = {t: rng.randint(50, 900) for t in tools if rng.random() < 0.7}
+    return {"registry": registry, "names": rng.sample(tools, 4), "limit": rng.randint(100, 600)}
+def reference(registry, names, limit):
+    return [n for n in names if n in registry and registry[n] > limit]
+```"""
+
+
 class QuirkLib(World):
     name = "quirklib"
+    subject = "qk"
+
+    def system(self) -> str:
+        return SYSTEM
+
+    def dream_format(self) -> str:
+        return DREAM_FORMAT
+
+    def skill_header(self) -> str:
+        return "import qk\n"
+
+    def skill_rules(self) -> str:
+        return "Use only qk and the Python standard library, and `import qk` at the top."
 
     def reference(self) -> str:
         return REFERENCE

@@ -71,8 +71,8 @@ class Router:
         return out
 
 
-def skills_module(cards: list[Card]) -> str:
+def skills_module(cards: list[Card], header: str = "") -> str:
     """The importable ``skills.py`` built from active skill cards."""
-    parts = ["import qk\n"]
+    parts = [header] if header else []
     parts += [c.text.strip() + "\n" for c in cards if c.kind == "skill" and c.active]
     return "\n\n".join(parts)

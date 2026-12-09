@@ -28,7 +28,7 @@ THEME_PROMPT = """Below are programming tasks you found hard today, what you wro
 {cases}
 
 In one or two sentences, name the general skill or difficulty these share: the kind of problem, not the
-particular names or data. Say which qk features are involved. Reply with the description only."""
+particular names or data. Say which {subject} features are involved. Reply with the description only."""
 
 
 def _signal(exp: Experience) -> str:
@@ -62,13 +62,13 @@ def group(entries: list[Experience], max_groups: int, threshold: float = 0.45) -
     return [g[1] for g in groups[:max_groups]]
 
 
-def describe(llm: LLM, members: list[Experience]) -> str:
+def describe(llm: LLM, members: list[Experience], subject: str = "Python") -> str:
     cases = []
     for exp in members[:3]:
         last = exp.attempts[-1]
         cases.append(f"Task: {exp.prompt}\n{exp.kinds}\nYou wrote:\n{last.code.strip()}\nResult:\n{last.feedback}")
     try:
-        text = llm.generate(THEME_PROMPT.format(cases="\n\n".join(cases)), temperature=0.2, max_tokens=150)
+        text = llm.generate(THEME_PROMPT.format(cases="\n\n".join(cases), subject=subject), temperature=0.2, max_tokens=150)
     except LLMError:
         text = ""
     text = " ".join(text.split())
@@ -76,10 +76,10 @@ def describe(llm: LLM, members: list[Experience]) -> str:
 
 
 def extract(llm: LLM, entries: list[Experience], night: int, max_themes: int, use_salience: bool,
-            rng: random.Random) -> list[Theme]:
+            rng: random.Random, subject: str = "Python") -> list[Theme]:
     chosen = select(entries, limit=4 * max_themes, use_salience=use_salience, rng=rng)
     themes = []
     for i, members in enumerate(group(chosen, max_themes)):
-        themes.append(Theme(id=f"n{night}t{i}", description=describe(llm, members), members=members,
+        themes.append(Theme(id=f"n{night}t{i}", description=describe(llm, members, subject), members=members,
                             night=night, families=[m.family for m in members]))
     return themes

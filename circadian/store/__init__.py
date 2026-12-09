@@ -41,9 +41,9 @@ class CapabilityStore:
             return cards
         return self.router.route(prompt, cards)
 
-    def files(self) -> dict[str, str]:
+    def files(self, header: str = "") -> dict[str, str]:
         """Extra files placed beside a solution so it can ``import skills``."""
-        return {"skills.py": skills_module(self.active("skill"))}
+        return {"skills.py": skills_module(self.active("skill"), header)}
 
     def score(self, prompt: str, code: str) -> float:
         return self.critic.predict(prompt, code) if self.use_critic else 0.5

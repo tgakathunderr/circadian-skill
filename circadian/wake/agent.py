@@ -13,11 +13,6 @@ from ..llm.base import submission
 from ..store import CapabilityStore
 from ..worlds import Task, World
 
-SYSTEM = ("You are a careful Python programmer. Write a function `solve` that uses the qk library. "
-          "Reply with one ```python code block holding the complete solution, imports included. "
-          "Do not include example usage or tests.")
-
-
 @dataclass
 class AgentConfig:
     candidates: int = 3        # proposals per round
@@ -44,7 +39,7 @@ class WakeAgent:
             parts.append("You can also `import skills`, a module of verified helpers:\n"
                          + "\n".join(c.skill_api() for c in skills))
         if strategies:
-            parts.append("What you know about using qk:\n" + "\n".join(f"- {c.text}" for c in strategies))
+            parts.append(f"What you know about using {self.world.subject}:\n" + "\n".join(f"- {c.text}" for c in strategies))
         if self.recall:
             notes = self.recall(task.prompt)
             if notes:
@@ -57,7 +52,7 @@ class WakeAgent:
         codes = []
         for i in range(n):
             try:
-                reply = self.llm.generate(prompt, system=SYSTEM, max_tokens=self.config.max_tokens,
+                reply = self.llm.generate(prompt, system=self.world.system(), max_tokens=self.config.max_tokens,
                                           temperature=self.config.first_temperature if i == 0
                                           else self.config.temperature)
             except LLMError as err:
@@ -68,7 +63,7 @@ class WakeAgent:
     def solve(self, task: Task, day: int = 0, imagined: bool = False) -> Experience:
         cards = self.store.for_task(task.prompt)
         base = self.prompt(task, cards)
-        files = self.store.files()
+        files = self.store.files(self.world.skill_header())
         attempts, pool = [], []
         prompt = base
         for _ in range(1 + self.config.rounds):

@@ -1,6 +1,6 @@
 """One night of sleep: themes -> dreams -> rehearsal -> checking -> consolidation -> protection.
 
-Nothing enters the capability store on faith. A dream counts only if the agent's qk solution and the
+Nothing enters the capability store on faith. A dream counts only if the agent's solution and the
 dream's plain-Python answer agree on every case (two independent routes to the truth). A new strategy
 or skill is admitted only if it raises first-try success on checked dreams it was not written from,
 and tonight's changes are rolled back if they make old, already-mastered dreams worse.
@@ -62,8 +62,8 @@ Attempts that FAILED on problems of this kind:
 Attempts that WORKED:
 {worked}
 
-Write one or two short lessons about how qk actually behaves that explain the difference, so you get it
-right the first time. Be concrete about the qk calls and their arguments. Do not mention particular
+Write one or two short lessons about how {subject} actually behaves that explain the difference, so you get it
+right the first time. Be concrete about the {subject} calls and their arguments. Do not mention particular
 names, fields or data from these problems. Reply with the lessons only, one per line."""
 
 SKILL_PROMPT = """You practised this theme: {theme}
@@ -71,9 +71,9 @@ SKILL_PROMPT = """You practised this theme: {theme}
 These solutions WORKED:
 {worked}
 
-Write one reusable helper function, with a one-line docstring, that does the qk part of this kind of
-problem correctly and is general enough to reuse on other problems of this theme. Use only qk and the
-Python standard library, and `import qk` at the top. Give it a descriptive snake_case name.
+Write one reusable helper function, with a one-line docstring, that does the {subject} part of this kind of
+problem correctly and is general enough to reuse on other problems of this theme. {rules}
+Give it a descriptive snake_case name.
 Reply with one ```python block."""
 
 
@@ -118,7 +118,8 @@ class Sleep:
         if cfg.mode == "random":
             themes: list[Theme | None] = [None] * cfg.max_themes
         else:
-            themes = extract(self.llm, today, night, cfg.max_themes, cfg.use_salience, self.rng)
+            themes = extract(self.llm, today, night, cfg.max_themes, cfg.use_salience, self.rng,
+                             self.world.subject)
 
         trusted_tonight: list[Task] = []
         for k, theme in enumerate(themes):
@@ -162,7 +163,7 @@ class Sleep:
         if len(val) < 2:
             report.declined.append({"theme": label, "why": f"only {len(trusted)} checked dreams"})
             return
-        description = theme.description if theme else "using qk"
+        description = theme.description if theme else f"using {self.world.subject}"
         failed = [(e.attempts[0].code, e.attempts[0].feedback) for _, e in write if not e.first_passed]
         if theme:
             failed += [(m.attempts[0].code, m.attempts[0].feedback) for m in theme.members if not m.first_passed]
@@ -207,7 +208,7 @@ class Sleep:
 
     def _strategy(self, description: str, failed: list, worked: list) -> str:
         prompt = STRATEGY_PROMPT.format(
-            theme=description,
+            theme=description, subject=self.world.subject,
             failed="\n".join(f"{_code_block(c)}\nresult: {f.splitlines()[-1]}" for c, f in failed[:3]),
             worked="\n".join(_code_block(c) for c in worked[:3]))
         try:
@@ -219,7 +220,8 @@ class Sleep:
         return " ".join(lines)[:400]
 
     def _skill(self, description: str, worked: list) -> str:
-        prompt = SKILL_PROMPT.format(theme=description, worked="\n".join(_code_block(c) for c in worked[:3]))
+        prompt = SKILL_PROMPT.format(theme=description, subject=self.world.subject, rules=self.world.skill_rules(),
+                                    worked="\n".join(_code_block(c) for c in worked[:3]))
         try:
             code = extract_code(self.llm.generate(prompt, temperature=0.2, max_tokens=500))
         except LLMError:

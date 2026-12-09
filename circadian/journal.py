@@ -54,6 +54,17 @@ class Journal:
     def day(self, day: int) -> list[Experience]:
         return [e for e in self.entries if e.day == day]
 
+    @classmethod
+    def load(cls, path: Path) -> "Journal":
+        journal = cls()
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    row["attempts"] = [Attempt(**a) for a in row["attempts"]]
+                    journal.add(Experience(**row))
+        return journal
+
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8") as f:

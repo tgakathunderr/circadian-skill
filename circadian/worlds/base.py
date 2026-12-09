@@ -37,6 +37,33 @@ class Outcome:
 
 class World(ABC):
     name: str = "world"
+    subject: str = "Python"      # what the agent works with, as prompts name it ("qk", "the billing API")
+
+    def system(self) -> str:
+        """The system prompt for writing a solution."""
+        return ("You are a careful Python programmer. Write a function `solve`. Reply with one ```python "
+                "code block holding the complete solution, imports included. Do not include example usage "
+                "or tests.")
+
+    def raw_kinds(self) -> str:
+        """How dream inputs are built from raw data, if the world builds them."""
+        return ""
+
+    def dream_format(self) -> str:
+        """How a dreamed problem must be written, with a worked example."""
+        raise NotImplementedError
+
+    def compile_dream(self, source: str, task_id: str, seed: int, meta: dict | None = None) -> Task | str:
+        """Turn a dreamed problem into a checkable task, or return why it is unusable."""
+        raise NotImplementedError
+
+    def skill_header(self) -> str:
+        """Lines placed at the top of the importable ``skills.py``."""
+        return ""
+
+    def skill_rules(self) -> str:
+        """What a learned skill may use."""
+        return "Use only the Python standard library."
 
     @abstractmethod
     def reference(self) -> str:

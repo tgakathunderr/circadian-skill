@@ -22,27 +22,11 @@ DREAM_PROMPT = """You are dreaming: inventing new practice problems for a progra
 {reference}
 {raw_kinds}
 Write {n} NEW problem(s). {variation}
-Write each problem as one ```python block that defines exactly these four things:
-PROMPT (what to compute, naming each argument in backticks with its qk type), KINDS (the input kind
-of each argument of solve, in order), make_case(rng) (returns a dict from each argument to raw JSON
-data, varied so different cases have different answers) and reference(...) (the correct answer,
-computed from the raw data in plain Python, without qk).
-
-This example only shows the format; your problem must be about the situation described above.
-```python
-PROMPT = "`registry` is a qk.Registry mapping tool names to their weight in grams, and `names` a list of tool names. Return the names whose weight is above `limit`, in order, ignoring unknown names."
-KINDS = {{"registry": "Registry", "names": "raw", "limit": "raw"}}
-def make_case(rng):
-    tools = ["saw", "drill", "file", "plane", "rasp", "awl"]
-    registry = {{t: rng.randint(50, 900) for t in tools if rng.random() < 0.7}}
-    return {{"registry": registry, "names": rng.sample(tools, 4), "limit": rng.randint(100, 600)}}
-def reference(registry, names, limit):
-    return [n for n in names if n in registry and registry[n] > limit]
-```"""
+{format}"""
 
 THEMATIC = ("Keep the same underlying difficulty, but put it in a different situation: other subject "
             "matter, names, fields and details. Make some easier and some harder than what happened.")
-RANDOM = "Make them about any use of qk at all; vary the subject matter."
+RANDOM = "Make them about any use of {subject} at all; vary the subject matter."
 
 _BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
 _PROMPT_LINE = re.compile(r"^PROMPT\s*=", re.MULTILINE)
@@ -100,9 +84,10 @@ class Dreamer:
         elif intent is not None:
             focus, variation, tag, avoid = f"The programmer expects to face this: {intent}", THEMATIC, "imagined", []
         else:
-            focus, variation, tag, avoid = "", RANDOM, "random", []
+            focus, variation, tag, avoid = "", RANDOM.format(subject=self.world.subject), "random", []
         prompt = DREAM_PROMPT.format(focus=focus, reference=self.world.reference(),
-                                     raw_kinds=self.world.raw_kinds(), n=self.per_call, variation=variation)
+                                     raw_kinds=self.world.raw_kinds(), n=self.per_call, variation=variation,
+                                     format=self.world.dream_format())
         dreams: list[Task] = []
         calls = max_calls or max(2, 2 * n // self.per_call + 1)
         for call in range(calls):
