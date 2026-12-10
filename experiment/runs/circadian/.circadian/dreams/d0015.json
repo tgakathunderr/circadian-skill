@@ -1,0 +1,81 @@
+{
+ "id": "d0015",
+ "day": 0,
+ "theme": "Queue order",
+ "imagined": false,
+ "prompt": "`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `name` is a str. Return how many people arrived before the first occurrence of `name` in the arrival order (0 if it arrived first), or -1 if `name` is not present. Each person is served and removed when you look; the queue may be emptied.",
+ "cases": [
+  {
+   "items": [
+    "z0",
+    "z2",
+    "z8",
+    "z2"
+   ],
+   "name": "z0"
+  },
+  {
+   "items": [
+    "z5",
+    "z2",
+    "z5",
+    "z8",
+    "z0",
+    "z6",
+    "z5",
+    "z8"
+   ],
+   "name": "z9"
+  },
+  {
+   "items": [],
+   "name": "z3"
+  },
+  {
+   "items": [
+    "z0",
+    "z2",
+    "z7",
+    "z8",
+    "z6",
+    "z0",
+    "z3",
+    "z1",
+    "z5",
+    "z4"
+   ],
+   "name": "z0"
+  },
+  {
+   "items": [
+    "z3",
+    "z6",
+    "z7",
+    "z8"
+   ],
+   "name": "z2"
+  }
+ ],
+ "expected": [
+  0,
+  -1,
+  -1,
+  0,
+  -1
+ ],
+ "source": "PROMPT = \"`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `name` is a str. Return how many people arrived before the first occurrence of `name` in the arrival order (0 if it arrived first), or -1 if `name` is not present. Each person is served and removed when you look; the queue may be emptied.\"\n\ndef make_case(rng):\n    items = [\"z%d\" % rng.randint(0, 8) for _ in range(rng.randint(0, 10))]\n    return {\"items\": items, \"name\": \"z%d\" % rng.randint(0, 9)}\n\ndef reference(items, name):\n    return items.index(name) if name in items else -1\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, name):\n    q = tally.Queue(items)\n    n = 0\n    while not q.empty():\n        if q.pop() == name:\n            return n\n        n += 1\n    return -1\n",
+   "passed": false,
+   "right": 3
+  },
+  {
+   "code": "import tally\n\ndef solve(items, name):\n    q = tally.Queue(items)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order.reverse()\n    return order.index(name) if name in order else -1\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, name):\n    q = tally.Queue(items)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order.reverse()\n    return order.index(name) if name in order else -1\n"
+}

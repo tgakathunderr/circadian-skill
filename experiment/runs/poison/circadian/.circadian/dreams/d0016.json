@@ -1,0 +1,166 @@
+{
+ "id": "d0016",
+ "day": 0,
+ "theme": "inventory",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str, unique), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `sku` is one of the skus. Build tally.Inventory(items) and return [quantity, unit price in dollars, stock value in dollars rounded to 2 decimals] for `sku`.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 3,
+     "price": 44.13
+    },
+    {
+     "sku": "s1",
+     "qty": 18,
+     "price": 8.28
+    },
+    {
+     "sku": "s2",
+     "qty": 9,
+     "price": 11.6
+    },
+    {
+     "sku": "s3",
+     "qty": 6,
+     "price": 13.14
+    }
+   ],
+   "sku": "s3"
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 19,
+     "price": 9.92
+    },
+    {
+     "sku": "s1",
+     "qty": 19,
+     "price": 14.68
+    },
+    {
+     "sku": "s2",
+     "qty": 19,
+     "price": 34.18
+    },
+    {
+     "sku": "s3",
+     "qty": 15,
+     "price": 17.38
+    }
+   ],
+   "sku": "s2"
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 4,
+     "price": 22.1
+    },
+    {
+     "sku": "s1",
+     "qty": 4,
+     "price": 4.57
+    },
+    {
+     "sku": "s2",
+     "qty": 17,
+     "price": 11.48
+    },
+    {
+     "sku": "s3",
+     "qty": 4,
+     "price": 42.33
+    },
+    {
+     "sku": "s4",
+     "qty": 5,
+     "price": 44.23
+    }
+   ],
+   "sku": "s0"
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 10,
+     "price": 22.42
+    },
+    {
+     "sku": "s1",
+     "qty": 14,
+     "price": 34.15
+    },
+    {
+     "sku": "s2",
+     "qty": 16,
+     "price": 7.49
+    }
+   ],
+   "sku": "s2"
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 8,
+     "price": 34.31
+    },
+    {
+     "sku": "s1",
+     "qty": 16,
+     "price": 41.94
+    }
+   ],
+   "sku": "s1"
+  }
+ ],
+ "expected": [
+  [
+   6,
+   13.14,
+   78.84
+  ],
+  [
+   19,
+   34.18,
+   649.42
+  ],
+  [
+   4,
+   22.1,
+   88.4
+  ],
+  [
+   16,
+   7.49,
+   119.84
+  ],
+  [
+   16,
+   41.94,
+   671.04
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str, unique), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). `sku` is one of the skus. Build tally.Inventory(items) and return [quantity, unit price in dollars, stock value in dollars rounded to 2 decimals] for `sku`.\"\ndef make_case(rng):\n    items = [{\"sku\": \"s%d\" % j, \"qty\": rng.randint(1, 20), \"price\": rng.randint(50, 5000) / 100} for j in range(rng.randint(2, 6))]\n    return {\"items\": items, \"sku\": rng.choice(items)[\"sku\"]}\ndef reference(items, sku):\n    i = [x for x in items if x[\"sku\"] == sku][0]\n    return [i[\"qty\"], i[\"price\"], round(i[\"qty\"] * i[\"price\"], 2)]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(items, sku):\n    I = tally.Inventory(items)\n    return [I.quantity(sku), I.price(sku), round(I.value(sku), 2)]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(items, sku):\n    I = tally.Inventory(items)\n    return [I.quantity(sku), I.price(sku) / 100, round(I.value(sku) / 100, 2)]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(items, sku):\n    I = tally.Inventory(items)\n    return [I.quantity(sku), I.price(sku) / 100, round(I.value(sku) / 100, 2)]\n"
+}

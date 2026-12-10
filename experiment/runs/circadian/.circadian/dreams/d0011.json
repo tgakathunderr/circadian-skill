@@ -1,0 +1,120 @@
+{
+ "id": "d0011",
+ "day": 0,
+ "theme": "Queue order",
+ "imagined": false,
+ "prompt": "`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). Return the list of all items in the order they arrived (earliest first).",
+ "cases": [
+  {
+   "items": [
+    "x81",
+    "x31",
+    "x28",
+    "x59",
+    "x42",
+    "x17",
+    "x25",
+    "x29",
+    "x80",
+    "x99",
+    "x88"
+   ]
+  },
+  {
+   "items": [
+    "x44"
+   ]
+  },
+  {
+   "items": [
+    "x23",
+    "x13",
+    "x98",
+    "x63",
+    "x22",
+    "x0",
+    "x91",
+    "x69",
+    "x64"
+   ]
+  },
+  {
+   "items": [
+    "x51",
+    "x93",
+    "x25",
+    "x57",
+    "x14",
+    "x77",
+    "x4",
+    "x69"
+   ]
+  },
+  {
+   "items": [
+    "x15",
+    "x8",
+    "x39"
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "x81",
+   "x31",
+   "x28",
+   "x59",
+   "x42",
+   "x17",
+   "x25",
+   "x29",
+   "x80",
+   "x99",
+   "x88"
+  ],
+  [
+   "x44"
+  ],
+  [
+   "x23",
+   "x13",
+   "x98",
+   "x63",
+   "x22",
+   "x0",
+   "x91",
+   "x69",
+   "x64"
+  ],
+  [
+   "x51",
+   "x93",
+   "x25",
+   "x57",
+   "x14",
+   "x77",
+   "x4",
+   "x69"
+  ],
+  [
+   "x15",
+   "x8",
+   "x39"
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). Return the list of all items in the order they arrived (earliest first).\"\n\ndef make_case(rng):\n    return {\"items\": [\"x%d\" % rng.randint(0, 99) for _ in range(rng.randint(0, 12))]}\n\ndef reference(items):\n    return list(items)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items):\n    q = tally.Queue(items)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out\n",
+   "passed": false,
+   "right": 1
+  },
+  {
+   "code": "import tally\n\ndef solve(items):\n    q = tally.Queue(items)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    out.reverse()\n    return out\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items):\n    q = tally.Queue(items)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    out.reverse()\n    return out\n"
+}

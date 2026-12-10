@@ -22,8 +22,13 @@ model) does the parts that must stay honest:
 
 It is the referee, never the player.
 
-Run it as `python <this skill's folder>/scripts/circadian.py <command>`, written below as `cz`. It
-finds `.circadian/` in the working folder or above.
+Run it as `python "<this skill's folder>/scripts/circadian.py" <command>`, written below as `cz`.
+Quote the path, since folders often contain spaces. It finds `.circadian/` in the working folder or
+above; set `CIRCADIAN_HOME` to use another one.
+
+Write dreams, solutions and probes as files with your file-writing tool, not shell heredocs or
+`echo`: shells can rewrite backslashes and quotes, and code that reaches the checker must be exactly
+what you wrote.
 
 ## Setup (once per project)
 

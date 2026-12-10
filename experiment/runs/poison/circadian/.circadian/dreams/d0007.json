@@ -1,0 +1,313 @@
+{
+ "id": "d0007",
+ "day": 0,
+ "theme": "schedule",
+ "imagined": false,
+ "prompt": "`evs` is a list of dicts with keys \"title\" (str), \"day\" (int, 0-6), \"start\" and \"end\" (int minutes); titles are unique. `d` is an int in 0..6 and `n` an int >= 1. Build tally.Schedule(evs) and return the titles of the first `n` events on day `d` ordered by start time (ties by title); fewer if the day has fewer.",
+ "cases": [
+  {
+   "evs": [
+    {
+     "title": "e00",
+     "day": 3,
+     "start": 210,
+     "end": 240
+    },
+    {
+     "title": "e01",
+     "day": 1,
+     "start": 0,
+     "end": 30
+    },
+    {
+     "title": "e02",
+     "day": 2,
+     "start": 30,
+     "end": 60
+    },
+    {
+     "title": "e03",
+     "day": 0,
+     "start": 210,
+     "end": 240
+    },
+    {
+     "title": "e04",
+     "day": 0,
+     "start": 330,
+     "end": 360
+    },
+    {
+     "title": "e05",
+     "day": 2,
+     "start": 540,
+     "end": 570
+    },
+    {
+     "title": "e06",
+     "day": 2,
+     "start": 330,
+     "end": 360
+    },
+    {
+     "title": "e07",
+     "day": 0,
+     "start": 330,
+     "end": 360
+    },
+    {
+     "title": "e08",
+     "day": 1,
+     "start": 150,
+     "end": 180
+    },
+    {
+     "title": "e09",
+     "day": 1,
+     "start": 300,
+     "end": 330
+    }
+   ],
+   "d": 3,
+   "n": 3
+  },
+  {
+   "evs": [
+    {
+     "title": "e00",
+     "day": 0,
+     "start": 270,
+     "end": 300
+    },
+    {
+     "title": "e01",
+     "day": 2,
+     "start": 480,
+     "end": 510
+    },
+    {
+     "title": "e02",
+     "day": 0,
+     "start": 570,
+     "end": 600
+    },
+    {
+     "title": "e03",
+     "day": 1,
+     "start": 480,
+     "end": 510
+    }
+   ],
+   "d": 1,
+   "n": 1
+  },
+  {
+   "evs": [
+    {
+     "title": "e00",
+     "day": 2,
+     "start": 180,
+     "end": 210
+    },
+    {
+     "title": "e01",
+     "day": 2,
+     "start": 0,
+     "end": 30
+    },
+    {
+     "title": "e02",
+     "day": 2,
+     "start": 600,
+     "end": 630
+    },
+    {
+     "title": "e03",
+     "day": 0,
+     "start": 30,
+     "end": 60
+    },
+    {
+     "title": "e04",
+     "day": 1,
+     "start": 510,
+     "end": 540
+    },
+    {
+     "title": "e05",
+     "day": 2,
+     "start": 420,
+     "end": 450
+    },
+    {
+     "title": "e06",
+     "day": 1,
+     "start": 240,
+     "end": 270
+    },
+    {
+     "title": "e07",
+     "day": 1,
+     "start": 180,
+     "end": 210
+    },
+    {
+     "title": "e08",
+     "day": 2,
+     "start": 30,
+     "end": 60
+    },
+    {
+     "title": "e09",
+     "day": 1,
+     "start": 300,
+     "end": 330
+    }
+   ],
+   "d": 3,
+   "n": 2
+  },
+  {
+   "evs": [
+    {
+     "title": "e00",
+     "day": 2,
+     "start": 420,
+     "end": 450
+    },
+    {
+     "title": "e01",
+     "day": 1,
+     "start": 300,
+     "end": 330
+    },
+    {
+     "title": "e02",
+     "day": 1,
+     "start": 540,
+     "end": 570
+    },
+    {
+     "title": "e03",
+     "day": 2,
+     "start": 390,
+     "end": 420
+    },
+    {
+     "title": "e04",
+     "day": 3,
+     "start": 150,
+     "end": 180
+    },
+    {
+     "title": "e05",
+     "day": 2,
+     "start": 480,
+     "end": 510
+    },
+    {
+     "title": "e06",
+     "day": 0,
+     "start": 180,
+     "end": 210
+    },
+    {
+     "title": "e07",
+     "day": 1,
+     "start": 120,
+     "end": 150
+    },
+    {
+     "title": "e08",
+     "day": 3,
+     "start": 240,
+     "end": 270
+    },
+    {
+     "title": "e09",
+     "day": 0,
+     "start": 270,
+     "end": 300
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 540,
+     "end": 570
+    },
+    {
+     "title": "e11",
+     "day": 1,
+     "start": 180,
+     "end": 210
+    }
+   ],
+   "d": 2,
+   "n": 4
+  },
+  {
+   "evs": [
+    {
+     "title": "e00",
+     "day": 1,
+     "start": 570,
+     "end": 600
+    },
+    {
+     "title": "e01",
+     "day": 3,
+     "start": 180,
+     "end": 210
+    },
+    {
+     "title": "e02",
+     "day": 2,
+     "start": 480,
+     "end": 510
+    },
+    {
+     "title": "e03",
+     "day": 0,
+     "start": 270,
+     "end": 300
+    },
+    {
+     "title": "e04",
+     "day": 2,
+     "start": 300,
+     "end": 330
+    }
+   ],
+   "d": 2,
+   "n": 4
+  }
+ ],
+ "expected": [
+  [
+   "e00"
+  ],
+  [
+   "e03"
+  ],
+  [],
+  [
+   "e03",
+   "e00",
+   "e05"
+  ],
+  [
+   "e04",
+   "e02"
+  ]
+ ],
+ "source": "PROMPT = \"`evs` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int, 0-6), \\\"start\\\" and \\\"end\\\" (int minutes); titles are unique. `d` is an int in 0..6 and `n` an int >= 1. Build tally.Schedule(evs) and return the titles of the first `n` events on day `d` ordered by start time (ties by title); fewer if the day has fewer.\"\ndef make_case(rng):\n    evs = []\n    for j in range(rng.randint(4, 14)):\n        s = rng.randint(0, 20) * 30\n        evs.append({\"title\": \"e%02d\" % j, \"day\": rng.randint(0, 3), \"start\": s, \"end\": s + 30})\n    return {\"evs\": evs, \"d\": rng.randint(0, 3), \"n\": rng.randint(1, 4)}\ndef reference(evs, d, n):\n    sel = sorted((e for e in evs if e[\"day\"] == d), key=lambda e: (e[\"start\"], e[\"title\"]))\n    return [e[\"title\"] for e in sel[:n]]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(evs, d, n):\n    return [e[\"title\"] for e in tally.Schedule(evs).events(day=d, limit=n)]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(evs, d, n):\n    return [e[\"title\"] for e in tally.Schedule(evs).events(day=d, limit=n)]\n"
+}

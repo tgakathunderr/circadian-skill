@@ -1,0 +1,297 @@
+{
+ "id": "d0005",
+ "day": 0,
+ "theme": "schedule",
+ "imagined": false,
+ "prompt": "`evs` is a list of dicts with keys \"title\" (str), \"day\" (int, 0-6), \"start\" and \"end\" (int minutes). `d` is an int in 0..6. Build tally.Schedule(evs) and return how many events fall on day `d`.",
+ "cases": [
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 6,
+     "start": 238,
+     "end": 314
+    },
+    {
+     "title": "e1",
+     "day": 6,
+     "start": 317,
+     "end": 377
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 42,
+     "end": 122
+    },
+    {
+     "title": "e3",
+     "day": 2,
+     "start": 409,
+     "end": 529
+    },
+    {
+     "title": "e4",
+     "day": 1,
+     "start": 843,
+     "end": 922
+    },
+    {
+     "title": "e5",
+     "day": 1,
+     "start": 924,
+     "end": 963
+    },
+    {
+     "title": "e6",
+     "day": 4,
+     "start": 724,
+     "end": 765
+    },
+    {
+     "title": "e7",
+     "day": 0,
+     "start": 593,
+     "end": 623
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 452,
+     "end": 568
+    },
+    {
+     "title": "e9",
+     "day": 4,
+     "start": 692,
+     "end": 745
+    }
+   ],
+   "d": 5
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 6,
+     "start": 516,
+     "end": 529
+    },
+    {
+     "title": "e1",
+     "day": 0,
+     "start": 749,
+     "end": 809
+    },
+    {
+     "title": "e2",
+     "day": 4,
+     "start": 684,
+     "end": 774
+    },
+    {
+     "title": "e3",
+     "day": 4,
+     "start": 729,
+     "end": 824
+    },
+    {
+     "title": "e4",
+     "day": 0,
+     "start": 645,
+     "end": 659
+    },
+    {
+     "title": "e5",
+     "day": 2,
+     "start": 925,
+     "end": 955
+    },
+    {
+     "title": "e6",
+     "day": 5,
+     "start": 23,
+     "end": 100
+    },
+    {
+     "title": "e7",
+     "day": 2,
+     "start": 684,
+     "end": 799
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 742,
+     "end": 781
+    },
+    {
+     "title": "e9",
+     "day": 5,
+     "start": 863,
+     "end": 890
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 600,
+     "end": 625
+    },
+    {
+     "title": "e11",
+     "day": 1,
+     "start": 688,
+     "end": 801
+    }
+   ],
+   "d": 0
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 6,
+     "start": 677,
+     "end": 713
+    },
+    {
+     "title": "e1",
+     "day": 2,
+     "start": 173,
+     "end": 254
+    },
+    {
+     "title": "e2",
+     "day": 3,
+     "start": 687,
+     "end": 803
+    },
+    {
+     "title": "e3",
+     "day": 0,
+     "start": 299,
+     "end": 360
+    }
+   ],
+   "d": 5
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 610,
+     "end": 697
+    },
+    {
+     "title": "e1",
+     "day": 6,
+     "start": 746,
+     "end": 757
+    },
+    {
+     "title": "e2",
+     "day": 4,
+     "start": 352,
+     "end": 374
+    },
+    {
+     "title": "e3",
+     "day": 4,
+     "start": 434,
+     "end": 493
+    },
+    {
+     "title": "e4",
+     "day": 1,
+     "start": 837,
+     "end": 921
+    }
+   ],
+   "d": 1
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 170,
+     "end": 273
+    },
+    {
+     "title": "e1",
+     "day": 5,
+     "start": 830,
+     "end": 926
+    },
+    {
+     "title": "e2",
+     "day": 3,
+     "start": 483,
+     "end": 538
+    },
+    {
+     "title": "e3",
+     "day": 6,
+     "start": 93,
+     "end": 174
+    },
+    {
+     "title": "e4",
+     "day": 5,
+     "start": 791,
+     "end": 891
+    },
+    {
+     "title": "e5",
+     "day": 1,
+     "start": 319,
+     "end": 365
+    },
+    {
+     "title": "e6",
+     "day": 2,
+     "start": 951,
+     "end": 995
+    },
+    {
+     "title": "e7",
+     "day": 2,
+     "start": 860,
+     "end": 877
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 398,
+     "end": 416
+    },
+    {
+     "title": "e9",
+     "day": 6,
+     "start": 434,
+     "end": 508
+    }
+   ],
+   "d": 0
+  }
+ ],
+ "expected": [
+  0,
+  2,
+  0,
+  1,
+  0
+ ],
+ "source": "PROMPT = \"`evs` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int, 0-6), \\\"start\\\" and \\\"end\\\" (int minutes). `d` is an int in 0..6. Build tally.Schedule(evs) and return how many events fall on day `d`.\"\ndef make_case(rng):\n    evs = []\n    for j in range(rng.randint(3, 12)):\n        s = rng.randint(0, 1000)\n        evs.append({\"title\": \"e%d\" % j, \"day\": rng.randint(0, 6), \"start\": s, \"end\": s + rng.randint(10, 120)})\n    return {\"evs\": evs, \"d\": rng.randint(0, 6)}\ndef reference(evs, d):\n    return sum(1 for e in evs if e[\"day\"] == d)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(evs, d):\n    return len(tally.Schedule(evs).events(day=d))\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(evs, d):\n    return len(tally.Schedule(evs).events(day=d))\n"
+}

@@ -1,0 +1,112 @@
+{
+ "id": "d0011",
+ "day": 0,
+ "theme": "queue",
+ "imagined": false,
+ "prompt": "`jobs` is a list of ints in arrival order (first element arrived first); values may repeat. Build tally.Queue(jobs), drain it completely by taking items one at a time, and return the list of items in the order they came out.",
+ "cases": [
+  {
+   "jobs": [
+    17,
+    13,
+    8
+   ]
+  },
+  {
+   "jobs": [
+    5,
+    14,
+    16,
+    8,
+    5,
+    21,
+    23,
+    22,
+    6
+   ]
+  },
+  {
+   "jobs": [
+    29,
+    4,
+    26,
+    26,
+    19,
+    29,
+    29,
+    15
+   ]
+  },
+  {
+   "jobs": [
+    26,
+    9
+   ]
+  },
+  {
+   "jobs": [
+    11,
+    30,
+    8,
+    24,
+    7,
+    19
+   ]
+  }
+ ],
+ "expected": [
+  [
+   17,
+   13,
+   8
+  ],
+  [
+   5,
+   14,
+   16,
+   8,
+   5,
+   21,
+   23,
+   22,
+   6
+  ],
+  [
+   29,
+   4,
+   26,
+   26,
+   19,
+   29,
+   29,
+   15
+  ],
+  [
+   26,
+   9
+  ],
+  [
+   11,
+   30,
+   8,
+   24,
+   7,
+   19
+  ]
+ ],
+ "source": "PROMPT = \"`jobs` is a list of ints in arrival order (first element arrived first); values may repeat. Build tally.Queue(jobs), drain it completely by taking items one at a time, and return the list of items in the order they came out.\"\ndef make_case(rng):\n    return {\"jobs\": [rng.randint(1, 30) for _ in range(rng.randint(1, 9))]}\ndef reference(jobs):\n    return list(jobs)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(jobs):\n    q = tally.Queue(jobs)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(jobs):\n    q = tally.Queue(jobs)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out[::-1]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(jobs):\n    q = tally.Queue(jobs)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out[::-1]\n"
+}

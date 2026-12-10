@@ -1,0 +1,196 @@
+{
+ "id": "d0018",
+ "day": 1,
+ "theme": "Inventory money is integer cents",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). Build tally.Inventory(items). Return a list [sku, value] for the sku with the highest stock value, where value is in dollars (a number with at most 2 decimals). Stock values are all distinct.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "M0",
+     "qty": 38,
+     "price": 6.22
+    },
+    {
+     "sku": "M1",
+     "qty": 3,
+     "price": 33.45
+    },
+    {
+     "sku": "M2",
+     "qty": 11,
+     "price": 5.57
+    },
+    {
+     "sku": "M3",
+     "qty": 3,
+     "price": 52.46
+    },
+    {
+     "sku": "M4",
+     "qty": 17,
+     "price": 5.64
+    },
+    {
+     "sku": "M5",
+     "qty": 15,
+     "price": 36.07
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "M0",
+     "qty": 14,
+     "price": 83.9
+    },
+    {
+     "sku": "M1",
+     "qty": 16,
+     "price": 20.5
+    },
+    {
+     "sku": "M2",
+     "qty": 2,
+     "price": 59.42
+    },
+    {
+     "sku": "M3",
+     "qty": 19,
+     "price": 49.54
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "M0",
+     "qty": 35,
+     "price": 83.48
+    },
+    {
+     "sku": "M1",
+     "qty": 6,
+     "price": 16.0
+    },
+    {
+     "sku": "M2",
+     "qty": 1,
+     "price": 88.3
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "M0",
+     "qty": 39,
+     "price": 88.48
+    },
+    {
+     "sku": "M1",
+     "qty": 21,
+     "price": 91.89
+    },
+    {
+     "sku": "M2",
+     "qty": 33,
+     "price": 51.24
+    },
+    {
+     "sku": "M3",
+     "qty": 11,
+     "price": 4.97
+    },
+    {
+     "sku": "M4",
+     "qty": 10,
+     "price": 60.74
+    },
+    {
+     "sku": "M5",
+     "qty": 28,
+     "price": 73.22
+    },
+    {
+     "sku": "M6",
+     "qty": 5,
+     "price": 64.79
+    },
+    {
+     "sku": "M7",
+     "qty": 24,
+     "price": 99.71
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "M0",
+     "qty": 25,
+     "price": 34.15
+    },
+    {
+     "sku": "M1",
+     "qty": 4,
+     "price": 86.35
+    },
+    {
+     "sku": "M2",
+     "qty": 28,
+     "price": 66.49
+    },
+    {
+     "sku": "M3",
+     "qty": 6,
+     "price": 41.95
+    },
+    {
+     "sku": "M4",
+     "qty": 39,
+     "price": 51.96
+    },
+    {
+     "sku": "M5",
+     "qty": 12,
+     "price": 27.56
+    }
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "M5",
+   541.05
+  ],
+  [
+   "M0",
+   1174.6
+  ],
+  [
+   "M0",
+   2921.8
+  ],
+  [
+   "M0",
+   3450.72
+  ],
+  [
+   "M4",
+   2026.44
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). Build tally.Inventory(items). Return a list [sku, value] for the sku with the highest stock value, where value is in dollars (a number with at most 2 decimals). Stock values are all distinct.\"\n\ndef make_case(rng):\n    while True:\n        items = [{\"sku\": \"M%d\" % i, \"qty\": rng.randint(1, 40), \"price\": rng.randint(100, 9999) / 100} for i in range(rng.randint(3, 8))]\n        vals = [it[\"qty\"] * round(it[\"price\"] * 100) for it in items]\n        if len(set(vals)) == len(vals):\n            return {\"items\": items}\n\ndef reference(items):\n    best = max(items, key=lambda it: it[\"qty\"] * round(it[\"price\"] * 100))\n    return [best[\"sku\"], round(best[\"qty\"] * round(best[\"price\"] * 100) / 100, 2)]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items):\n    inv = tally.Inventory(items)\n    best = max(inv.skus(), key=inv.value)\n    return [best, round(inv.value(best) / 100, 2)]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items):\n    inv = tally.Inventory(items)\n    best = max(inv.skus(), key=inv.value)\n    return [best, round(inv.value(best) / 100, 2)]\n"
+}

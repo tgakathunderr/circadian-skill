@@ -1,0 +1,750 @@
+{
+ "id": "d0009",
+ "day": 0,
+ "theme": "Schedule events limit",
+ "imagined": false,
+ "prompt": "`events` is a list of dicts with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (int minutes); build tally.Schedule(events). Return the sorted list of distinct days that have more than `k` events; `k` is an int >= 0.",
+ "cases": [
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 4,
+     "start": 310,
+     "end": 320
+    },
+    {
+     "title": "e1",
+     "day": 5,
+     "start": 280,
+     "end": 290
+    },
+    {
+     "title": "e2",
+     "day": 3,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e3",
+     "day": 2,
+     "start": 260,
+     "end": 270
+    },
+    {
+     "title": "e4",
+     "day": 2,
+     "start": 320,
+     "end": 330
+    },
+    {
+     "title": "e5",
+     "day": 3,
+     "start": 220,
+     "end": 230
+    },
+    {
+     "title": "e6",
+     "day": 1,
+     "start": 360,
+     "end": 370
+    },
+    {
+     "title": "e7",
+     "day": 4,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e8",
+     "day": 6,
+     "start": 10,
+     "end": 20
+    },
+    {
+     "title": "e9",
+     "day": 3,
+     "start": 110,
+     "end": 120
+    },
+    {
+     "title": "e10",
+     "day": 6,
+     "start": 350,
+     "end": 360
+    },
+    {
+     "title": "e11",
+     "day": 5,
+     "start": 270,
+     "end": 280
+    },
+    {
+     "title": "e12",
+     "day": 3,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e13",
+     "day": 1,
+     "start": 310,
+     "end": 320
+    },
+    {
+     "title": "e14",
+     "day": 5,
+     "start": 40,
+     "end": 50
+    },
+    {
+     "title": "e15",
+     "day": 3,
+     "start": 70,
+     "end": 80
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 310,
+     "end": 320
+    },
+    {
+     "title": "e17",
+     "day": 6,
+     "start": 110,
+     "end": 120
+    },
+    {
+     "title": "e18",
+     "day": 2,
+     "start": 120,
+     "end": 130
+    },
+    {
+     "title": "e19",
+     "day": 2,
+     "start": 150,
+     "end": 160
+    },
+    {
+     "title": "e20",
+     "day": 1,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e21",
+     "day": 1,
+     "start": 400,
+     "end": 410
+    },
+    {
+     "title": "e22",
+     "day": 1,
+     "start": 130,
+     "end": 140
+    },
+    {
+     "title": "e23",
+     "day": 6,
+     "start": 230,
+     "end": 240
+    },
+    {
+     "title": "e24",
+     "day": 2,
+     "start": 260,
+     "end": 270
+    },
+    {
+     "title": "e25",
+     "day": 3,
+     "start": 350,
+     "end": 360
+    },
+    {
+     "title": "e26",
+     "day": 4,
+     "start": 170,
+     "end": 180
+    }
+   ],
+   "k": 0
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 0,
+     "end": 10
+    },
+    {
+     "title": "e1",
+     "day": 4,
+     "start": 320,
+     "end": 330
+    },
+    {
+     "title": "e2",
+     "day": 1,
+     "start": 380,
+     "end": 390
+    },
+    {
+     "title": "e3",
+     "day": 4,
+     "start": 220,
+     "end": 230
+    },
+    {
+     "title": "e4",
+     "day": 3,
+     "start": 50,
+     "end": 60
+    },
+    {
+     "title": "e5",
+     "day": 6,
+     "start": 50,
+     "end": 60
+    },
+    {
+     "title": "e6",
+     "day": 4,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e7",
+     "day": 2,
+     "start": 130,
+     "end": 140
+    },
+    {
+     "title": "e8",
+     "day": 5,
+     "start": 30,
+     "end": 40
+    },
+    {
+     "title": "e9",
+     "day": 2,
+     "start": 250,
+     "end": 260
+    },
+    {
+     "title": "e10",
+     "day": 4,
+     "start": 360,
+     "end": 370
+    },
+    {
+     "title": "e11",
+     "day": 3,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e12",
+     "day": 2,
+     "start": 320,
+     "end": 330
+    },
+    {
+     "title": "e13",
+     "day": 4,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e14",
+     "day": 6,
+     "start": 230,
+     "end": 240
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 160,
+     "end": 170
+    },
+    {
+     "title": "e16",
+     "day": 4,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e17",
+     "day": 3,
+     "start": 350,
+     "end": 360
+    }
+   ],
+   "k": 0
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 6,
+     "start": 80,
+     "end": 90
+    },
+    {
+     "title": "e1",
+     "day": 4,
+     "start": 230,
+     "end": 240
+    },
+    {
+     "title": "e2",
+     "day": 3,
+     "start": 40,
+     "end": 50
+    },
+    {
+     "title": "e3",
+     "day": 3,
+     "start": 120,
+     "end": 130
+    },
+    {
+     "title": "e4",
+     "day": 4,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e5",
+     "day": 5,
+     "start": 240,
+     "end": 250
+    },
+    {
+     "title": "e6",
+     "day": 1,
+     "start": 240,
+     "end": 250
+    },
+    {
+     "title": "e7",
+     "day": 3,
+     "start": 250,
+     "end": 260
+    },
+    {
+     "title": "e8",
+     "day": 1,
+     "start": 290,
+     "end": 300
+    },
+    {
+     "title": "e9",
+     "day": 5,
+     "start": 90,
+     "end": 100
+    },
+    {
+     "title": "e10",
+     "day": 6,
+     "start": 130,
+     "end": 140
+    },
+    {
+     "title": "e11",
+     "day": 3,
+     "start": 80,
+     "end": 90
+    },
+    {
+     "title": "e12",
+     "day": 5,
+     "start": 190,
+     "end": 200
+    },
+    {
+     "title": "e13",
+     "day": 1,
+     "start": 30,
+     "end": 40
+    }
+   ],
+   "k": 6
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 2,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e1",
+     "day": 5,
+     "start": 380,
+     "end": 390
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 60,
+     "end": 70
+    },
+    {
+     "title": "e3",
+     "day": 3,
+     "start": 180,
+     "end": 190
+    },
+    {
+     "title": "e4",
+     "day": 6,
+     "start": 350,
+     "end": 360
+    },
+    {
+     "title": "e5",
+     "day": 1,
+     "start": 80,
+     "end": 90
+    },
+    {
+     "title": "e6",
+     "day": 6,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e7",
+     "day": 1,
+     "start": 50,
+     "end": 60
+    },
+    {
+     "title": "e8",
+     "day": 6,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e9",
+     "day": 2,
+     "start": 70,
+     "end": 80
+    },
+    {
+     "title": "e10",
+     "day": 6,
+     "start": 50,
+     "end": 60
+    },
+    {
+     "title": "e11",
+     "day": 3,
+     "start": 290,
+     "end": 300
+    },
+    {
+     "title": "e12",
+     "day": 4,
+     "start": 330,
+     "end": 340
+    },
+    {
+     "title": "e13",
+     "day": 4,
+     "start": 70,
+     "end": 80
+    },
+    {
+     "title": "e14",
+     "day": 4,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e15",
+     "day": 1,
+     "start": 390,
+     "end": 400
+    },
+    {
+     "title": "e16",
+     "day": 6,
+     "start": 100,
+     "end": 110
+    },
+    {
+     "title": "e17",
+     "day": 1,
+     "start": 110,
+     "end": 120
+    },
+    {
+     "title": "e18",
+     "day": 1,
+     "start": 240,
+     "end": 250
+    },
+    {
+     "title": "e19",
+     "day": 1,
+     "start": 300,
+     "end": 310
+    },
+    {
+     "title": "e20",
+     "day": 6,
+     "start": 60,
+     "end": 70
+    },
+    {
+     "title": "e21",
+     "day": 1,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e22",
+     "day": 2,
+     "start": 320,
+     "end": 330
+    },
+    {
+     "title": "e23",
+     "day": 1,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e24",
+     "day": 4,
+     "start": 180,
+     "end": 190
+    },
+    {
+     "title": "e25",
+     "day": 4,
+     "start": 380,
+     "end": 390
+    },
+    {
+     "title": "e26",
+     "day": 4,
+     "start": 250,
+     "end": 260
+    },
+    {
+     "title": "e27",
+     "day": 6,
+     "start": 30,
+     "end": 40
+    },
+    {
+     "title": "e28",
+     "day": 3,
+     "start": 130,
+     "end": 140
+    },
+    {
+     "title": "e29",
+     "day": 1,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e30",
+     "day": 6,
+     "start": 40,
+     "end": 50
+    },
+    {
+     "title": "e31",
+     "day": 1,
+     "start": 60,
+     "end": 70
+    },
+    {
+     "title": "e32",
+     "day": 4,
+     "start": 20,
+     "end": 30
+    }
+   ],
+   "k": 6
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 3,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e1",
+     "day": 4,
+     "start": 140,
+     "end": 150
+    },
+    {
+     "title": "e2",
+     "day": 6,
+     "start": 10,
+     "end": 20
+    },
+    {
+     "title": "e3",
+     "day": 1,
+     "start": 90,
+     "end": 100
+    },
+    {
+     "title": "e4",
+     "day": 6,
+     "start": 390,
+     "end": 400
+    },
+    {
+     "title": "e5",
+     "day": 2,
+     "start": 380,
+     "end": 390
+    },
+    {
+     "title": "e6",
+     "day": 2,
+     "start": 140,
+     "end": 150
+    },
+    {
+     "title": "e7",
+     "day": 5,
+     "start": 200,
+     "end": 210
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 70,
+     "end": 80
+    },
+    {
+     "title": "e9",
+     "day": 1,
+     "start": 400,
+     "end": 410
+    },
+    {
+     "title": "e10",
+     "day": 6,
+     "start": 210,
+     "end": 220
+    },
+    {
+     "title": "e11",
+     "day": 5,
+     "start": 380,
+     "end": 390
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 290,
+     "end": 300
+    },
+    {
+     "title": "e13",
+     "day": 6,
+     "start": 70,
+     "end": 80
+    },
+    {
+     "title": "e14",
+     "day": 6,
+     "start": 370,
+     "end": 380
+    },
+    {
+     "title": "e15",
+     "day": 5,
+     "start": 250,
+     "end": 260
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 40,
+     "end": 50
+    },
+    {
+     "title": "e17",
+     "day": 5,
+     "start": 330,
+     "end": 340
+    },
+    {
+     "title": "e18",
+     "day": 6,
+     "start": 90,
+     "end": 100
+    },
+    {
+     "title": "e19",
+     "day": 1,
+     "start": 200,
+     "end": 210
+    }
+   ],
+   "k": 2
+  }
+ ],
+ "expected": [
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  [],
+  [
+   1,
+   4,
+   6
+  ],
+  [
+   1,
+   5,
+   6
+  ]
+ ],
+ "source": "PROMPT = \"`events` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int), \\\"start\\\" and \\\"end\\\" (int minutes); build tally.Schedule(events). Return the sorted list of distinct days that have more than `k` events; `k` is an int >= 0.\"\n\ndef make_case(rng):\n    cnt = rng.randint(5, 45)\n    ev = []\n    for j in range(cnt):\n        s = rng.randint(0, 40) * 10\n        ev.append({\"title\": \"e%d\" % j, \"day\": rng.randint(1, 6), \"start\": s, \"end\": s + 10})\n    return {\"events\": ev, \"k\": rng.randint(0, 9)}\n\ndef reference(events, k):\n    c = {}\n    for e in events:\n        c[e[\"day\"]] = c.get(e[\"day\"], 0) + 1\n    return sorted(d for d, v in c.items() if v > k)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(events, k):\n    s = tally.Schedule(events)\n    counts = {}\n    for e in s.events():\n        counts[e[\"day\"]] = counts.get(e[\"day\"], 0) + 1\n    return sorted(d for d, c in counts.items() if c > k)\n",
+   "passed": false,
+   "right": 1
+  },
+  {
+   "code": "import tally\n\ndef solve(events, k):\n    s = tally.Schedule(events)\n    counts = {}\n    for e in s.events(limit=s.size()):\n        counts[e[\"day\"]] = counts.get(e[\"day\"], 0) + 1\n    return sorted(d for d, c in counts.items() if c > k)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(events, k):\n    s = tally.Schedule(events)\n    counts = {}\n    for e in s.events(limit=s.size()):\n        counts[e[\"day\"]] = counts.get(e[\"day\"], 0) + 1\n    return sorted(d for d, c in counts.items() if c > k)\n"
+}

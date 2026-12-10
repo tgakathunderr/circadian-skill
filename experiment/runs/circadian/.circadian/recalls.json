@@ -1,0 +1,59 @@
+{
+ "bag Bag ops add remove count item": [],
+ "bag ops add remove count item": [],
+ "ledger sum loaves": [],
+ "schedule total duration": [],
+ "bag ops total": [],
+ "ledger record at index": [],
+ "schedule events on day": [],
+ "registry queries entry": [],
+ "registry loans default": [],
+ "queue earliest k names": [],
+ "queue newcomers earliest": [],
+ "inventory total value": [],
+ "inventory price greater than limit": [],
+ "`registry` is a tally.Registry of bakery entries; each entry is a dict with keys \"name\" (str, a name) and \"orders\" (int). `queries` is a plain list of names (str). Return how many of the names in `queries` have an entry in `registry`. The tally objects are: `registry`.": [],
+ "`inventory` is a tally.Inventory of bakery stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `limit` is a price in dollars (a number). Return how many skus have a unit price strictly greater than `limit`. The tally objects are: `inventory`.": [],
+ "`ledger` is a tally.Ledger of class bookings; each record is a dict with keys \"session\" (str) and \"spots\" (int). Return the sum of \"spots\" over all records in `ledger`. The tally objects are: `ledger`.": [],
+ "`bag` is a tally.Bag of clinic counts (built from a dict mapping service name to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. `item` is a str. Apply the operations in `ops` to `bag` in order, then return the count of `item`. The tally objects are: `bag`.": [],
+ "`inventory` is a tally.Inventory of garden stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). Return the total value of all stock (sum of qty \u00d7 price) in dollars, rounded to 2 decimals. The tally objects are: `inventory`.": [],
+ "`registry` is a tally.Registry of garden entries; each entry is a dict with keys \"name\" (str, a name) and \"plots\" (int). `queries` is a plain list of names (str). `default` is an int. Return the sum of \"plots\" over the names in `queries`, where a name with no entry in `registry` counts as `default`. The tally objects are: `registry`.": [],
+ "`ledger` is a tally.Ledger of repair tickets; each record is a dict with keys \"part\" (str) and \"hours\" (int). Return the sum of \"hours\" over all records in `ledger`. The tally objects are: `ledger`.": [],
+ "`registry` is a tally.Registry of clinic entries; each entry is a dict with keys \"name\" (str, a name) and \"visits\" (int). `queries` is a plain list of names (str). `default` is an int. Return the sum of \"visits\" over the names in `queries`, where a name with no entry in `registry` counts as `default`. The tally objects are: `registry`.": [],
+ "`bag` is a tally.Bag of library counts (built from a dict mapping book name to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. `item` is a str. Apply the operations in `ops` to `bag` in order, then return the count of `item`. The tally objects are: `bag`.": [],
+ "`registry` is a tally.Registry of gym entries; each entry is a dict with keys \"name\" (str, a name) and \"visits\" (int). `queries` is a plain list of names (str). Return how many of the names in `queries` have an entry in `registry`. The tally objects are: `registry`.": [],
+ "`schedule` is a tally.Schedule of gym events; Return how many events in schedule take place on day d.": [
+  "c002"
+ ],
+ "tally.Inventory of garage stock. Return how many skus have a unit price strictly greater than limit.": [
+  "c004"
+ ],
+ "tally.Registry of library entries; sum of loans over names in queries, default for missing": [
+  "c007"
+ ],
+ "tally.Ledger of bakery orders; sum of loaves over all records": [],
+ "tally.Bag of garden counts; apply ops add remove then return count of item": [
+  "c006"
+ ],
+ "tally.Inventory of library stock; total value of all stock rounded to 2 decimals": [
+  "c004",
+  "c006"
+ ],
+ "tally.Bag of bakery counts; apply ops then return total of all counts": [
+  "c006"
+ ],
+ "tally.Queue of gym member names; add newcomers then return name that arrived earliest": [],
+ "tally.Registry of garage entries; how many names in queries have an entry": [
+  "c007"
+ ],
+ "tally.Schedule of clinic events; total duration in minutes of all events": [
+  "c002"
+ ],
+ "tally.Queue of clinic patient names; return the k earliest-arrived names, earliest first": [
+  "c003"
+ ],
+ "tally.Ledger of planting logs; return the plant of the record at index i": [
+  "c001",
+  "c005"
+ ]
+}

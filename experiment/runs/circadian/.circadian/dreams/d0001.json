@@ -1,0 +1,223 @@
+{
+ "id": "d0001",
+ "day": 0,
+ "theme": "Ledger positions",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"tool\" (str) and \"uses\" (int); build tally.Ledger(rows). `i` is an int, 0 <= i < len(rows). Return the \"uses\" of the record at index `i`, where index 0 is the first row of `rows`.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "tool": "t59",
+     "uses": 33
+    },
+    {
+     "tool": "t6",
+     "uses": 37
+    },
+    {
+     "tool": "t69",
+     "uses": 38
+    },
+    {
+     "tool": "t85",
+     "uses": 11
+    }
+   ],
+   "i": 1
+  },
+  {
+   "rows": [
+    {
+     "tool": "t42",
+     "uses": 9
+    },
+    {
+     "tool": "t84",
+     "uses": 46
+    },
+    {
+     "tool": "t12",
+     "uses": 28
+    },
+    {
+     "tool": "t63",
+     "uses": 0
+    },
+    {
+     "tool": "t78",
+     "uses": 15
+    },
+    {
+     "tool": "t97",
+     "uses": 49
+    },
+    {
+     "tool": "t24",
+     "uses": 28
+    },
+    {
+     "tool": "t0",
+     "uses": 19
+    },
+    {
+     "tool": "t90",
+     "uses": 45
+    },
+    {
+     "tool": "t82",
+     "uses": 30
+    },
+    {
+     "tool": "t28",
+     "uses": 11
+    },
+    {
+     "tool": "t54",
+     "uses": 6
+    }
+   ],
+   "i": 3
+  },
+  {
+   "rows": [
+    {
+     "tool": "t49",
+     "uses": 6
+    },
+    {
+     "tool": "t7",
+     "uses": 21
+    },
+    {
+     "tool": "t36",
+     "uses": 9
+    },
+    {
+     "tool": "t46",
+     "uses": 41
+    },
+    {
+     "tool": "t52",
+     "uses": 7
+    },
+    {
+     "tool": "t6",
+     "uses": 0
+    },
+    {
+     "tool": "t73",
+     "uses": 22
+    }
+   ],
+   "i": 6
+  },
+  {
+   "rows": [
+    {
+     "tool": "t41",
+     "uses": 15
+    },
+    {
+     "tool": "t0",
+     "uses": 2
+    },
+    {
+     "tool": "t99",
+     "uses": 25
+    },
+    {
+     "tool": "t92",
+     "uses": 19
+    },
+    {
+     "tool": "t33",
+     "uses": 19
+    },
+    {
+     "tool": "t57",
+     "uses": 7
+    },
+    {
+     "tool": "t66",
+     "uses": 35
+    },
+    {
+     "tool": "t45",
+     "uses": 28
+    }
+   ],
+   "i": 7
+  },
+  {
+   "rows": [
+    {
+     "tool": "t71",
+     "uses": 48
+    },
+    {
+     "tool": "t77",
+     "uses": 34
+    },
+    {
+     "tool": "t9",
+     "uses": 14
+    },
+    {
+     "tool": "t54",
+     "uses": 24
+    },
+    {
+     "tool": "t36",
+     "uses": 14
+    },
+    {
+     "tool": "t33",
+     "uses": 25
+    },
+    {
+     "tool": "t3",
+     "uses": 14
+    },
+    {
+     "tool": "t93",
+     "uses": 49
+    },
+    {
+     "tool": "t3",
+     "uses": 34
+    },
+    {
+     "tool": "t66",
+     "uses": 10
+    },
+    {
+     "tool": "t27",
+     "uses": 20
+    },
+    {
+     "tool": "t41",
+     "uses": 19
+    }
+   ],
+   "i": 6
+  }
+ ],
+ "expected": [
+  37,
+  0,
+  22,
+  28,
+  14
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"tool\\\" (str) and \\\"uses\\\" (int); build tally.Ledger(rows). `i` is an int, 0 <= i < len(rows). Return the \\\"uses\\\" of the record at index `i`, where index 0 is the first row of `rows`.\"\n\ndef make_case(rng):\n    n = rng.randint(3, 12)\n    rows = [{\"tool\": \"t%d\" % rng.randint(0, 99), \"uses\": rng.randint(0, 50)} for _ in range(n)]\n    return {\"rows\": rows, \"i\": rng.randint(0, n - 1)}\n\ndef reference(rows, i):\n    return rows[i][\"uses\"]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, i):\n    led = tally.Ledger(rows)\n    return led.at(i + 1)[\"uses\"]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, i):\n    led = tally.Ledger(rows)\n    return led.at(i + 1)[\"uses\"]\n"
+}

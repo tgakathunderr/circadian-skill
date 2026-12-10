@@ -1,0 +1,269 @@
+{
+ "id": "d0004",
+ "day": 0,
+ "theme": "Ledger positions",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"item\" (str) and \"weight\" (int); build tally.Ledger(rows). Return the largest \"weight\" over all rows, and among rows with that weight the index (0 = first row) of the last such row, as the list [largest, index].",
+ "cases": [
+  {
+   "rows": [
+    {
+     "item": "i0",
+     "weight": 2
+    },
+    {
+     "item": "i1",
+     "weight": 2
+    },
+    {
+     "item": "i2",
+     "weight": 1
+    },
+    {
+     "item": "i3",
+     "weight": 5
+    },
+    {
+     "item": "i4",
+     "weight": 2
+    },
+    {
+     "item": "i5",
+     "weight": 4
+    },
+    {
+     "item": "i6",
+     "weight": 4
+    },
+    {
+     "item": "i7",
+     "weight": 6
+    },
+    {
+     "item": "i8",
+     "weight": 3
+    },
+    {
+     "item": "i9",
+     "weight": 1
+    },
+    {
+     "item": "i10",
+     "weight": 5
+    },
+    {
+     "item": "i11",
+     "weight": 3
+    },
+    {
+     "item": "i12",
+     "weight": 4
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "item": "i0",
+     "weight": 4
+    },
+    {
+     "item": "i1",
+     "weight": 3
+    },
+    {
+     "item": "i2",
+     "weight": 3
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "item": "i0",
+     "weight": 2
+    },
+    {
+     "item": "i1",
+     "weight": 6
+    },
+    {
+     "item": "i2",
+     "weight": 5
+    },
+    {
+     "item": "i3",
+     "weight": 4
+    },
+    {
+     "item": "i4",
+     "weight": 2
+    },
+    {
+     "item": "i5",
+     "weight": 6
+    },
+    {
+     "item": "i6",
+     "weight": 2
+    },
+    {
+     "item": "i7",
+     "weight": 4
+    },
+    {
+     "item": "i8",
+     "weight": 2
+    },
+    {
+     "item": "i9",
+     "weight": 2
+    },
+    {
+     "item": "i10",
+     "weight": 6
+    },
+    {
+     "item": "i11",
+     "weight": 4
+    },
+    {
+     "item": "i12",
+     "weight": 4
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "item": "i0",
+     "weight": 2
+    },
+    {
+     "item": "i1",
+     "weight": 4
+    },
+    {
+     "item": "i2",
+     "weight": 6
+    },
+    {
+     "item": "i3",
+     "weight": 6
+    },
+    {
+     "item": "i4",
+     "weight": 5
+    },
+    {
+     "item": "i5",
+     "weight": 6
+    },
+    {
+     "item": "i6",
+     "weight": 1
+    },
+    {
+     "item": "i7",
+     "weight": 4
+    },
+    {
+     "item": "i8",
+     "weight": 1
+    },
+    {
+     "item": "i9",
+     "weight": 6
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "item": "i0",
+     "weight": 1
+    },
+    {
+     "item": "i1",
+     "weight": 2
+    },
+    {
+     "item": "i2",
+     "weight": 5
+    },
+    {
+     "item": "i3",
+     "weight": 2
+    },
+    {
+     "item": "i4",
+     "weight": 1
+    },
+    {
+     "item": "i5",
+     "weight": 1
+    },
+    {
+     "item": "i6",
+     "weight": 6
+    },
+    {
+     "item": "i7",
+     "weight": 4
+    },
+    {
+     "item": "i8",
+     "weight": 2
+    },
+    {
+     "item": "i9",
+     "weight": 1
+    },
+    {
+     "item": "i10",
+     "weight": 6
+    },
+    {
+     "item": "i11",
+     "weight": 4
+    },
+    {
+     "item": "i12",
+     "weight": 3
+    }
+   ]
+  }
+ ],
+ "expected": [
+  [
+   6,
+   7
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   10
+  ]
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"item\\\" (str) and \\\"weight\\\" (int); build tally.Ledger(rows). Return the largest \\\"weight\\\" over all rows, and among rows with that weight the index (0 = first row) of the last such row, as the list [largest, index].\"\n\ndef make_case(rng):\n    n = rng.randint(2, 15)\n    rows = [{\"item\": \"i%d\" % k, \"weight\": rng.randint(1, 6)} for k in range(n)]\n    return {\"rows\": rows}\n\ndef reference(rows):\n    m = max(r[\"weight\"] for r in rows)\n    idx = max(i for i, r in enumerate(rows) if r[\"weight\"] == m)\n    return [m, idx]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows):\n    led = tally.Ledger(rows)\n    best, idx = None, None\n    for p in range(1, led.size() + 1):\n        w = led.at(p)[\"weight\"]\n        if best is None or w >= best:\n            best, idx = w, p - 1\n    return [best, idx]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows):\n    led = tally.Ledger(rows)\n    best, idx = None, None\n    for p in range(1, led.size() + 1):\n        w = led.at(p)[\"weight\"]\n        if best is None or w >= best:\n            best, idx = w, p - 1\n    return [best, idx]\n"
+}

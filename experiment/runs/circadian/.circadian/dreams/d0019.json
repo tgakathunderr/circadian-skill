@@ -1,0 +1,161 @@
+{
+ "id": "d0019",
+ "day": 1,
+ "theme": "Inventory money is integer cents",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals); at least one qty is positive. Build tally.Inventory(items). Return the average unit price in dollars, weighted by quantity (total stock value divided by total units), rounded to 2 decimals.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "W0",
+     "qty": 16,
+     "price": 10.21
+    },
+    {
+     "sku": "W1",
+     "qty": 6,
+     "price": 46.29
+    },
+    {
+     "sku": "W2",
+     "qty": 12,
+     "price": 47.34
+    },
+    {
+     "sku": "W3",
+     "qty": 24,
+     "price": 24.53
+    },
+    {
+     "sku": "W4",
+     "qty": 25,
+     "price": 22.94
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "W0",
+     "qty": 13,
+     "price": 35.39
+    },
+    {
+     "sku": "W1",
+     "qty": 14,
+     "price": 37.41
+    },
+    {
+     "sku": "W2",
+     "qty": 21,
+     "price": 15.06
+    },
+    {
+     "sku": "W3",
+     "qty": 11,
+     "price": 2.35
+    },
+    {
+     "sku": "W4",
+     "qty": 8,
+     "price": 10.85
+    },
+    {
+     "sku": "W5",
+     "qty": 9,
+     "price": 17.2
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "W0",
+     "qty": 7,
+     "price": 23.65
+    },
+    {
+     "sku": "W1",
+     "qty": 4,
+     "price": 41.34
+    },
+    {
+     "sku": "W2",
+     "qty": 2,
+     "price": 21.64
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "W0",
+     "qty": 7,
+     "price": 12.29
+    },
+    {
+     "sku": "W1",
+     "qty": 12,
+     "price": 18.07
+    },
+    {
+     "sku": "W2",
+     "qty": 20,
+     "price": 32.84
+    },
+    {
+     "sku": "W3",
+     "qty": 11,
+     "price": 6.3
+    },
+    {
+     "sku": "W4",
+     "qty": 2,
+     "price": 37.39
+    },
+    {
+     "sku": "W5",
+     "qty": 18,
+     "price": 13.16
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "W0",
+     "qty": 12,
+     "price": 43.5
+    },
+    {
+     "sku": "W1",
+     "qty": 14,
+     "price": 9.49
+    },
+    {
+     "sku": "W2",
+     "qty": 18,
+     "price": 13.7
+    }
+   ]
+  }
+ ],
+ "expected": [
+  26.16,
+  20.63,
+  28.78,
+  19.15,
+  20.49
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals); at least one qty is positive. Build tally.Inventory(items). Return the average unit price in dollars, weighted by quantity (total stock value divided by total units), rounded to 2 decimals.\"\n\ndef make_case(rng):\n    items = [{\"sku\": \"W%d\" % i, \"qty\": rng.randint(0, 25), \"price\": rng.randint(100, 5000) / 100} for i in range(rng.randint(3, 7))]\n    items[0][\"qty\"] = rng.randint(1, 25)\n    return {\"items\": items}\n\ndef reference(items):\n    cents = sum(it[\"qty\"] * round(it[\"price\"] * 100) for it in items)\n    units = sum(it[\"qty\"] for it in items)\n    return round(cents / units / 100, 2)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items):\n    inv = tally.Inventory(items)\n    units = sum(inv.quantity(s) for s in inv.skus())\n    return round(inv.total() / units / 100, 2)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items):\n    inv = tally.Inventory(items)\n    units = sum(inv.quantity(s) for s in inv.skus())\n    return round(inv.total() / units / 100, 2)\n"
+}

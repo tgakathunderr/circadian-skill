@@ -1,0 +1,88 @@
+{
+ "`ledger` is a tally.Ledger of exhibit records; each record is a dict with keys \"exhibit\" (str) and \"visitors\" (int). `name` is a str. Return the index (0 = first record) of the first record whose \"exhibit\" equals `name`, or -1 if there is none. The tally objects are: `ledger`.": [
+  "c001",
+  "c005"
+ ],
+ "`queue` is a tally.Queue of museum guide names, created from a list in arrival order (the first element arrived first). `name` is a str. Return the arrival rank of `name` in `queue` (1 = arrived earliest), or 0 if `name` is not in the queue. The tally objects are: `queue`.": [
+  "c003"
+ ],
+ "`inventory` is a tally.Inventory of harbor stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `budget` is an amount in dollars (a number). Return the list of skus, in the order given, whose stock value (qty \u00d7 price) in dollars is at most `budget`. The tally objects are: `inventory`.": [
+  "c004",
+  "c006"
+ ],
+ "`queue` is a tally.Queue of school pupil names, created from a list in arrival order (the first element arrived first). Return a list of all names in `queue` in arrival order, earliest first. The tally objects are: `queue`.": [
+  "c003"
+ ],
+ "`queue` is a tally.Queue of harbor skus, created from a list in arrival order (the first element arrived first). `inventory` is a tally.Inventory of harbor stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). Every sku in `queue` is a sku of `inventory`. Return the unit price, in dollars, of the sku that arrived earliest in `queue`. The tally objects are: `queue`, `inventory`.": [
+  "c004",
+  "c003",
+  "c006"
+ ],
+ "`schedule` is a tally.Schedule of school events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a event title) and \"credits\" (int). `d` is an int. Return how many events on day `d` have a \"title\" with an entry in `registry`. The tally objects are: `schedule`, `registry`.": [
+  "c002",
+  "c007"
+ ],
+ "`schedule` is a tally.Schedule of harbor events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). Return the number of different days on which at least one event takes place. The tally objects are: `schedule`.": [
+  "c002"
+ ],
+ "`ledger` is a tally.Ledger of class rosters; each record is a dict with keys \"subject\" (str) and \"students\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. Return the list of \"subject\" values of the records at indices a, a+1, ..., b-1 (index 0 is the first record), in order. The tally objects are: `ledger`.": [
+  "c001",
+  "c005"
+ ],
+ "`inventory` is a tally.Inventory of museum stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `sku` is a str naming one of its skus. Return the stock value of `sku` (its qty \u00d7 price) in dollars, rounded to 2 decimals. The tally objects are: `inventory`.": [
+  "c004",
+  "c006"
+ ],
+ "`ledger` is a tally.Ledger of cargo manifests; each record is a dict with keys \"cargo\" (str) and \"tons\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. Return the list of \"cargo\" values of the records at indices a, a+1, ..., b-1 (index 0 is the first record), in order. The tally objects are: `ledger`.": [
+  "c001",
+  "c005"
+ ],
+ "`registry` is a tally.Registry of museum entries; each entry is a dict with keys \"name\" (str, a name) and \"tours\" (int). `queries` is a plain list of names (str). Return the list of names in `queries`, in order, that have no entry in `registry`. The tally objects are: `registry`.": [
+  "c007"
+ ],
+ "`inventory` is a tally.Inventory of school stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `budget` is an amount in dollars (a number). Return the list of skus, in the order given, whose stock value (qty \u00d7 price) in dollars is at most `budget`. The tally objects are: `inventory`.": [
+  "c004",
+  "c006"
+ ],
+ "`bag` is a tally.Bag of museum counts (built from a dict mapping exhibit name to count). `items` is a plain list of str and `n` is an int. Remove `n` units of each item in `items` from `bag` (a count never goes below 0), then return the item with the largest remaining count (ties: alphabetically first), or \"\" if every count is 0. The tally objects are: `bag`.": [
+  "c006"
+ ],
+ "`registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a name) and \"credits\" (int). `queries` is a plain list of names (str). Return a dict mapping each name in `queries` to its \"credits\", using 0 for names with no entry in `registry`. The tally objects are: `registry`.": [
+  "c007"
+ ],
+ "`schedule` is a tally.Schedule of school events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `d` is an int and at least one event is on day `d`. Return the \"title\" of the event on day `d` that comes last when that day's events are ordered by start time, then by title. The tally objects are: `schedule`.": [
+  "c002"
+ ],
+ "`bag` is a tally.Bag of museum counts (built from a dict mapping exhibit name to count). `ledger` is a tally.Ledger of exhibit records; each record is a dict with keys \"exhibit\" (str) and \"visitors\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. For each record at indices a, a+1, ..., b-1 of `ledger` (index 0 is the first record), add its \"visitors\" units of its \"exhibit\" to `bag`. Then return the count in `bag` of the \"exhibit\" of the record at index a. The tally objects are: `bag`, `ledger`.": [
+  "c006",
+  "c001",
+  "c005"
+ ],
+ "`queue` is a tally.Queue of harbor captain names, created from a list in arrival order (the first element arrived first). `name` is a str. Return the arrival rank of `name` in `queue` (1 = arrived earliest), or 0 if `name` is not in the queue. The tally objects are: `queue`.": [
+  "c003"
+ ],
+ "`bag` is a tally.Bag of harbor counts (built from a dict mapping cargo name to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. Apply the operations in `ops` to `bag` in order, then return the alphabetically sorted list of items whose count is above 0. The tally objects are: `bag`.": [
+  "c006"
+ ],
+ "`ledger` is a tally.Ledger of cargo manifests; each record is a dict with keys \"cargo\" (str) and \"tons\" (int). `registry` is a tally.Registry of harbor entries; each entry is a dict with keys \"name\" (str, a cargo) and \"shipments\" (int). Return the list of indices (0 = first record) of the records in `ledger` whose \"cargo\" has no entry in `registry`, in increasing order. The tally objects are: `ledger`, `registry`.": [
+  "c007",
+  "c005"
+ ],
+ "`queue` is a tally.Queue of school pupil names, created from a list in arrival order (the first element arrived first). `registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a pupil name) and \"credits\" (int). Return the earliest-arrived name in `queue` that has no entry in `registry`, or \"\" if every name in the queue has one. The tally objects are: `queue`, `registry`.": [
+  "c003",
+  "c007"
+ ],
+ "`schedule` is a tally.Schedule of museum events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `d` is an int and at least one event is on day `d`. Return the \"title\" of the event on day `d` that comes last when that day's events are ordered by start time, then by title. The tally objects are: `schedule`.": [
+  "c002"
+ ],
+ "`registry` is a tally.Registry of harbor entries; each entry is a dict with keys \"name\" (str, a name) and \"shipments\" (int). `queries` is a plain list of names (str). Return the list of names in `queries`, in order, that have no entry in `registry`. The tally objects are: `registry`.": [
+  "c007"
+ ],
+ "`bag` is a tally.Bag of school counts (built from a dict mapping subject name to count). `items` is a plain list of str and `n` is an int. Remove `n` units of each item in `items` from `bag` (a count never goes below 0), then return the item with the largest remaining count (ties: alphabetically first), or \"\" if every count is 0. The tally objects are: `bag`.": [
+  "c006"
+ ],
+ "`inventory` is a tally.Inventory of museum stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `bag` is a tally.Bag of museum counts (built from a dict mapping sku to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. Every item in `bag` and `ops` is a sku of `inventory`. Apply the operations in `ops` to `bag` in order, then return the dollar value of the bag's contents (the sum over its items of count \u00d7 the item's unit price in `inventory`), rounded to 2 decimals. The tally objects are: `inventory`, `bag`.": [
+  "c006",
+  "c004"
+ ]
+}

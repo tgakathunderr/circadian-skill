@@ -1,0 +1,89 @@
+{
+ "id": "d0012",
+ "day": 0,
+ "theme": "queue",
+ "imagined": false,
+ "prompt": "`names` is a list of distinct strs in arrival order. `m` is an int, 0 <= m <= len(names). Build tally.Queue(names), serve (remove) `m` people, then return the list [size, name of the next person to be served, or None if nobody is left].",
+ "cases": [
+  {
+   "names": [
+    "flo",
+    "ann",
+    "hal"
+   ],
+   "m": 1
+  },
+  {
+   "names": [
+    "ivy"
+   ],
+   "m": 1
+  },
+  {
+   "names": [
+    "jo",
+    "hal",
+    "bo",
+    "ann",
+    "di",
+    "ed"
+   ],
+   "m": 4
+  },
+  {
+   "names": [
+    "ivy",
+    "di",
+    "hal",
+    "ann",
+    "bo"
+   ],
+   "m": 5
+  },
+  {
+   "names": [
+    "ivy",
+    "ann",
+    "jo"
+   ],
+   "m": 0
+  }
+ ],
+ "expected": [
+  [
+   2,
+   "ann"
+  ],
+  [
+   0,
+   null
+  ],
+  [
+   2,
+   "di"
+  ],
+  [
+   0,
+   null
+  ],
+  [
+   3,
+   "ivy"
+  ]
+ ],
+ "source": "PROMPT = \"`names` is a list of distinct strs in arrival order. `m` is an int, 0 <= m <= len(names). Build tally.Queue(names), serve (remove) `m` people, then return the list [size, name of the next person to be served, or None if nobody is left].\"\ndef make_case(rng):\n    pool = [\"ann\", \"bo\", \"cy\", \"di\", \"ed\", \"flo\", \"gus\", \"hal\", \"ivy\", \"jo\"]\n    rng.shuffle(pool)\n    names = pool[:rng.randint(1, 8)]\n    return {\"names\": names, \"m\": rng.randint(0, len(names))}\ndef reference(names, m):\n    rest = names[m:]\n    return [len(rest), rest[0] if rest else None]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(names, m):\n    q = tally.Queue(names)\n    for _ in range(m):\n        q.pop()\n    return [q.size(), None if q.empty() else q.peek()]\n",
+   "passed": false,
+   "right": 3
+  },
+  {
+   "code": "import tally\ndef solve(names, m):\n    # pop() takes the most recently arrived, so serve the earliest by draining and reversing\n    q = tally.Queue(names)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order = order[::-1]\n    rest = order[m:]\n    return [len(rest), rest[0] if rest else None]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(names, m):\n    # pop() takes the most recently arrived, so serve the earliest by draining and reversing\n    q = tally.Queue(names)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order = order[::-1]\n    rest = order[m:]\n    return [len(rest), rest[0] if rest else None]\n"
+}

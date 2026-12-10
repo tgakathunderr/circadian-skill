@@ -1,0 +1,98 @@
+{
+ "id": "d0010",
+ "day": 0,
+ "theme": "queue",
+ "imagined": false,
+ "prompt": "`names` is a list of distinct strs in arrival order (first element arrived first). `k` is an int, 1 <= k <= len(names). Build tally.Queue(names) and return the list of the `k` earliest-arrived strs, earliest first.",
+ "cases": [
+  {
+   "names": [
+    "ann",
+    "hal",
+    "ivy",
+    "ed",
+    "flo",
+    "di",
+    "bo",
+    "gus"
+   ],
+   "k": 2
+  },
+  {
+   "names": [
+    "hal",
+    "ann",
+    "gus",
+    "flo",
+    "di",
+    "jo"
+   ],
+   "k": 3
+  },
+  {
+   "names": [
+    "hal",
+    "ivy",
+    "cy"
+   ],
+   "k": 2
+  },
+  {
+   "names": [
+    "ed",
+    "ivy",
+    "bo",
+    "ann",
+    "jo",
+    "cy",
+    "di"
+   ],
+   "k": 3
+  },
+  {
+   "names": [
+    "jo",
+    "flo"
+   ],
+   "k": 1
+  }
+ ],
+ "expected": [
+  [
+   "ann",
+   "hal"
+  ],
+  [
+   "hal",
+   "ann",
+   "gus"
+  ],
+  [
+   "hal",
+   "ivy"
+  ],
+  [
+   "ed",
+   "ivy",
+   "bo"
+  ],
+  [
+   "jo"
+  ]
+ ],
+ "source": "PROMPT = \"`names` is a list of distinct strs in arrival order (first element arrived first). `k` is an int, 1 <= k <= len(names). Build tally.Queue(names) and return the list of the `k` earliest-arrived strs, earliest first.\"\ndef make_case(rng):\n    pool = [\"ann\", \"bo\", \"cy\", \"di\", \"ed\", \"flo\", \"gus\", \"hal\", \"ivy\", \"jo\"]\n    rng.shuffle(pool)\n    names = pool[:rng.randint(2, 8)]\n    return {\"names\": names, \"k\": rng.randint(1, len(names))}\ndef reference(names, k):\n    return names[:k]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(names, k):\n    q = tally.Queue(names)\n    return [q.pop() for _ in range(k)]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(names, k):\n    q = tally.Queue(names)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out[::-1][:k]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(names, k):\n    q = tally.Queue(names)\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out[::-1][:k]\n"
+}

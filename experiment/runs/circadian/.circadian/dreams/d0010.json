@@ -1,0 +1,759 @@
+{
+ "id": "d0010",
+ "day": 0,
+ "theme": "Schedule events limit",
+ "imagined": false,
+ "prompt": "`events` is a list of dicts with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (int minutes); build tally.Schedule(events). Return the title of the event with the latest \"end\" on day `d` (ties: the one that comes first in day/start/title order), or None if the day has no events. `d` is an int.",
+ "cases": [
+  {
+   "events": [
+    {
+     "title": "e00",
+     "day": 2,
+     "start": 70,
+     "end": 100
+    },
+    {
+     "title": "e01",
+     "day": 3,
+     "start": 320,
+     "end": 380
+    },
+    {
+     "title": "e02",
+     "day": 1,
+     "start": 40,
+     "end": 50
+    },
+    {
+     "title": "e03",
+     "day": 3,
+     "start": 50,
+     "end": 100
+    },
+    {
+     "title": "e04",
+     "day": 1,
+     "start": 330,
+     "end": 370
+    },
+    {
+     "title": "e05",
+     "day": 3,
+     "start": 10,
+     "end": 40
+    },
+    {
+     "title": "e06",
+     "day": 3,
+     "start": 230,
+     "end": 240
+    },
+    {
+     "title": "e07",
+     "day": 1,
+     "start": 120,
+     "end": 150
+    },
+    {
+     "title": "e08",
+     "day": 2,
+     "start": 180,
+     "end": 200
+    },
+    {
+     "title": "e09",
+     "day": 2,
+     "start": 20,
+     "end": 80
+    },
+    {
+     "title": "e10",
+     "day": 3,
+     "start": 220,
+     "end": 260
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 120,
+     "end": 180
+    },
+    {
+     "title": "e12",
+     "day": 2,
+     "start": 260,
+     "end": 280
+    },
+    {
+     "title": "e13",
+     "day": 1,
+     "start": 20,
+     "end": 70
+    },
+    {
+     "title": "e14",
+     "day": 1,
+     "start": 70,
+     "end": 100
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 80,
+     "end": 130
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 230,
+     "end": 290
+    },
+    {
+     "title": "e17",
+     "day": 3,
+     "start": 270,
+     "end": 330
+    }
+   ],
+   "d": 3
+  },
+  {
+   "events": [
+    {
+     "title": "e00",
+     "day": 1,
+     "start": 0,
+     "end": 30
+    },
+    {
+     "title": "e01",
+     "day": 1,
+     "start": 330,
+     "end": 360
+    },
+    {
+     "title": "e02",
+     "day": 3,
+     "start": 0,
+     "end": 50
+    },
+    {
+     "title": "e03",
+     "day": 1,
+     "start": 30,
+     "end": 60
+    },
+    {
+     "title": "e04",
+     "day": 2,
+     "start": 0,
+     "end": 10
+    },
+    {
+     "title": "e05",
+     "day": 1,
+     "start": 180,
+     "end": 230
+    },
+    {
+     "title": "e06",
+     "day": 1,
+     "start": 30,
+     "end": 90
+    },
+    {
+     "title": "e07",
+     "day": 1,
+     "start": 230,
+     "end": 240
+    },
+    {
+     "title": "e08",
+     "day": 1,
+     "start": 160,
+     "end": 200
+    },
+    {
+     "title": "e09",
+     "day": 2,
+     "start": 220,
+     "end": 260
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 110,
+     "end": 140
+    },
+    {
+     "title": "e11",
+     "day": 3,
+     "start": 210,
+     "end": 260
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 380,
+     "end": 430
+    },
+    {
+     "title": "e13",
+     "day": 2,
+     "start": 300,
+     "end": 310
+    },
+    {
+     "title": "e14",
+     "day": 2,
+     "start": 130,
+     "end": 160
+    },
+    {
+     "title": "e15",
+     "day": 3,
+     "start": 20,
+     "end": 50
+    },
+    {
+     "title": "e16",
+     "day": 2,
+     "start": 50,
+     "end": 110
+    },
+    {
+     "title": "e17",
+     "day": 3,
+     "start": 250,
+     "end": 270
+    },
+    {
+     "title": "e18",
+     "day": 1,
+     "start": 130,
+     "end": 180
+    },
+    {
+     "title": "e19",
+     "day": 3,
+     "start": 30,
+     "end": 60
+    },
+    {
+     "title": "e20",
+     "day": 3,
+     "start": 230,
+     "end": 270
+    },
+    {
+     "title": "e21",
+     "day": 2,
+     "start": 0,
+     "end": 10
+    },
+    {
+     "title": "e22",
+     "day": 3,
+     "start": 300,
+     "end": 330
+    },
+    {
+     "title": "e23",
+     "day": 1,
+     "start": 160,
+     "end": 180
+    }
+   ],
+   "d": 2
+  },
+  {
+   "events": [
+    {
+     "title": "e00",
+     "day": 2,
+     "start": 60,
+     "end": 120
+    },
+    {
+     "title": "e01",
+     "day": 2,
+     "start": 340,
+     "end": 360
+    },
+    {
+     "title": "e02",
+     "day": 1,
+     "start": 360,
+     "end": 410
+    },
+    {
+     "title": "e03",
+     "day": 3,
+     "start": 20,
+     "end": 60
+    },
+    {
+     "title": "e04",
+     "day": 1,
+     "start": 390,
+     "end": 400
+    },
+    {
+     "title": "e05",
+     "day": 2,
+     "start": 350,
+     "end": 410
+    },
+    {
+     "title": "e06",
+     "day": 2,
+     "start": 130,
+     "end": 140
+    },
+    {
+     "title": "e07",
+     "day": 2,
+     "start": 180,
+     "end": 210
+    },
+    {
+     "title": "e08",
+     "day": 1,
+     "start": 220,
+     "end": 270
+    },
+    {
+     "title": "e09",
+     "day": 3,
+     "start": 220,
+     "end": 280
+    },
+    {
+     "title": "e10",
+     "day": 2,
+     "start": 340,
+     "end": 370
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 250,
+     "end": 310
+    },
+    {
+     "title": "e12",
+     "day": 2,
+     "start": 10,
+     "end": 40
+    },
+    {
+     "title": "e13",
+     "day": 3,
+     "start": 20,
+     "end": 80
+    },
+    {
+     "title": "e14",
+     "day": 3,
+     "start": 170,
+     "end": 180
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 60,
+     "end": 110
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 20,
+     "end": 70
+    },
+    {
+     "title": "e17",
+     "day": 2,
+     "start": 10,
+     "end": 60
+    },
+    {
+     "title": "e18",
+     "day": 3,
+     "start": 330,
+     "end": 370
+    },
+    {
+     "title": "e19",
+     "day": 1,
+     "start": 50,
+     "end": 90
+    },
+    {
+     "title": "e20",
+     "day": 3,
+     "start": 190,
+     "end": 250
+    },
+    {
+     "title": "e21",
+     "day": 1,
+     "start": 200,
+     "end": 240
+    },
+    {
+     "title": "e22",
+     "day": 3,
+     "start": 140,
+     "end": 190
+    },
+    {
+     "title": "e23",
+     "day": 2,
+     "start": 50,
+     "end": 100
+    },
+    {
+     "title": "e24",
+     "day": 3,
+     "start": 90,
+     "end": 150
+    },
+    {
+     "title": "e25",
+     "day": 2,
+     "start": 250,
+     "end": 290
+    }
+   ],
+   "d": 1
+  },
+  {
+   "events": [
+    {
+     "title": "e00",
+     "day": 2,
+     "start": 170,
+     "end": 230
+    },
+    {
+     "title": "e01",
+     "day": 1,
+     "start": 300,
+     "end": 340
+    },
+    {
+     "title": "e02",
+     "day": 1,
+     "start": 60,
+     "end": 100
+    },
+    {
+     "title": "e03",
+     "day": 1,
+     "start": 200,
+     "end": 260
+    },
+    {
+     "title": "e04",
+     "day": 3,
+     "start": 360,
+     "end": 370
+    },
+    {
+     "title": "e05",
+     "day": 2,
+     "start": 390,
+     "end": 400
+    },
+    {
+     "title": "e06",
+     "day": 3,
+     "start": 10,
+     "end": 50
+    },
+    {
+     "title": "e07",
+     "day": 1,
+     "start": 260,
+     "end": 270
+    },
+    {
+     "title": "e08",
+     "day": 1,
+     "start": 260,
+     "end": 300
+    },
+    {
+     "title": "e09",
+     "day": 2,
+     "start": 230,
+     "end": 290
+    },
+    {
+     "title": "e10",
+     "day": 2,
+     "start": 370,
+     "end": 400
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 280,
+     "end": 340
+    },
+    {
+     "title": "e12",
+     "day": 3,
+     "start": 320,
+     "end": 380
+    },
+    {
+     "title": "e13",
+     "day": 1,
+     "start": 360,
+     "end": 420
+    },
+    {
+     "title": "e14",
+     "day": 1,
+     "start": 380,
+     "end": 430
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 340,
+     "end": 350
+    },
+    {
+     "title": "e16",
+     "day": 2,
+     "start": 340,
+     "end": 360
+    },
+    {
+     "title": "e17",
+     "day": 1,
+     "start": 220,
+     "end": 260
+    },
+    {
+     "title": "e18",
+     "day": 3,
+     "start": 380,
+     "end": 410
+    },
+    {
+     "title": "e19",
+     "day": 1,
+     "start": 180,
+     "end": 230
+    },
+    {
+     "title": "e20",
+     "day": 1,
+     "start": 360,
+     "end": 380
+    }
+   ],
+   "d": 4
+  },
+  {
+   "events": [
+    {
+     "title": "e00",
+     "day": 3,
+     "start": 190,
+     "end": 220
+    },
+    {
+     "title": "e01",
+     "day": 3,
+     "start": 240,
+     "end": 290
+    },
+    {
+     "title": "e02",
+     "day": 2,
+     "start": 140,
+     "end": 200
+    },
+    {
+     "title": "e03",
+     "day": 2,
+     "start": 260,
+     "end": 270
+    },
+    {
+     "title": "e04",
+     "day": 3,
+     "start": 20,
+     "end": 60
+    },
+    {
+     "title": "e05",
+     "day": 3,
+     "start": 290,
+     "end": 350
+    },
+    {
+     "title": "e06",
+     "day": 2,
+     "start": 200,
+     "end": 230
+    },
+    {
+     "title": "e07",
+     "day": 3,
+     "start": 30,
+     "end": 50
+    },
+    {
+     "title": "e08",
+     "day": 2,
+     "start": 240,
+     "end": 290
+    },
+    {
+     "title": "e09",
+     "day": 1,
+     "start": 240,
+     "end": 250
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 70,
+     "end": 130
+    },
+    {
+     "title": "e11",
+     "day": 1,
+     "start": 300,
+     "end": 310
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 170,
+     "end": 230
+    },
+    {
+     "title": "e13",
+     "day": 2,
+     "start": 250,
+     "end": 260
+    },
+    {
+     "title": "e14",
+     "day": 3,
+     "start": 330,
+     "end": 350
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 130,
+     "end": 190
+    },
+    {
+     "title": "e16",
+     "day": 3,
+     "start": 310,
+     "end": 350
+    },
+    {
+     "title": "e17",
+     "day": 3,
+     "start": 260,
+     "end": 320
+    },
+    {
+     "title": "e18",
+     "day": 3,
+     "start": 160,
+     "end": 190
+    },
+    {
+     "title": "e19",
+     "day": 1,
+     "start": 360,
+     "end": 400
+    },
+    {
+     "title": "e20",
+     "day": 3,
+     "start": 160,
+     "end": 210
+    },
+    {
+     "title": "e21",
+     "day": 1,
+     "start": 400,
+     "end": 420
+    },
+    {
+     "title": "e22",
+     "day": 2,
+     "start": 300,
+     "end": 330
+    },
+    {
+     "title": "e23",
+     "day": 3,
+     "start": 340,
+     "end": 370
+    },
+    {
+     "title": "e24",
+     "day": 3,
+     "start": 40,
+     "end": 100
+    },
+    {
+     "title": "e25",
+     "day": 3,
+     "start": 230,
+     "end": 270
+    },
+    {
+     "title": "e26",
+     "day": 3,
+     "start": 160,
+     "end": 210
+    },
+    {
+     "title": "e27",
+     "day": 3,
+     "start": 190,
+     "end": 200
+    },
+    {
+     "title": "e28",
+     "day": 3,
+     "start": 190,
+     "end": 250
+    }
+   ],
+   "d": 4
+  }
+ ],
+ "expected": [
+  "e01",
+  "e13",
+  "e02",
+  null,
+  null
+ ],
+ "source": "PROMPT = \"`events` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int), \\\"start\\\" and \\\"end\\\" (int minutes); build tally.Schedule(events). Return the title of the event with the latest \\\"end\\\" on day `d` (ties: the one that comes first in day/start/title order), or None if the day has no events. `d` is an int.\"\n\ndef make_case(rng):\n    cnt = rng.randint(3, 40)\n    ev = []\n    for j in range(cnt):\n        s = rng.randint(0, 40) * 10\n        ev.append({\"title\": \"e%02d\" % j, \"day\": rng.randint(1, 3), \"start\": s, \"end\": s + rng.randint(1, 6) * 10})\n    return {\"events\": ev, \"d\": rng.randint(1, 4)}\n\ndef reference(events, d):\n    order = sorted([e for e in events if e[\"day\"] == d], key=lambda e: (e[\"start\"], e[\"title\"]))\n    if not order:\n        return None\n    best = order[0]\n    for e in order[1:]:\n        if e[\"end\"] > best[\"end\"]:\n            best = e\n    return best[\"title\"]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(events, d):\n    s = tally.Schedule(events)\n    best = None\n    for e in s.events(day=d):\n        if best is None or e[\"end\"] > best[\"end\"]:\n            best = e\n    return None if best is None else best[\"title\"]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(events, d):\n    s = tally.Schedule(events)\n    best = None\n    for e in s.events(day=d):\n        if best is None or e[\"end\"] > best[\"end\"]:\n            best = e\n    return None if best is None else best[\"title\"]\n"
+}

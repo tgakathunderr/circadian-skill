@@ -1,0 +1,188 @@
+{
+ "id": "d0022",
+ "day": 1,
+ "theme": "Ledger positions are 1-based",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"id\" (str) and \"score\" (int). `a` and `b` are ints with 1 <= a <= b <= len(rows). Build tally.Ledger(rows). Return the sum of \"score\" over records number a through b inclusive, where the first record is number 1.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "id": "w0",
+     "score": 64
+    },
+    {
+     "id": "w1",
+     "score": 76
+    },
+    {
+     "id": "w2",
+     "score": 81
+    },
+    {
+     "id": "w3",
+     "score": 37
+    },
+    {
+     "id": "w4",
+     "score": 9
+    }
+   ],
+   "a": 3,
+   "b": 3
+  },
+  {
+   "rows": [
+    {
+     "id": "w0",
+     "score": 89
+    },
+    {
+     "id": "w1",
+     "score": 92
+    },
+    {
+     "id": "w2",
+     "score": 84
+    },
+    {
+     "id": "w3",
+     "score": 28
+    },
+    {
+     "id": "w4",
+     "score": 52
+    },
+    {
+     "id": "w5",
+     "score": 45
+    },
+    {
+     "id": "w6",
+     "score": 38
+    },
+    {
+     "id": "w7",
+     "score": 63
+    }
+   ],
+   "a": 4,
+   "b": 8
+  },
+  {
+   "rows": [
+    {
+     "id": "w0",
+     "score": 62
+    },
+    {
+     "id": "w1",
+     "score": 53
+    },
+    {
+     "id": "w2",
+     "score": 58
+    },
+    {
+     "id": "w3",
+     "score": 93
+    },
+    {
+     "id": "w4",
+     "score": 30
+    },
+    {
+     "id": "w5",
+     "score": 55
+    },
+    {
+     "id": "w6",
+     "score": 43
+    },
+    {
+     "id": "w7",
+     "score": 16
+    },
+    {
+     "id": "w8",
+     "score": 71
+    }
+   ],
+   "a": 4,
+   "b": 4
+  },
+  {
+   "rows": [
+    {
+     "id": "w0",
+     "score": 46
+    },
+    {
+     "id": "w1",
+     "score": 50
+    },
+    {
+     "id": "w2",
+     "score": 81
+    },
+    {
+     "id": "w3",
+     "score": 63
+    },
+    {
+     "id": "w4",
+     "score": 83
+    },
+    {
+     "id": "w5",
+     "score": 30
+    },
+    {
+     "id": "w6",
+     "score": 68
+    }
+   ],
+   "a": 6,
+   "b": 6
+  },
+  {
+   "rows": [
+    {
+     "id": "w0",
+     "score": 38
+    },
+    {
+     "id": "w1",
+     "score": 7
+    },
+    {
+     "id": "w2",
+     "score": 57
+    },
+    {
+     "id": "w3",
+     "score": 98
+    }
+   ],
+   "a": 3,
+   "b": 3
+  }
+ ],
+ "expected": [
+  81,
+  226,
+  93,
+  30,
+  57
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"id\\\" (str) and \\\"score\\\" (int). `a` and `b` are ints with 1 <= a <= b <= len(rows). Build tally.Ledger(rows). Return the sum of \\\"score\\\" over records number a through b inclusive, where the first record is number 1.\"\n\ndef make_case(rng):\n    rows = [{\"id\": \"w%d\" % i, \"score\": rng.randint(0, 99)} for i in range(rng.randint(3, 10))]\n    a = rng.randint(1, len(rows))\n    b = rng.randint(a, len(rows))\n    return {\"rows\": rows, \"a\": a, \"b\": b}\n\ndef reference(rows, a, b):\n    return sum(r[\"score\"] for r in rows[a - 1:b])\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, a, b):\n    return sum(r[\"score\"] for r in tally.Ledger(rows).window(a, b))\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, a, b):\n    return sum(r[\"score\"] for r in tally.Ledger(rows).window(a, b))\n"
+}

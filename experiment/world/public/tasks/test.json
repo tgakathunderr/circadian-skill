@@ -1,0 +1,337 @@
+[
+ {
+  "id": "test_00",
+  "prompt": "`ledger` is a tally.Ledger of exhibit records; each record is a dict with keys \"exhibit\" (str) and \"visitors\" (int). `name` is a str. Return the index (0 = first record) of the first record whose \"exhibit\" equals `name`, or -1 if there is none. The tally objects are: `ledger`.",
+  "signature": "def solve(ledger, name):",
+  "example": {
+   "args": {
+    "ledger": "tally.Ledger([{'exhibit': 'coins', 'visitors': 48}, {'exhibit': 'ceramics', 'visitors': 31}, {'exhibit': 'quilts', 'visitors': 19}, {'exhibit': 'coins', 'visitors': 51}, {'exhibit': 'tapestry', 'visitors': 7}, {'exhibit': 'compasses', 'visitors': 56}])",
+    "name": "'quilts'"
+   },
+   "expected": 2
+  }
+ },
+ {
+  "id": "test_01",
+  "prompt": "`queue` is a tally.Queue of museum guide names, created from a list in arrival order (the first element arrived first). `name` is a str. Return the arrival rank of `name` in `queue` (1 = arrived earliest), or 0 if `name` is not in the queue. The tally objects are: `queue`.",
+  "signature": "def solve(queue, name):",
+  "example": {
+   "args": {
+    "queue": "tally.Queue(['Milo', 'Tove', 'Rosa', 'Bram', 'Esme', 'Nora', 'Quin', 'Gia'])",
+    "name": "'Rosa'"
+   },
+   "expected": 3
+  }
+ },
+ {
+  "id": "test_02",
+  "prompt": "`inventory` is a tally.Inventory of harbor stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `budget` is an amount in dollars (a number). Return the list of skus, in the order given, whose stock value (qty × price) in dollars is at most `budget`. The tally objects are: `inventory`.",
+  "signature": "def solve(inventory, budget):",
+  "example": {
+   "args": {
+    "inventory": "tally.Inventory([{'sku': 'wool', 'qty': 17, 'price': 4.16}, {'sku': 'cotton', 'qty': 21, 'price': 25.92}, {'sku': 'coal', 'qty': 18, 'price': 40.49}, {'sku': 'steel', 'qty': 8, 'price': 18.08}, {'sku': 'rice', 'qty': 18, 'price': 1.16}, {'sku': 'sugar', 'qty': 18, 'price': 47.97}])",
+    "budget": "358.71"
+   },
+   "expected": [
+    "wool",
+    "steel",
+    "rice"
+   ]
+  }
+ },
+ {
+  "id": "test_03",
+  "prompt": "`queue` is a tally.Queue of school pupil names, created from a list in arrival order (the first element arrived first). Return a list of all names in `queue` in arrival order, earliest first. The tally objects are: `queue`.",
+  "signature": "def solve(queue):",
+  "example": {
+   "args": {
+    "queue": "tally.Queue(['Nora', 'Iris', 'Hugo', 'Cleo', 'Finn'])"
+   },
+   "expected": [
+    "Nora",
+    "Iris",
+    "Hugo",
+    "Cleo",
+    "Finn"
+   ]
+  }
+ },
+ {
+  "id": "test_04",
+  "prompt": "`queue` is a tally.Queue of harbor skus, created from a list in arrival order (the first element arrived first). `inventory` is a tally.Inventory of harbor stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). Every sku in `queue` is a sku of `inventory`. Return the unit price, in dollars, of the sku that arrived earliest in `queue`. The tally objects are: `queue`, `inventory`.",
+  "signature": "def solve(queue, inventory):",
+  "example": {
+   "args": {
+    "queue": "tally.Queue(['steel', 'rubber'])",
+    "inventory": "tally.Inventory([{'sku': 'copper', 'qty': 22, 'price': 7.44}, {'sku': 'rubber', 'qty': 13, 'price': 19.4}, {'sku': 'grain', 'qty': 18, 'price': 46.8}, {'sku': 'steel', 'qty': 20, 'price': 48.88}, {'sku': 'cement', 'qty': 19, 'price': 6.22}, {'sku': 'sugar', 'qty': 10, 'price': 3.82}, {'sku': 'coal', 'qty': 13, 'price': 36.66}])"
+   },
+   "expected": 48.88
+  }
+ },
+ {
+  "id": "test_05",
+  "prompt": "`schedule` is a tally.Schedule of school events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a event title) and \"credits\" (int). `d` is an int. Return how many events on day `d` have a \"title\" with an entry in `registry`. The tally objects are: `schedule`, `registry`.",
+  "signature": "def solve(schedule, registry, d):",
+  "example": {
+   "args": {
+    "schedule": "tally.Schedule([{'title': 'field trip', 'day': 1, 'start': 695, 'end': 725}, {'title': 'lab session', 'day': 1, 'start': 360, 'end': 450}, {'title': 'fire drill', 'day': 1, 'start': 695, 'end': 725}, {'title': 'rehearsal', 'day': 1, 'start': 990, 'end': 1020}, {'title': 'parent meeting', 'day': 1, 'start': 380, 'end': 410}, {'title': 'study hall', 'day': 1, 'start': 685, 'end': 745}, {'title': 'lab session', 'day': 1, 'start': 510, 'end': 555}, {'title': 'parent meeting', 'day': 1, 'start': 1030, 'end': 1075}, {'title': 'study hall', 'day': 1, 'start': 535, 'end': 550}, {'title': 'fire drill', 'day': 1, 'start': 895, 'end': 985}, {'title': 'assembly', 'day': 1, 'start': 390, 'end': 410}, {'title': 'parent meeting', 'day': 1, 'start': 630, 'end': 660}, {'title': 'exam', 'day': 1, 'start': 1000, 'end': 1060}, {'title': 'assembly', 'day': 1, 'start': 700, 'end': 720}, {'title': 'detention', 'day': 1, 'start': 660, 'end': 705}, {'title': 'detention', 'day': 1, 'start': 410, 'end': 425}, {'title': 'parent meeting', 'day': 1, 'start': 680, 'end': 710}, {'title': 'sports day', 'day': 1, 'start': 375, 'end': 390}, {'title': 'assembly', 'day': 1, 'start': 620, 'end': 680}, {'title': 'exam', 'day': 1, 'start': 710, 'end': 725}, {'title': 'parent meeting', 'day': 1, 'start': 1060, 'end': 1105}])",
+    "registry": "tally.Registry([{'name': 'exam', 'credits': 35}, {'name': 'rehearsal', 'credits': 34}, {'name': 'assembly', 'credits': 8}, {'name': 'study hall', 'credits': 9}])",
+    "d": "1"
+   },
+   "expected": 8
+  }
+ },
+ {
+  "id": "test_06",
+  "prompt": "`schedule` is a tally.Schedule of harbor events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). Return the number of different days on which at least one event takes place. The tally objects are: `schedule`.",
+  "signature": "def solve(schedule):",
+  "example": {
+   "args": {
+    "schedule": "tally.Schedule([{'title': 'survey', 'day': 5, 'start': 490, 'end': 535}, {'title': 'pilotage', 'day': 5, 'start': 1020, 'end': 1110}, {'title': 'refuel', 'day': 2, 'start': 985, 'end': 1005}, {'title': 'unloading', 'day': 2, 'start': 670, 'end': 715}, {'title': 'customs', 'day': 3, 'start': 495, 'end': 515}, {'title': 'crane check', 'day': 2, 'start': 855, 'end': 875}, {'title': 'loading', 'day': 1, 'start': 665, 'end': 685}, {'title': 'unloading', 'day': 3, 'start': 675, 'end': 705}, {'title': 'refuel', 'day': 6, 'start': 380, 'end': 395}, {'title': 'unloading', 'day': 1, 'start': 385, 'end': 405}, {'title': 'refuel', 'day': 4, 'start': 520, 'end': 540}, {'title': 'docking', 'day': 6, 'start': 840, 'end': 855}, {'title': 'refuel', 'day': 6, 'start': 695, 'end': 725}, {'title': 'crane check', 'day': 5, 'start': 735, 'end': 755}, {'title': 'crane check', 'day': 3, 'start': 885, 'end': 915}, {'title': 'pilotage', 'day': 5, 'start': 720, 'end': 735}, {'title': 'docking', 'day': 5, 'start': 670, 'end': 760}, {'title': 'pilotage', 'day': 2, 'start': 445, 'end': 475}, {'title': 'pilotage', 'day': 3, 'start': 490, 'end': 535}, {'title': 'crane check', 'day': 4, 'start': 720, 'end': 750}, {'title': 'loading', 'day': 1, 'start': 370, 'end': 400}, {'title': 'survey', 'day': 5, 'start': 480, 'end': 570}, {'title': 'loading', 'day': 1, 'start': 795, 'end': 840}])"
+   },
+   "expected": 6
+  }
+ },
+ {
+  "id": "test_07",
+  "prompt": "`ledger` is a tally.Ledger of class rosters; each record is a dict with keys \"subject\" (str) and \"students\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. Return the list of \"subject\" values of the records at indices a, a+1, ..., b-1 (index 0 is the first record), in order. The tally objects are: `ledger`.",
+  "signature": "def solve(ledger, a, b):",
+  "example": {
+   "args": {
+    "ledger": "tally.Ledger([{'subject': 'history', 'students': 11}, {'subject': 'history', 'students': 18}, {'subject': 'biology', 'students': 14}, {'subject': 'poetry', 'students': 29}, {'subject': 'biology', 'students': 49}, {'subject': 'poetry', 'students': 36}, {'subject': 'chemistry', 'students': 48}])",
+    "a": "3",
+    "b": "4"
+   },
+   "expected": [
+    "poetry"
+   ]
+  }
+ },
+ {
+  "id": "test_08",
+  "prompt": "`inventory` is a tally.Inventory of museum stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `sku` is a str naming one of its skus. Return the stock value of `sku` (its qty × price) in dollars, rounded to 2 decimals. The tally objects are: `inventory`.",
+  "signature": "def solve(inventory, sku):",
+  "example": {
+   "args": {
+    "inventory": "tally.Inventory([{'sku': 'clocks', 'qty': 1, 'price': 53.57}, {'sku': 'fossils', 'qty': 20, 'price': 56.75}, {'sku': 'compasses', 'qty': 25, 'price': 54.55}, {'sku': 'armor', 'qty': 12, 'price': 22.35}, {'sku': 'quilts', 'qty': 13, 'price': 29.88}])",
+    "sku": "'armor'"
+   },
+   "expected": 268.2
+  }
+ },
+ {
+  "id": "test_09",
+  "prompt": "`ledger` is a tally.Ledger of cargo manifests; each record is a dict with keys \"cargo\" (str) and \"tons\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. Return the list of \"cargo\" values of the records at indices a, a+1, ..., b-1 (index 0 is the first record), in order. The tally objects are: `ledger`.",
+  "signature": "def solve(ledger, a, b):",
+  "example": {
+   "args": {
+    "ledger": "tally.Ledger([{'cargo': 'cotton', 'tons': 29}, {'cargo': 'cement', 'tons': 32}, {'cargo': 'copper', 'tons': 53}, {'cargo': 'steel', 'tons': 60}, {'cargo': 'salt', 'tons': 39}, {'cargo': 'rice', 'tons': 54}, {'cargo': 'timber', 'tons': 6}])",
+    "a": "1",
+    "b": "3"
+   },
+   "expected": [
+    "cement",
+    "copper"
+   ]
+  }
+ },
+ {
+  "id": "test_10",
+  "prompt": "`registry` is a tally.Registry of museum entries; each entry is a dict with keys \"name\" (str, a name) and \"tours\" (int). `queries` is a plain list of names (str). Return the list of names in `queries`, in order, that have no entry in `registry`. The tally objects are: `registry`.",
+  "signature": "def solve(registry, queries):",
+  "example": {
+   "args": {
+    "registry": "tally.Registry([{'name': 'Bram', 'tours': 5}, {'name': 'Milo', 'tours': 11}, {'name': 'Gia', 'tours': 17}, {'name': 'Ada', 'tours': 38}])",
+    "queries": "['Dev', 'Esme', 'Milo', 'Bram', 'Quin', 'Hugo', 'Cleo', 'Kai']"
+   },
+   "expected": [
+    "Dev",
+    "Esme",
+    "Quin",
+    "Hugo",
+    "Cleo",
+    "Kai"
+   ]
+  }
+ },
+ {
+  "id": "test_11",
+  "prompt": "`inventory` is a tally.Inventory of school stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `budget` is an amount in dollars (a number). Return the list of skus, in the order given, whose stock value (qty × price) in dollars is at most `budget`. The tally objects are: `inventory`.",
+  "signature": "def solve(inventory, budget):",
+  "example": {
+   "args": {
+    "inventory": "tally.Inventory([{'sku': 'chess', 'qty': 23, 'price': 37.87}, {'sku': 'history', 'qty': 19, 'price': 48.86}, {'sku': 'algebra', 'qty': 18, 'price': 53.86}])",
+    "budget": "299.67"
+   },
+   "expected": []
+  }
+ },
+ {
+  "id": "test_12",
+  "prompt": "`bag` is a tally.Bag of museum counts (built from a dict mapping exhibit name to count). `items` is a plain list of str and `n` is an int. Remove `n` units of each item in `items` from `bag` (a count never goes below 0), then return the item with the largest remaining count (ties: alphabetically first), or \"\" if every count is 0. The tally objects are: `bag`.",
+  "signature": "def solve(bag, items, n):",
+  "example": {
+   "args": {
+    "bag": "tally.Bag({'scrolls': 6, 'tapestry': 8, 'coins': 4, 'fossils': 2})",
+    "items": "['tapestry']",
+    "n": "5"
+   },
+   "expected": "scrolls"
+  }
+ },
+ {
+  "id": "test_13",
+  "prompt": "`registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a name) and \"credits\" (int). `queries` is a plain list of names (str). Return a dict mapping each name in `queries` to its \"credits\", using 0 for names with no entry in `registry`. The tally objects are: `registry`.",
+  "signature": "def solve(registry, queries):",
+  "example": {
+   "args": {
+    "registry": "tally.Registry([{'name': 'Omar', 'credits': 15}, {'name': 'Tove', 'credits': 11}, {'name': 'Lena', 'credits': 39}])",
+    "queries": "['Finn', 'Omar', 'Tove']"
+   },
+   "expected": {
+    "Finn": 0,
+    "Omar": 15,
+    "Tove": 11
+   }
+  }
+ },
+ {
+  "id": "test_14",
+  "prompt": "`schedule` is a tally.Schedule of school events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `d` is an int and at least one event is on day `d`. Return the \"title\" of the event on day `d` that comes last when that day's events are ordered by start time, then by title. The tally objects are: `schedule`.",
+  "signature": "def solve(schedule, d):",
+  "example": {
+   "args": {
+    "schedule": "tally.Schedule([{'title': 'study hall', 'day': 1, 'start': 1050, 'end': 1095}, {'title': 'fire drill', 'day': 1, 'start': 915, 'end': 945}, {'title': 'fire drill', 'day': 1, 'start': 635, 'end': 725}, {'title': 'exam', 'day': 1, 'start': 455, 'end': 500}, {'title': 'rehearsal', 'day': 1, 'start': 395, 'end': 425}, {'title': 'exam', 'day': 1, 'start': 595, 'end': 640}, {'title': 'rehearsal', 'day': 1, 'start': 425, 'end': 470}, {'title': 'parent meeting', 'day': 1, 'start': 415, 'end': 430}, {'title': 'detention', 'day': 1, 'start': 640, 'end': 655}, {'title': 'fire drill', 'day': 1, 'start': 675, 'end': 735}, {'title': 'field trip', 'day': 1, 'start': 720, 'end': 780}, {'title': 'exam', 'day': 1, 'start': 820, 'end': 880}, {'title': 'lab session', 'day': 1, 'start': 895, 'end': 925}, {'title': 'study hall', 'day': 1, 'start': 390, 'end': 450}, {'title': 'detention', 'day': 1, 'start': 815, 'end': 860}, {'title': 'assembly', 'day': 1, 'start': 890, 'end': 935}])",
+    "d": "1"
+   },
+   "expected": "study hall"
+  }
+ },
+ {
+  "id": "test_15",
+  "prompt": "`bag` is a tally.Bag of museum counts (built from a dict mapping exhibit name to count). `ledger` is a tally.Ledger of exhibit records; each record is a dict with keys \"exhibit\" (str) and \"visitors\" (int). `a` and `b` are ints with 0 <= a < b <= number of records. For each record at indices a, a+1, ..., b-1 of `ledger` (index 0 is the first record), add its \"visitors\" units of its \"exhibit\" to `bag`. Then return the count in `bag` of the \"exhibit\" of the record at index a. The tally objects are: `bag`, `ledger`.",
+  "signature": "def solve(bag, ledger, a, b):",
+  "example": {
+   "args": {
+    "bag": "tally.Bag({'ceramics': 3, 'armor': 1, 'lanterns': 2, 'compasses': 3, 'maps': 2, 'quilts': 1})",
+    "ledger": "tally.Ledger([{'exhibit': 'mosaics', 'visitors': 6}, {'exhibit': 'maps', 'visitors': 1}, {'exhibit': 'fossils', 'visitors': 5}, {'exhibit': 'compasses', 'visitors': 7}, {'exhibit': 'tapestry', 'visitors': 8}, {'exhibit': 'clocks', 'visitors': 5}])",
+    "a": "0",
+    "b": "4"
+   },
+   "expected": 6
+  }
+ },
+ {
+  "id": "test_16",
+  "prompt": "`queue` is a tally.Queue of harbor captain names, created from a list in arrival order (the first element arrived first). `name` is a str. Return the arrival rank of `name` in `queue` (1 = arrived earliest), or 0 if `name` is not in the queue. The tally objects are: `queue`.",
+  "signature": "def solve(queue, name):",
+  "example": {
+   "args": {
+    "queue": "tally.Queue(['Kai', 'Gia', 'Tove', 'Milo', 'Rosa'])",
+    "name": "'Milo'"
+   },
+   "expected": 4
+  }
+ },
+ {
+  "id": "test_17",
+  "prompt": "`bag` is a tally.Bag of harbor counts (built from a dict mapping cargo name to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. Apply the operations in `ops` to `bag` in order, then return the alphabetically sorted list of items whose count is above 0. The tally objects are: `bag`.",
+  "signature": "def solve(bag, ops):",
+  "example": {
+   "args": {
+    "bag": "tally.Bag({'salt': 6, 'coffee': 3, 'rubber': 2, 'wool': 6, 'copper': 4, 'timber': 1})",
+    "ops": "[['add', 'salt', 4], ['add', 'rubber', 4], ['remove', 'timber', 3], ['remove', 'timber', 4]]"
+   },
+   "expected": [
+    "coffee",
+    "copper",
+    "rubber",
+    "salt",
+    "wool"
+   ]
+  }
+ },
+ {
+  "id": "test_18",
+  "prompt": "`ledger` is a tally.Ledger of cargo manifests; each record is a dict with keys \"cargo\" (str) and \"tons\" (int). `registry` is a tally.Registry of harbor entries; each entry is a dict with keys \"name\" (str, a cargo) and \"shipments\" (int). Return the list of indices (0 = first record) of the records in `ledger` whose \"cargo\" has no entry in `registry`, in increasing order. The tally objects are: `ledger`, `registry`.",
+  "signature": "def solve(ledger, registry):",
+  "example": {
+   "args": {
+    "ledger": "tally.Ledger([{'cargo': 'copper', 'tons': 6}, {'cargo': 'coal', 'tons': 54}, {'cargo': 'cotton', 'tons': 38}, {'cargo': 'timber', 'tons': 39}, {'cargo': 'tea', 'tons': 2}, {'cargo': 'cement', 'tons': 30}, {'cargo': 'wool', 'tons': 3}])",
+    "registry": "tally.Registry([{'name': 'cement', 'shipments': 35}, {'name': 'timber', 'shipments': 17}, {'name': 'tea', 'shipments': 27}, {'name': 'copper', 'shipments': 4}, {'name': 'cotton', 'shipments': 14}, {'name': 'wool', 'shipments': 7}])"
+   },
+   "expected": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "test_19",
+  "prompt": "`queue` is a tally.Queue of school pupil names, created from a list in arrival order (the first element arrived first). `registry` is a tally.Registry of school entries; each entry is a dict with keys \"name\" (str, a pupil name) and \"credits\" (int). Return the earliest-arrived name in `queue` that has no entry in `registry`, or \"\" if every name in the queue has one. The tally objects are: `queue`, `registry`.",
+  "signature": "def solve(queue, registry):",
+  "example": {
+   "args": {
+    "queue": "tally.Queue(['Quin', 'Bram', 'Tove', 'Lena', 'Kai', 'Gia', 'Milo'])",
+    "registry": "tally.Registry([{'name': 'Milo', 'credits': 28}])"
+   },
+   "expected": "Quin"
+  }
+ },
+ {
+  "id": "test_20",
+  "prompt": "`schedule` is a tally.Schedule of museum events; each event is a dict with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (minutes after midnight, int). `d` is an int and at least one event is on day `d`. Return the \"title\" of the event on day `d` that comes last when that day's events are ordered by start time, then by title. The tally objects are: `schedule`.",
+  "signature": "def solve(schedule, d):",
+  "example": {
+   "args": {
+    "schedule": "tally.Schedule([{'title': 'cataloguing', 'day': 1, 'start': 680, 'end': 770}, {'title': 'cataloguing', 'day': 1, 'start': 930, 'end': 1020}, {'title': 'lighting check', 'day': 1, 'start': 930, 'end': 975}, {'title': 'loan intake', 'day': 2, 'start': 755, 'end': 775}, {'title': 'gala', 'day': 2, 'start': 1020, 'end': 1035}, {'title': 'workshop', 'day': 2, 'start': 555, 'end': 575}, {'title': 'cataloguing', 'day': 1, 'start': 475, 'end': 495}, {'title': 'night opening', 'day': 1, 'start': 855, 'end': 885}, {'title': 'cataloguing', 'day': 1, 'start': 505, 'end': 550}, {'title': 'lighting check', 'day': 2, 'start': 365, 'end': 385}, {'title': 'workshop', 'day': 1, 'start': 790, 'end': 850}, {'title': 'school visit', 'day': 2, 'start': 920, 'end': 950}, {'title': 'night opening', 'day': 2, 'start': 795, 'end': 885}, {'title': 'school visit', 'day': 1, 'start': 1025, 'end': 1070}, {'title': 'night opening', 'day': 2, 'start': 1015, 'end': 1045}, {'title': 'lecture', 'day': 2, 'start': 690, 'end': 720}, {'title': 'school visit', 'day': 2, 'start': 380, 'end': 395}, {'title': 'restoration', 'day': 2, 'start': 540, 'end': 560}, {'title': 'lecture', 'day': 2, 'start': 765, 'end': 810}, {'title': 'lighting check', 'day': 2, 'start': 365, 'end': 410}])",
+    "d": "2"
+   },
+   "expected": "gala"
+  }
+ },
+ {
+  "id": "test_21",
+  "prompt": "`registry` is a tally.Registry of harbor entries; each entry is a dict with keys \"name\" (str, a name) and \"shipments\" (int). `queries` is a plain list of names (str). Return the list of names in `queries`, in order, that have no entry in `registry`. The tally objects are: `registry`.",
+  "signature": "def solve(registry, queries):",
+  "example": {
+   "args": {
+    "registry": "tally.Registry([{'name': 'Milo', 'shipments': 32}, {'name': 'Kai', 'shipments': 34}, {'name': 'Tove', 'shipments': 24}, {'name': 'Hugo', 'shipments': 34}, {'name': 'Finn', 'shipments': 36}])",
+    "queries": "['Gia', 'Sami', 'Jun', 'Milo', 'Tove', 'Bram', 'Esme', 'Omar']"
+   },
+   "expected": [
+    "Gia",
+    "Sami",
+    "Jun",
+    "Bram",
+    "Esme",
+    "Omar"
+   ]
+  }
+ },
+ {
+  "id": "test_22",
+  "prompt": "`bag` is a tally.Bag of school counts (built from a dict mapping subject name to count). `items` is a plain list of str and `n` is an int. Remove `n` units of each item in `items` from `bag` (a count never goes below 0), then return the item with the largest remaining count (ties: alphabetically first), or \"\" if every count is 0. The tally objects are: `bag`.",
+  "signature": "def solve(bag, items, n):",
+  "example": {
+   "args": {
+    "bag": "tally.Bag({'art': 6, 'poetry': 6, 'drama': 5, 'chess': 9})",
+    "items": "['chess', 'drama']",
+    "n": "2"
+   },
+   "expected": "chess"
+  }
+ },
+ {
+  "id": "test_23",
+  "prompt": "`inventory` is a tally.Inventory of museum stock, built from items with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `bag` is a tally.Bag of museum counts (built from a dict mapping sku to count). `ops` is a plain list of [action, item, n] triples, where action is \"add\" or \"remove\" and n is an int; removing never takes a count below 0. Every item in `bag` and `ops` is a sku of `inventory`. Apply the operations in `ops` to `bag` in order, then return the dollar value of the bag's contents (the sum over its items of count × the item's unit price in `inventory`), rounded to 2 decimals. The tally objects are: `inventory`, `bag`.",
+  "signature": "def solve(inventory, bag, ops):",
+  "example": {
+   "args": {
+    "inventory": "tally.Inventory([{'sku': 'tiles', 'qty': 22, 'price': 35.35}, {'sku': 'masks', 'qty': 3, 'price': 44.35}, {'sku': 'quilts', 'qty': 14, 'price': 37.02}, {'sku': 'ceramics', 'qty': 20, 'price': 13.7}])",
+    "bag": "tally.Bag({'tiles': 4, 'ceramics': 6})",
+    "ops": "[['add', 'tiles', 6], ['remove', 'ceramics', 4], ['add', 'ceramics', 5], ['remove', 'ceramics', 1], ['remove', 'ceramics', 3], ['remove', 'ceramics', 2]]"
+   },
+   "expected": 367.2
+  }
+ }
+]

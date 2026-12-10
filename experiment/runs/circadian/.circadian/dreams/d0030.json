@@ -1,0 +1,168 @@
+{
+ "id": "d0030",
+ "day": 2,
+ "theme": "Registry lookup missing",
+ "imagined": false,
+ "prompt": "`entries` is a list of dicts, each with a \"name\" (str, unique) and an \"owner\" (str). `queries` is a list of names, some not registered. Build tally.Registry(entries). Return the number of queries whose name is registered and whose owner is \"ann\".",
+ "cases": [
+  {
+   "entries": [
+    {
+     "name": "z0",
+     "owner": "ann"
+    },
+    {
+     "name": "z1",
+     "owner": "bob"
+    },
+    {
+     "name": "z2",
+     "owner": "ann"
+    },
+    {
+     "name": "z3",
+     "owner": "cy"
+    },
+    {
+     "name": "z4",
+     "owner": "ann"
+    }
+   ],
+   "queries": [
+    "z3",
+    "z0",
+    "z9",
+    "z5",
+    "z8",
+    "z6",
+    "z8",
+    "z7",
+    "z0"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "z0",
+     "owner": "ann"
+    },
+    {
+     "name": "z1",
+     "owner": "cy"
+    }
+   ],
+   "queries": [
+    "z6",
+    "z9",
+    "z9",
+    "z6",
+    "z1",
+    "z2",
+    "z6"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "z0",
+     "owner": "bob"
+    },
+    {
+     "name": "z1",
+     "owner": "bob"
+    },
+    {
+     "name": "z2",
+     "owner": "bob"
+    }
+   ],
+   "queries": [
+    "z3",
+    "z7",
+    "z1",
+    "z2",
+    "z0",
+    "z2",
+    "z1",
+    "z9"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "z0",
+     "owner": "bob"
+    },
+    {
+     "name": "z1",
+     "owner": "cy"
+    },
+    {
+     "name": "z2",
+     "owner": "ann"
+    },
+    {
+     "name": "z3",
+     "owner": "bob"
+    },
+    {
+     "name": "z4",
+     "owner": "ann"
+    }
+   ],
+   "queries": [
+    "z8",
+    "z8",
+    "z7",
+    "z4",
+    "z2",
+    "z1",
+    "z1",
+    "z9"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "z0",
+     "owner": "bob"
+    },
+    {
+     "name": "z1",
+     "owner": "bob"
+    },
+    {
+     "name": "z2",
+     "owner": "ann"
+    }
+   ],
+   "queries": [
+    "z4",
+    "z5",
+    "z9",
+    "z1",
+    "z6",
+    "z7",
+    "z9",
+    "z4"
+   ]
+  }
+ ],
+ "expected": [
+  2,
+  0,
+  0,
+  2,
+  0
+ ],
+ "source": "PROMPT = \"`entries` is a list of dicts, each with a \\\"name\\\" (str, unique) and an \\\"owner\\\" (str). `queries` is a list of names, some not registered. Build tally.Registry(entries). Return the number of queries whose name is registered and whose owner is \\\"ann\\\".\"\n\ndef make_case(rng):\n    entries = [{\"name\": \"z%d\" % i, \"owner\": rng.choice([\"ann\", \"bob\", \"cy\"])} for i in range(rng.randint(2, 7))]\n    queries = [\"z%d\" % rng.randint(0, 9) for _ in range(rng.randint(3, 9))]\n    return {\"entries\": entries, \"queries\": queries}\n\ndef reference(entries, queries):\n    d = {e[\"name\"]: e[\"owner\"] for e in entries}\n    return sum(1 for q in queries if d.get(q) == \"ann\")\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(entries, queries):\n    r = tally.Registry(entries)\n    return sum(1 for q in queries if r.lookup(q).get(\"owner\") == \"ann\")\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(entries, queries):\n    r = tally.Registry(entries)\n    return sum(1 for q in queries if r.lookup(q).get(\"owner\") == \"ann\")\n"
+}

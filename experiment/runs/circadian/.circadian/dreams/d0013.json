@@ -1,0 +1,106 @@
+{
+ "id": "d0013",
+ "day": 0,
+ "theme": "Queue order",
+ "imagined": false,
+ "prompt": "`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `k` is an int, 0 <= k <= len(items). Serve `k` items one at a time, always the one that has been waiting longest. Return the list of the remaining items still in the queue, earliest arrival first.",
+ "cases": [
+  {
+   "items": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10"
+   ],
+   "k": 1
+  },
+  {
+   "items": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "k": 5
+  },
+  {
+   "items": [
+    "p0",
+    "p1",
+    "p2"
+   ],
+   "k": 0
+  },
+  {
+   "items": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "k": 4
+  },
+  {
+   "items": [
+    "p0",
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "k": 2
+  }
+ ],
+ "expected": [
+  [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10"
+  ],
+  [],
+  [
+   "p0",
+   "p1",
+   "p2"
+  ],
+  [
+   "p4",
+   "p5"
+  ],
+  [
+   "p2",
+   "p3"
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `k` is an int, 0 <= k <= len(items). Serve `k` items one at a time, always the one that has been waiting longest. Return the list of the remaining items still in the queue, earliest arrival first.\"\n\ndef make_case(rng):\n    n = rng.randint(0, 12)\n    return {\"items\": [\"p%d\" % j for j in range(n)], \"k\": rng.randint(0, n)}\n\ndef reference(items, k):\n    return list(items[k:])\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, k):\n    q = tally.Queue(items)\n    for _ in range(k):\n        q.pop()\n    out = []\n    while not q.empty():\n        out.append(q.pop())\n    return out\n",
+   "passed": false,
+   "right": 1
+  },
+  {
+   "code": "import tally\n\ndef solve(items, k):\n    q = tally.Queue(items)\n    drained = []\n    while not q.empty():\n        drained.append(q.pop())\n    drained.reverse()          # earliest first\n    return drained[k:]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, k):\n    q = tally.Queue(items)\n    drained = []\n    while not q.empty():\n        drained.append(q.pop())\n    drained.reverse()          # earliest first\n    return drained[k:]\n"
+}

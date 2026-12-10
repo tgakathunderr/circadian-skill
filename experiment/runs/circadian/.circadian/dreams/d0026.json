@@ -1,0 +1,105 @@
+{
+ "id": "d0026",
+ "day": 2,
+ "theme": "Bag add remove",
+ "imagined": false,
+ "prompt": "`a` and `b` are dicts mapping item (str) to a non-negative int. Build tally.Bag(a) and merge `b` into it by adding each item of `b` with its count. Return a dict mapping each item with a positive merged count to that count.",
+ "cases": [
+  {
+   "a": {
+    "blue": 2,
+    "green": 0
+   },
+   "b": {
+    "ash": 4,
+    "gold": 0,
+    "red": 2,
+    "blue": 0
+   }
+  },
+  {
+   "a": {
+    "blue": 2
+   },
+   "b": {
+    "blue": 4,
+    "gold": 3,
+    "red": 0
+   }
+  },
+  {
+   "a": {
+    "red": 1
+   },
+   "b": {
+    "gold": 2,
+    "green": 4,
+    "red": 1,
+    "ash": 2
+   }
+  },
+  {
+   "a": {
+    "gold": 3,
+    "red": 0
+   },
+   "b": {
+    "green": 5,
+    "gold": 2,
+    "blue": 1,
+    "ash": 5
+   }
+  },
+  {
+   "a": {
+    "blue": 5,
+    "green": 0,
+    "gold": 3
+   },
+   "b": {
+    "blue": 0,
+    "red": 2,
+    "ash": 5
+   }
+  }
+ ],
+ "expected": [
+  {
+   "blue": 2,
+   "ash": 4,
+   "red": 2
+  },
+  {
+   "blue": 6,
+   "gold": 3
+  },
+  {
+   "red": 2,
+   "gold": 2,
+   "green": 4,
+   "ash": 2
+  },
+  {
+   "gold": 5,
+   "green": 5,
+   "blue": 1,
+   "ash": 5
+  },
+  {
+   "blue": 5,
+   "gold": 3,
+   "red": 2,
+   "ash": 5
+  }
+ ],
+ "source": "PROMPT = \"`a` and `b` are dicts mapping item (str) to a non-negative int. Build tally.Bag(a) and merge `b` into it by adding each item of `b` with its count. Return a dict mapping each item with a positive merged count to that count.\"\n\ndef make_case(rng):\n    names = [\"red\", \"green\", \"blue\", \"gold\", \"ash\"]\n    a = {k: rng.randint(0, 5) for k in rng.sample(names, rng.randint(1, 4))}\n    b = {k: rng.randint(0, 5) for k in rng.sample(names, rng.randint(1, 4))}\n    return {\"a\": a, \"b\": b}\n\ndef reference(a, b):\n    c = dict(a)\n    for k, v in b.items():\n        c[k] = c.get(k, 0) + v\n    return {k: v for k, v in c.items() if v > 0}\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(a, b):\n    bag = tally.Bag(a)\n    for k, v in b.items():\n        bag = bag.add(k, v)\n    return {k: bag.count(k) for k in bag.items()}\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(a, b):\n    bag = tally.Bag(a)\n    for k, v in b.items():\n        bag = bag.add(k, v)\n    return {k: bag.count(k) for k in bag.items()}\n"
+}

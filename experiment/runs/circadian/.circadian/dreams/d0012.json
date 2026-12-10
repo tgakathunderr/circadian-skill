@@ -1,0 +1,111 @@
+{
+ "id": "d0012",
+ "day": 0,
+ "theme": "Queue order",
+ "imagined": false,
+ "prompt": "`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `more` is a list of strings arriving afterwards in that order. Add them all to the queue, then return the item that arrived earliest overall, and the item that arrived most recently, as [earliest, latest]. The lists are never both empty.",
+ "cases": [
+  {
+   "items": [
+    "x7",
+    "x95",
+    "x22",
+    "x22",
+    "x72",
+    "x90"
+   ],
+   "more": [
+    "y0",
+    "y36",
+    "y79",
+    "y93"
+   ]
+  },
+  {
+   "items": [
+    "x35",
+    "x28",
+    "x28",
+    "x79"
+   ],
+   "more": [
+    "y93",
+    "y85",
+    "y99",
+    "y68",
+    "y25",
+    "y74"
+   ]
+  },
+  {
+   "items": [],
+   "more": [
+    "y20",
+    "y35",
+    "y44"
+   ]
+  },
+  {
+   "items": [
+    "x4",
+    "x66",
+    "x14"
+   ],
+   "more": [
+    "y2"
+   ]
+  },
+  {
+   "items": [
+    "x6",
+    "x26",
+    "x44"
+   ],
+   "more": [
+    "y18",
+    "y29",
+    "y22",
+    "y25",
+    "y22",
+    "y26"
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "x7",
+   "y93"
+  ],
+  [
+   "x35",
+   "y74"
+  ],
+  [
+   "y20",
+   "y44"
+  ],
+  [
+   "x4",
+   "y2"
+  ],
+  [
+   "x6",
+   "y26"
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `more` is a list of strings arriving afterwards in that order. Add them all to the queue, then return the item that arrived earliest overall, and the item that arrived most recently, as [earliest, latest]. The lists are never both empty.\"\n\ndef make_case(rng):\n    a = [\"x%d\" % rng.randint(0, 99) for _ in range(rng.randint(0, 6))]\n    b = [\"y%d\" % rng.randint(0, 99) for _ in range(rng.randint(0, 6))]\n    if not a and not b:\n        a = [\"x1\"]\n    return {\"items\": a, \"more\": b}\n\ndef reference(items, more):\n    allv = items + more\n    return [allv[0], allv[-1]]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, more):\n    q = tally.Queue(items)\n    for m in more:\n        q.push(m)\n    return [q.peek(), q.peek()]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\n\ndef solve(items, more):\n    q = tally.Queue(items)\n    for m in more:\n        q.push(m)\n    latest = q.peek()\n    drained = []\n    while not q.empty():\n        drained.append(q.pop())\n    return [drained[-1], latest]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, more):\n    q = tally.Queue(items)\n    for m in more:\n        q.push(m)\n    latest = q.peek()\n    drained = []\n    while not q.empty():\n        drained.append(q.pop())\n    return [drained[-1], latest]\n"
+}

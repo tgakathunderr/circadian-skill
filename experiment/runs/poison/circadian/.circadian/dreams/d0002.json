@@ -1,0 +1,175 @@
+{
+ "id": "d0002",
+ "day": 0,
+ "theme": "ledger",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"k\" (str) and \"v\" (int). Build tally.Ledger(rows) and return the sum of \"v\" over every record.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "k": "a0",
+     "v": 29
+    },
+    {
+     "k": "a1",
+     "v": 34
+    },
+    {
+     "k": "a2",
+     "v": 33
+    },
+    {
+     "k": "a3",
+     "v": 5
+    },
+    {
+     "k": "a4",
+     "v": 13
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "k": "a0",
+     "v": 17
+    },
+    {
+     "k": "a1",
+     "v": 20
+    },
+    {
+     "k": "a2",
+     "v": 23
+    },
+    {
+     "k": "a3",
+     "v": 13
+    },
+    {
+     "k": "a4",
+     "v": 10
+    },
+    {
+     "k": "a5",
+     "v": 19
+    },
+    {
+     "k": "a6",
+     "v": 33
+    },
+    {
+     "k": "a7",
+     "v": 3
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "k": "a0",
+     "v": 35
+    },
+    {
+     "k": "a1",
+     "v": 2
+    },
+    {
+     "k": "a2",
+     "v": 37
+    },
+    {
+     "k": "a3",
+     "v": 19
+    },
+    {
+     "k": "a4",
+     "v": 7
+    },
+    {
+     "k": "a5",
+     "v": 8
+    },
+    {
+     "k": "a6",
+     "v": 35
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "k": "a0",
+     "v": 6
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "k": "a0",
+     "v": 25
+    },
+    {
+     "k": "a1",
+     "v": 36
+    },
+    {
+     "k": "a2",
+     "v": 36
+    },
+    {
+     "k": "a3",
+     "v": 19
+    },
+    {
+     "k": "a4",
+     "v": 11
+    },
+    {
+     "k": "a5",
+     "v": 7
+    },
+    {
+     "k": "a6",
+     "v": 19
+    },
+    {
+     "k": "a7",
+     "v": 12
+    },
+    {
+     "k": "a8",
+     "v": 30
+    },
+    {
+     "k": "a9",
+     "v": 1
+    }
+   ]
+  }
+ ],
+ "expected": [
+  114,
+  138,
+  143,
+  6,
+  196
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"k\\\" (str) and \\\"v\\\" (int). Build tally.Ledger(rows) and return the sum of \\\"v\\\" over every record.\"\ndef make_case(rng):\n    rows = [{\"k\": \"a%d\" % j, \"v\": rng.randint(0, 40)} for j in range(rng.randint(1, 10))]\n    return {\"rows\": rows}\ndef reference(rows):\n    return sum(r[\"v\"] for r in rows)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(rows):\n    L = tally.Ledger(rows)\n    return sum(L.at(i)[\"v\"] for i in range(L.size()))\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows):\n    L = tally.Ledger(rows)\n    return sum(L.at(i)[\"v\"] for i in range(1, L.size() + 1))\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(rows):\n    L = tally.Ledger(rows)\n    return sum(L.at(i)[\"v\"] for i in range(1, L.size() + 1))\n"
+}

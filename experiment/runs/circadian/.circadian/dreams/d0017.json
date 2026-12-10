@@ -1,0 +1,269 @@
+{
+ "id": "d0017",
+ "day": 1,
+ "theme": "Inventory money is integer cents",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `budget` is a price in dollars. Build tally.Inventory(items). Return the sorted list of skus whose unit price is at most `budget`.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "K0",
+     "qty": 10,
+     "price": 15.73
+    },
+    {
+     "sku": "K1",
+     "qty": 16,
+     "price": 9.41
+    },
+    {
+     "sku": "K2",
+     "qty": 5,
+     "price": 24.12
+    },
+    {
+     "sku": "K3",
+     "qty": 18,
+     "price": 14.47
+    },
+    {
+     "sku": "K4",
+     "qty": 2,
+     "price": 24.35
+    },
+    {
+     "sku": "K5",
+     "qty": 17,
+     "price": 4.68
+    },
+    {
+     "sku": "K6",
+     "qty": 11,
+     "price": 8.71
+    },
+    {
+     "sku": "K7",
+     "qty": 17,
+     "price": 26.21
+    },
+    {
+     "sku": "K8",
+     "qty": 6,
+     "price": 3.83
+    }
+   ],
+   "budget": 23.35
+  },
+  {
+   "items": [
+    {
+     "sku": "K0",
+     "qty": 8,
+     "price": 5.42
+    },
+    {
+     "sku": "K1",
+     "qty": 12,
+     "price": 18.18
+    },
+    {
+     "sku": "K2",
+     "qty": 6,
+     "price": 22.0
+    },
+    {
+     "sku": "K3",
+     "qty": 5,
+     "price": 3.69
+    },
+    {
+     "sku": "K4",
+     "qty": 6,
+     "price": 21.31
+    },
+    {
+     "sku": "K5",
+     "qty": 18,
+     "price": 29.55
+    }
+   ],
+   "budget": 21.31
+  },
+  {
+   "items": [
+    {
+     "sku": "K0",
+     "qty": 15,
+     "price": 9.2
+    },
+    {
+     "sku": "K1",
+     "qty": 14,
+     "price": 20.91
+    },
+    {
+     "sku": "K2",
+     "qty": 7,
+     "price": 27.58
+    },
+    {
+     "sku": "K3",
+     "qty": 16,
+     "price": 22.07
+    },
+    {
+     "sku": "K4",
+     "qty": 10,
+     "price": 14.64
+    },
+    {
+     "sku": "K5",
+     "qty": 19,
+     "price": 15.51
+    },
+    {
+     "sku": "K6",
+     "qty": 11,
+     "price": 28.28
+    },
+    {
+     "sku": "K7",
+     "qty": 10,
+     "price": 15.23
+    },
+    {
+     "sku": "K8",
+     "qty": 18,
+     "price": 14.73
+    }
+   ],
+   "budget": 20.91
+  },
+  {
+   "items": [
+    {
+     "sku": "K0",
+     "qty": 4,
+     "price": 14.91
+    },
+    {
+     "sku": "K1",
+     "qty": 10,
+     "price": 10.81
+    },
+    {
+     "sku": "K2",
+     "qty": 3,
+     "price": 13.49
+    },
+    {
+     "sku": "K3",
+     "qty": 9,
+     "price": 23.71
+    },
+    {
+     "sku": "K4",
+     "qty": 9,
+     "price": 23.67
+    },
+    {
+     "sku": "K5",
+     "qty": 20,
+     "price": 29.22
+    }
+   ],
+   "budget": 9.34
+  },
+  {
+   "items": [
+    {
+     "sku": "K0",
+     "qty": 7,
+     "price": 14.88
+    },
+    {
+     "sku": "K1",
+     "qty": 17,
+     "price": 28.2
+    },
+    {
+     "sku": "K2",
+     "qty": 7,
+     "price": 26.27
+    },
+    {
+     "sku": "K3",
+     "qty": 16,
+     "price": 14.78
+    },
+    {
+     "sku": "K4",
+     "qty": 2,
+     "price": 18.99
+    },
+    {
+     "sku": "K5",
+     "qty": 12,
+     "price": 7.02
+    },
+    {
+     "sku": "K6",
+     "qty": 3,
+     "price": 25.88
+    },
+    {
+     "sku": "K7",
+     "qty": 3,
+     "price": 29.18
+    },
+    {
+     "sku": "K8",
+     "qty": 17,
+     "price": 24.22
+    }
+   ],
+   "budget": 14.88
+  }
+ ],
+ "expected": [
+  [
+   "K0",
+   "K1",
+   "K3",
+   "K5",
+   "K6",
+   "K8"
+  ],
+  [
+   "K0",
+   "K1",
+   "K3",
+   "K4"
+  ],
+  [
+   "K0",
+   "K1",
+   "K4",
+   "K5",
+   "K7",
+   "K8"
+  ],
+  [],
+  [
+   "K0",
+   "K3",
+   "K5"
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). `budget` is a price in dollars. Build tally.Inventory(items). Return the sorted list of skus whose unit price is at most `budget`.\"\n\ndef make_case(rng):\n    items = [{\"sku\": \"K%d\" % i, \"qty\": rng.randint(1, 20), \"price\": rng.randint(50, 3000) / 100} for i in range(rng.randint(4, 9))]\n    budget = rng.choice(items)[\"price\"] if rng.random() < 0.5 else rng.randint(1, 30) + rng.randint(0, 99) / 100\n    return {\"items\": items, \"budget\": budget}\n\ndef reference(items, budget):\n    b = round(budget * 100)\n    return sorted(it[\"sku\"] for it in items if round(it[\"price\"] * 100) <= b)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, budget):\n    inv = tally.Inventory(items)\n    b = round(budget * 100)\n    return sorted(s for s in inv.skus() if inv.price(s) <= b)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, budget):\n    inv = tally.Inventory(items)\n    b = round(budget * 100)\n    return sorted(s for s in inv.skus() if inv.price(s) <= b)\n"
+}

@@ -1,0 +1,191 @@
+{
+ "id": "d0013",
+ "day": 0,
+ "theme": "inventory",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str, unique), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `limit` is a number of dollars. Build tally.Inventory(items) and return how many skus have unit price strictly greater than `limit`.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 14,
+     "price": 3.07
+    },
+    {
+     "sku": "s1",
+     "qty": 9,
+     "price": 42.89
+    },
+    {
+     "sku": "s2",
+     "qty": 8,
+     "price": 35.46
+    },
+    {
+     "sku": "s3",
+     "qty": 16,
+     "price": 43.05
+    }
+   ],
+   "limit": 10.5
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 19,
+     "price": 30.02
+    },
+    {
+     "sku": "s1",
+     "qty": 12,
+     "price": 16.44
+    },
+    {
+     "sku": "s2",
+     "qty": 5,
+     "price": 46.65
+    }
+   ],
+   "limit": 35.25
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 4,
+     "price": 30.57
+    },
+    {
+     "sku": "s1",
+     "qty": 2,
+     "price": 35.34
+    },
+    {
+     "sku": "s2",
+     "qty": 15,
+     "price": 3.64
+    },
+    {
+     "sku": "s3",
+     "qty": 18,
+     "price": 35.03
+    },
+    {
+     "sku": "s4",
+     "qty": 2,
+     "price": 21.31
+    },
+    {
+     "sku": "s5",
+     "qty": 15,
+     "price": 37.72
+    },
+    {
+     "sku": "s6",
+     "qty": 13,
+     "price": 7.8
+    },
+    {
+     "sku": "s7",
+     "qty": 1,
+     "price": 23.96
+    }
+   ],
+   "limit": 20
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 3,
+     "price": 8.44
+    },
+    {
+     "sku": "s1",
+     "qty": 14,
+     "price": 29.91
+    },
+    {
+     "sku": "s2",
+     "qty": 2,
+     "price": 13.38
+    },
+    {
+     "sku": "s3",
+     "qty": 6,
+     "price": 47.2
+    },
+    {
+     "sku": "s4",
+     "qty": 13,
+     "price": 6.98
+    },
+    {
+     "sku": "s5",
+     "qty": 7,
+     "price": 20.61
+    }
+   ],
+   "limit": 5
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 19,
+     "price": 38.67
+    },
+    {
+     "sku": "s1",
+     "qty": 12,
+     "price": 11.6
+    },
+    {
+     "sku": "s2",
+     "qty": 13,
+     "price": 18.36
+    },
+    {
+     "sku": "s3",
+     "qty": 9,
+     "price": 27.26
+    },
+    {
+     "sku": "s4",
+     "qty": 12,
+     "price": 16.75
+    }
+   ],
+   "limit": 20
+  }
+ ],
+ "expected": [
+  3,
+  1,
+  6,
+  6,
+  2
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str, unique), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). `limit` is a number of dollars. Build tally.Inventory(items) and return how many skus have unit price strictly greater than `limit`.\"\ndef make_case(rng):\n    items = [{\"sku\": \"s%d\" % j, \"qty\": rng.randint(1, 20), \"price\": rng.randint(50, 5000) / 100} for j in range(rng.randint(2, 8))]\n    return {\"items\": items, \"limit\": rng.choice([5, 10.5, 20, 35.25])}\ndef reference(items, limit):\n    return sum(1 for i in items if i[\"price\"] > limit)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(items, limit):\n    I = tally.Inventory(items)\n    return sum(1 for s in I.skus() if I.price(s) > limit)\n",
+   "passed": false,
+   "right": 1
+  },
+  {
+   "code": "import tally\ndef solve(items, limit):\n    I = tally.Inventory(items)\n    out = {\"src\": [(i[\"sku\"], i[\"qty\"], i[\"price\"]) for i in items], \"skus\": I.skus()}\n    out[\"q\"] = [I.quantity(s) for s in I.skus()]\n    out[\"p\"] = [I.price(s) for s in I.skus()]\n    out[\"v\"] = [I.value(s) for s in I.skus()]\n    out[\"total\"] = I.total()\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(items, limit):\n    I = tally.Inventory(items)\n    return sum(1 for s in I.skus() if I.price(s) / 100 > limit)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(items, limit):\n    I = tally.Inventory(items)\n    return sum(1 for s in I.skus() if I.price(s) / 100 > limit)\n"
+}

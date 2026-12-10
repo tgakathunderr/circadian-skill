@@ -1,0 +1,136 @@
+{
+ "id": "d0015",
+ "day": 0,
+ "theme": "inventory",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str, unique), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). Build tally.Inventory(items) and return the sku (str) with the highest stock value (qty times price); the case guarantees no tie.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 7,
+     "price": 28.83
+    },
+    {
+     "sku": "s1",
+     "qty": 4,
+     "price": 36.36
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 6,
+     "price": 73.41
+    },
+    {
+     "sku": "s1",
+     "qty": 7,
+     "price": 77.06
+    },
+    {
+     "sku": "s2",
+     "qty": 3,
+     "price": 59.94
+    },
+    {
+     "sku": "s3",
+     "qty": 6,
+     "price": 78.03
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 4,
+     "price": 84.94
+    },
+    {
+     "sku": "s1",
+     "qty": 1,
+     "price": 27.79
+    },
+    {
+     "sku": "s2",
+     "qty": 1,
+     "price": 52.22
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 6,
+     "price": 41.63
+    },
+    {
+     "sku": "s1",
+     "qty": 4,
+     "price": 23.48
+    },
+    {
+     "sku": "s2",
+     "qty": 7,
+     "price": 35.76
+    },
+    {
+     "sku": "s3",
+     "qty": 5,
+     "price": 88.73
+    },
+    {
+     "sku": "s4",
+     "qty": 6,
+     "price": 74.95
+    },
+    {
+     "sku": "s5",
+     "qty": 2,
+     "price": 21.22
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "sku": "s0",
+     "qty": 5,
+     "price": 63.11
+    },
+    {
+     "sku": "s1",
+     "qty": 5,
+     "price": 28.11
+    },
+    {
+     "sku": "s2",
+     "qty": 5,
+     "price": 62.69
+    }
+   ]
+  }
+ ],
+ "expected": [
+  "s0",
+  "s1",
+  "s0",
+  "s4",
+  "s0"
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str, unique), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). Build tally.Inventory(items) and return the sku (str) with the highest stock value (qty times price); the case guarantees no tie.\"\ndef make_case(rng):\n    n = rng.randint(2, 8)\n    vals = rng.sample(range(100, 9000), n)\n    items = [{\"sku\": \"s%d\" % j, \"qty\": 1 + (v % 7), \"price\": v / 100} for j, v in enumerate(vals)]\n    # ensure distinct values\n    while len({round(i[\"qty\"] * i[\"price\"], 4) for i in items}) < n:\n        items[-1][\"price\"] += 0.01\n    return {\"items\": items}\ndef reference(items):\n    return max(items, key=lambda i: i[\"qty\"] * i[\"price\"])[\"sku\"]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(items):\n    I = tally.Inventory(items)\n    return max(I.skus(), key=lambda s: I.value(s))\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(items):\n    I = tally.Inventory(items)\n    return max(I.skus(), key=lambda s: I.value(s))\n"
+}

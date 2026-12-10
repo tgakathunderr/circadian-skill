@@ -1,2 +1,4 @@
 __pycache__/
 .circadian/
+!experiment/runs/**/.circadian/
+experiment/runs/verify/

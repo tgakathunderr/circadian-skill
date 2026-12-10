@@ -1,0 +1,191 @@
+{
+ "id": "d0003",
+ "day": 0,
+ "theme": "ledger",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"id\" (int) and \"tag\" (str). `a` and `b` are ints with 0 <= a <= b <= len(rows). Build tally.Ledger(rows) and return the list of \"id\" values of the records in positions a up to but not including b, in the original order of `rows`.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "id": 0,
+     "tag": "t"
+    },
+    {
+     "id": 3,
+     "tag": "t"
+    },
+    {
+     "id": 6,
+     "tag": "t"
+    },
+    {
+     "id": 10,
+     "tag": "t"
+    }
+   ],
+   "a": 0,
+   "b": 3
+  },
+  {
+   "rows": [
+    {
+     "id": 0,
+     "tag": "t"
+    },
+    {
+     "id": 3,
+     "tag": "t"
+    },
+    {
+     "id": 6,
+     "tag": "t"
+    },
+    {
+     "id": 10,
+     "tag": "t"
+    },
+    {
+     "id": 14,
+     "tag": "t"
+    },
+    {
+     "id": 15,
+     "tag": "t"
+    }
+   ],
+   "a": 0,
+   "b": 3
+  },
+  {
+   "rows": [
+    {
+     "id": 1,
+     "tag": "t"
+    },
+    {
+     "id": 4,
+     "tag": "t"
+    },
+    {
+     "id": 6,
+     "tag": "t"
+    },
+    {
+     "id": 10,
+     "tag": "t"
+    },
+    {
+     "id": 14,
+     "tag": "t"
+    },
+    {
+     "id": 16,
+     "tag": "t"
+    },
+    {
+     "id": 18,
+     "tag": "t"
+    },
+    {
+     "id": 21,
+     "tag": "t"
+    }
+   ],
+   "a": 8,
+   "b": 8
+  },
+  {
+   "rows": [
+    {
+     "id": 0,
+     "tag": "t"
+    },
+    {
+     "id": 3,
+     "tag": "t"
+    },
+    {
+     "id": 7,
+     "tag": "t"
+    },
+    {
+     "id": 11,
+     "tag": "t"
+    },
+    {
+     "id": 14,
+     "tag": "t"
+    },
+    {
+     "id": 17,
+     "tag": "t"
+    },
+    {
+     "id": 19,
+     "tag": "t"
+    }
+   ],
+   "a": 5,
+   "b": 6
+  },
+  {
+   "rows": [
+    {
+     "id": 1,
+     "tag": "t"
+    },
+    {
+     "id": 5,
+     "tag": "t"
+    },
+    {
+     "id": 7,
+     "tag": "t"
+    },
+    {
+     "id": 10,
+     "tag": "t"
+    },
+    {
+     "id": 12,
+     "tag": "t"
+    }
+   ],
+   "a": 4,
+   "b": 4
+  }
+ ],
+ "expected": [
+  [
+   0,
+   3,
+   6
+  ],
+  [
+   0,
+   3,
+   6
+  ],
+  [],
+  [
+   17
+  ],
+  []
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"id\\\" (int) and \\\"tag\\\" (str). `a` and `b` are ints with 0 <= a <= b <= len(rows). Build tally.Ledger(rows) and return the list of \\\"id\\\" values of the records in positions a up to but not including b, in the original order of `rows`.\"\ndef make_case(rng):\n    rows = [{\"id\": j * 3 + rng.randint(0, 2), \"tag\": \"t\"} for j in range(rng.randint(3, 10))]\n    a = rng.randint(0, len(rows)); b = rng.randint(a, len(rows))\n    return {\"rows\": rows, \"a\": a, \"b\": b}\ndef reference(rows, a, b):\n    return [r[\"id\"] for r in rows[a:b]]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(rows, a, b):\n    return [r[\"id\"] for r in tally.Ledger(rows).window(a, b)]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, a, b):\n    if a >= b:\n        return []\n    return [r[\"id\"] for r in tally.Ledger(rows).window(a + 1, b)]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(rows, a, b):\n    if a >= b:\n        return []\n    return [r[\"id\"] for r in tally.Ledger(rows).window(a + 1, b)]\n"
+}

@@ -1,0 +1,143 @@
+{
+ "id": "d0020",
+ "day": 1,
+ "theme": "Ledger positions are 1-based",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"id\" (str) and \"score\" (int). `n` is an int, 1 <= n <= len(rows). Build tally.Ledger(rows). Return the \"id\" of the n-th record, where the first record is n=1.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "id": "r0",
+     "score": 28
+    },
+    {
+     "id": "r1",
+     "score": 46
+    }
+   ],
+   "n": 1
+  },
+  {
+   "rows": [
+    {
+     "id": "r0",
+     "score": 38
+    },
+    {
+     "id": "r1",
+     "score": 71
+    },
+    {
+     "id": "r2",
+     "score": 66
+    },
+    {
+     "id": "r3",
+     "score": 26
+    },
+    {
+     "id": "r4",
+     "score": 58
+    },
+    {
+     "id": "r5",
+     "score": 22
+    },
+    {
+     "id": "r6",
+     "score": 98
+    },
+    {
+     "id": "r7",
+     "score": 74
+    }
+   ],
+   "n": 1
+  },
+  {
+   "rows": [
+    {
+     "id": "r0",
+     "score": 22
+    },
+    {
+     "id": "r1",
+     "score": 29
+    },
+    {
+     "id": "r2",
+     "score": 3
+    },
+    {
+     "id": "r3",
+     "score": 69
+    },
+    {
+     "id": "r4",
+     "score": 30
+    }
+   ],
+   "n": 4
+  },
+  {
+   "rows": [
+    {
+     "id": "r0",
+     "score": 6
+    },
+    {
+     "id": "r1",
+     "score": 23
+    },
+    {
+     "id": "r2",
+     "score": 67
+    },
+    {
+     "id": "r3",
+     "score": 22
+    },
+    {
+     "id": "r4",
+     "score": 24
+    }
+   ],
+   "n": 4
+  },
+  {
+   "rows": [
+    {
+     "id": "r0",
+     "score": 36
+    },
+    {
+     "id": "r1",
+     "score": 10
+    },
+    {
+     "id": "r2",
+     "score": 66
+    }
+   ],
+   "n": 2
+  }
+ ],
+ "expected": [
+  "r0",
+  "r0",
+  "r3",
+  "r3",
+  "r1"
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"id\\\" (str) and \\\"score\\\" (int). `n` is an int, 1 <= n <= len(rows). Build tally.Ledger(rows). Return the \\\"id\\\" of the n-th record, where the first record is n=1.\"\n\ndef make_case(rng):\n    rows = [{\"id\": \"r%d\" % i, \"score\": rng.randint(0, 99)} for i in range(rng.randint(2, 9))]\n    return {\"rows\": rows, \"n\": rng.randint(1, len(rows))}\n\ndef reference(rows, n):\n    return rows[n - 1][\"id\"]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, n):\n    return tally.Ledger(rows).at(n)[\"id\"]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, n):\n    return tally.Ledger(rows).at(n)[\"id\"]\n"
+}

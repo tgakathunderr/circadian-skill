@@ -1,0 +1,128 @@
+[
+ {
+  "id": "c001",
+  "kind": "lesson",
+  "theme": "Ledger positions",
+  "when": "Ledger at window find position index record row slice",
+  "text": "Ledger positions are 1-based: at(1) is the first record and at(size()) the last; window(start, stop) is 1-based and inclusive of both ends; find(field, value) returns the 1-based position of the first match (None if absent). Subtract 1 for Python indexes and add 1 before calling at/window.",
+  "probe": "import tally\n\nled = tally.Ledger([{\"k\": c} for c in \"abcdefg\"])\nassert led.at(1)[\"k\"] == \"a\"\nassert led.at(led.size())[\"k\"] == \"g\"\nassert [r[\"k\"] for r in led.window(4, 5)] == [\"d\", \"e\"]\nassert [r[\"k\"] for r in led.window(1, 3)] == [\"a\", \"b\", \"c\"]\nassert led.find(\"k\", \"a\") == 1\nassert led.find(\"k\", \"e\") == 5\nassert led.find(\"k\", \"zzz\") is None\n",
+  "night": 0,
+  "active": true,
+  "uses": 2,
+  "helped": 2,
+  "evidence": {
+   "trusted_dreams": 5,
+   "failed_first": 2,
+   "dreams": 5
+  },
+  "history": []
+ },
+ {
+  "id": "c002",
+  "kind": "lesson",
+  "theme": "Schedule events limit",
+  "when": "Schedule events day limit count total size all events list truncate",
+  "text": "Schedule.events() silently returns at most 8 events by default (also with day=...), so counts, sums and scans over it are wrong beyond 8 events; pass limit=schedule.size() to get everything. Results are ordered by day, then start, then title.",
+  "probe": "import tally\n\nev = [{\"title\": \"e%02d\" % i, \"day\": 1 + i % 2, \"start\": i, \"end\": i + 5} for i in range(30)]\ns = tally.Schedule(ev)\nassert s.size() == 30\nassert len(s.events()) == 8\nassert len(s.events(day=1)) == 8\nassert len(s.events(limit=s.size())) == 30\nassert len(s.events(day=1, limit=s.size())) == 15\nassert len(s.events(day=2, limit=3)) == 3\nallv = s.events(limit=s.size())\nassert allv == sorted(allv, key=lambda e: (e[\"day\"], e[\"start\"], e[\"title\"]))\n",
+  "night": 0,
+  "active": true,
+  "uses": 6,
+  "helped": 6,
+  "evidence": {
+   "trusted_dreams": 5,
+   "failed_first": 2,
+   "dreams": 5
+  },
+  "history": []
+ },
+ {
+  "id": "c003",
+  "kind": "lesson",
+  "theme": "Queue order",
+  "when": "Queue push pop peek empty arrival earliest first next serve order FIFO",
+  "text": "Queue is last-in-first-out despite its name: pop() and peek() return the most recently arrived item. To get arrival order or the earliest item, drain with pop() until empty() and reverse the result (the last item popped is the earliest arrival).",
+  "probe": "import tally\n\nq = tally.Queue([\"first\", \"second\", \"third\"])\nassert q.size() == 3\nassert q.peek() == \"third\"\nassert q.pop() == \"third\"\nq.push(\"fourth\")\nassert q.peek() == \"fourth\"\nout = []\nwhile not q.empty():\n    out.append(q.pop())\nassert out == [\"fourth\", \"second\", \"first\"]\n",
+  "night": 0,
+  "active": true,
+  "uses": 4,
+  "helped": 4,
+  "evidence": {
+   "trusted_dreams": 5,
+   "failed_first": 5,
+   "dreams": 5
+  },
+  "history": []
+ },
+ {
+  "id": "c004",
+  "kind": "lesson",
+  "theme": "Inventory money is integer cents",
+  "when": "Inventory price value total money dollars cents stock sku quantity",
+  "text": "tally.Inventory reports money as integer cents, not dollars: price(sku), value(sku) and total() all return cents (price 1.25 gives 125). Convert dollar inputs with round(x*100) before comparing, and divide by 100 (then round to 2) for dollar output.",
+  "probe": "import tally\n\ninv = tally.Inventory([{\"sku\": \"a\", \"qty\": 3, \"price\": 1.25}, {\"sku\": \"b\", \"qty\": 2, \"price\": 10.5}])\nassert inv.price(\"a\") == 125 and inv.price(\"b\") == 1050\nassert inv.value(\"a\") == 375 and inv.value(\"b\") == 2100\nassert inv.total() == 2475\nassert inv.quantity(\"a\") == 3\n",
+  "night": 1,
+  "active": true,
+  "uses": 2,
+  "helped": 2,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 0,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c005",
+  "kind": "lesson",
+  "theme": "Ledger positions are 1-based",
+  "when": "Ledger at window find position index record row nth first last",
+  "text": "tally.Ledger positions are 1-based everywhere: at(1) is the first record, at(0) raises IndexError, find(field, value) returns a 1-based position (None if absent), and window(start, stop) includes both ends (window(1,2) is the first two records).",
+  "probe": "import tally\n\nled = tally.Ledger([{\"id\": \"x\", \"v\": 1}, {\"id\": \"y\", \"v\": 2}, {\"id\": \"z\", \"v\": 3}])\nassert led.at(1)[\"id\"] == \"x\" and led.at(3)[\"id\"] == \"z\"\ntry:\n    led.at(0)\n    raise SystemExit(\"at(0) did not raise\")\nexcept IndexError:\n    pass\nassert led.find(\"id\", \"x\") == 1 and led.find(\"id\", \"z\") == 3\nassert led.find(\"id\", \"nope\") is None\nassert [r[\"id\"] for r in led.window(1, 2)] == [\"x\", \"y\"]\nassert [r[\"id\"] for r in led.window(2, 3)] == [\"y\", \"z\"]\n",
+  "night": 1,
+  "active": true,
+  "uses": 1,
+  "helped": 1,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 0,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c006",
+  "kind": "lesson",
+  "theme": "Bag add remove",
+  "when": "Bag add remove count items total units stock",
+  "text": "tally.Bag.add and remove return a new Bag and leave the original unchanged, so reassign the result (bag = bag.remove(item, n)) or the change is lost; remove floors a count at 0 and ignores absent items.",
+  "probe": "import tally\nb = tally.Bag({\"a\": 2})\nc = b.add(\"a\", 3)\nassert isinstance(c, tally.Bag) and c.count(\"a\") == 5\nd = c.remove(\"a\", 9)\nassert d.count(\"a\") == 0 and d.items() == [] and d.total() == 0\nassert tally.Bag({\"x\": 1}).remove(\"zz\", 2).total() == 1\n# original unchanged?\nassert b.count(\"a\") == 2, \"add mutated the original\"\nassert c.count(\"a\") == 5, \"remove mutated the original\"\n",
+  "night": 2,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 0,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c007",
+  "kind": "lesson",
+  "theme": "Registry lookup missing",
+  "when": "Registry lookup NOTHING Entry get missing name field",
+  "text": "Registry.lookup(name) returns the shared tally.NOTHING sentinel for an unregistered name (test with 'is tally.NOTHING'), and NOTHING.get(field) returns None just like an Entry with a missing field, so a None from get does not tell missing entry from missing field.",
+  "probe": "import tally\nr = tally.Registry([{\"name\": \"n1\", \"k\": 5}, {\"name\": \"n2\"}])\nassert r.lookup(\"zz\") is tally.NOTHING\nassert r.lookup(\"n1\").get(\"k\") == 5\nassert r.lookup(\"n2\").get(\"k\") is None\nassert r.lookup(\"zz\").get(\"k\") is None\nassert r.lookup(\"n1\") is not tally.NOTHING\n",
+  "night": 2,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 0,
+   "dreams": 4
+  },
+  "history": []
+ }
+]

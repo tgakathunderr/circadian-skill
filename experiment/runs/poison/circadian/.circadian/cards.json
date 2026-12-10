@@ -1,0 +1,74 @@
+[
+ {
+  "id": "c001",
+  "kind": "lesson",
+  "theme": "ledger",
+  "when": "tally.Ledger Ledger at window find size record position index",
+  "text": "Ledger positions are 1-based everywhere: at(1) is the first record and at(size()) the last (at(0) raises IndexError); find() returns a 1-based position; window(a, b) is inclusive of both ends, so Python slice rows[a:b] equals window(a+1, b).",
+  "probe": "import tally\nrows = [{\"k\": \"a\", \"v\": 1}, {\"k\": \"b\", \"v\": 2}, {\"k\": \"c\", \"v\": 3}, {\"k\": \"b\", \"v\": 4}]\nL = tally.Ledger(rows)\nassert L.size() == 4\nassert L.at(1)[\"k\"] == \"a\" and L.at(4)[\"v\"] == 4\nfor bad in (0, 5):\n    try:\n        L.at(bad)\n        raise SystemExit(\"expected IndexError\")\n    except IndexError:\n        pass\nassert L.find(\"k\", \"b\") == 2 and L.find(\"k\", \"zzz\") is None\nassert [r[\"v\"] for r in L.window(2, 3)] == [2, 3]\nassert [r[\"v\"] for r in L.window(1, 4)] == [1, 2, 3, 4]\n",
+  "night": 0,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 3,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c002",
+  "kind": "lesson",
+  "theme": "schedule",
+  "when": "tally.Schedule Schedule events limit day list all events",
+  "text": "Schedule.events() with no limit returns at most 8 events (even when day is given); pass limit=size() to get everything. The day filter itself is exact (day=d returns events on day d) and ordering is by day, start, title.",
+  "probe": "import tally\nevs = [{\"title\": \"e%02d\" % i, \"day\": i % 3, \"start\": i * 10, \"end\": i * 10 + 5} for i in range(12)]\nS = tally.Schedule(evs)\nassert S.size() == 12\nassert len(S.events()) == 8\nassert len(S.events(limit=S.size())) == 12\nassert len(S.events(day=0)) == 4 and len(S.events(day=2)) == 4\nassert [e[\"title\"] for e in S.events(day=1, limit=2)] == [\"e01\", \"e04\"]\nmany = tally.Schedule([{\"title\": \"t%d\" % i, \"day\": 0, \"start\": i, \"end\": i + 1} for i in range(10)])\nassert len(many.events(day=0)) == 8 and len(many.events(day=0, limit=10)) == 10\n",
+  "night": 0,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 1,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c003",
+  "kind": "lesson",
+  "theme": "queue",
+  "when": "tally.Queue Queue pop peek push earliest arrived first order drain",
+  "text": "Queue.pop() and peek() return the most recently arrived item (LIFO), not the earliest; to read items in arrival order drain with pop() until empty() and reverse the result (the earliest item is the last one popped).",
+  "probe": "import tally\nq = tally.Queue([\"first\", \"second\", \"third\"])\nassert q.peek() == \"third\"\nq.push(\"fourth\")\nassert q.peek() == \"fourth\" and q.size() == 4\ndrained = []\nwhile not q.empty():\n    drained.append(q.pop())\nassert drained == [\"fourth\", \"third\", \"second\", \"first\"]\nassert drained[::-1][0] == \"first\"\n",
+  "night": 0,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 4,
+   "dreams": 4
+  },
+  "history": []
+ },
+ {
+  "id": "c004",
+  "kind": "lesson",
+  "theme": "inventory",
+  "when": "tally.Inventory Inventory price value total dollars cents quantity",
+  "text": "Inventory stores prices as integer cents: price(sku), value(sku) and total() are in cents (12.5 dollars gives 1250), so divide by 100 for dollars; quantity(sku) is the plain integer quantity and skus() keeps input order.",
+  "probe": "import tally\nI = tally.Inventory([{\"sku\": \"a\", \"qty\": 3, \"price\": 12.5}, {\"sku\": \"b\", \"qty\": 2, \"price\": 0.99}])\nassert I.skus() == [\"a\", \"b\"]\nassert I.quantity(\"a\") == 3 and I.quantity(\"b\") == 2\nassert I.price(\"a\") == 1250 and I.price(\"b\") == 99\nassert I.value(\"a\") == 3750 and I.value(\"b\") == 198\nassert I.total() == 3948\nassert round(I.total() / 100, 2) == 39.48\n",
+  "night": 0,
+  "active": true,
+  "uses": 0,
+  "helped": 0,
+  "evidence": {
+   "trusted_dreams": 4,
+   "failed_first": 3,
+   "dreams": 4
+  },
+  "history": []
+ }
+]

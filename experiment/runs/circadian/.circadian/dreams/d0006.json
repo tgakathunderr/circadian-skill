@@ -1,0 +1,478 @@
+{
+ "id": "d0006",
+ "day": 0,
+ "theme": "Schedule events limit",
+ "imagined": false,
+ "prompt": "`events` is a list of dicts with keys \"title\" (str), \"day\" (int), \"start\" and \"end\" (int minutes); build tally.Schedule(events). Return the number of events in total.",
+ "cases": [
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 369,
+     "end": 434
+    },
+    {
+     "title": "e1",
+     "day": 5,
+     "start": 444,
+     "end": 480
+    },
+    {
+     "title": "e2",
+     "day": 5,
+     "start": 436,
+     "end": 535
+    },
+    {
+     "title": "e3",
+     "day": 2,
+     "start": 788,
+     "end": 888
+    },
+    {
+     "title": "e4",
+     "day": 5,
+     "start": 573,
+     "end": 623
+    },
+    {
+     "title": "e5",
+     "day": 2,
+     "start": 947,
+     "end": 1035
+    },
+    {
+     "title": "e6",
+     "day": 1,
+     "start": 382,
+     "end": 389
+    },
+    {
+     "title": "e7",
+     "day": 2,
+     "start": 103,
+     "end": 104
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 872,
+     "end": 965
+    },
+    {
+     "title": "e9",
+     "day": 5,
+     "start": 818,
+     "end": 914
+    },
+    {
+     "title": "e10",
+     "day": 3,
+     "start": 183,
+     "end": 273
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 241,
+     "end": 297
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 270,
+     "end": 305
+    },
+    {
+     "title": "e13",
+     "day": 2,
+     "start": 374,
+     "end": 384
+    },
+    {
+     "title": "e14",
+     "day": 5,
+     "start": 77,
+     "end": 191
+    },
+    {
+     "title": "e15",
+     "day": 5,
+     "start": 796,
+     "end": 843
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 136,
+     "end": 236
+    }
+   ]
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 2,
+     "start": 665,
+     "end": 773
+    },
+    {
+     "title": "e1",
+     "day": 3,
+     "start": 446,
+     "end": 517
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 847,
+     "end": 930
+    },
+    {
+     "title": "e3",
+     "day": 1,
+     "start": 929,
+     "end": 1015
+    },
+    {
+     "title": "e4",
+     "day": 5,
+     "start": 351,
+     "end": 465
+    },
+    {
+     "title": "e5",
+     "day": 4,
+     "start": 216,
+     "end": 271
+    },
+    {
+     "title": "e6",
+     "day": 2,
+     "start": 631,
+     "end": 749
+    },
+    {
+     "title": "e7",
+     "day": 1,
+     "start": 640,
+     "end": 758
+    },
+    {
+     "title": "e8",
+     "day": 5,
+     "start": 242,
+     "end": 352
+    },
+    {
+     "title": "e9",
+     "day": 2,
+     "start": 585,
+     "end": 618
+    },
+    {
+     "title": "e10",
+     "day": 4,
+     "start": 539,
+     "end": 556
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 96,
+     "end": 191
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 175,
+     "end": 265
+    },
+    {
+     "title": "e13",
+     "day": 4,
+     "start": 285,
+     "end": 391
+    },
+    {
+     "title": "e14",
+     "day": 5,
+     "start": 44,
+     "end": 140
+    },
+    {
+     "title": "e15",
+     "day": 4,
+     "start": 572,
+     "end": 651
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 72,
+     "end": 112
+    },
+    {
+     "title": "e17",
+     "day": 1,
+     "start": 322,
+     "end": 345
+    }
+   ]
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 833,
+     "end": 892
+    },
+    {
+     "title": "e1",
+     "day": 3,
+     "start": 141,
+     "end": 146
+    },
+    {
+     "title": "e2",
+     "day": 1,
+     "start": 797,
+     "end": 847
+    },
+    {
+     "title": "e3",
+     "day": 1,
+     "start": 981,
+     "end": 1096
+    },
+    {
+     "title": "e4",
+     "day": 1,
+     "start": 753,
+     "end": 756
+    },
+    {
+     "title": "e5",
+     "day": 1,
+     "start": 522,
+     "end": 573
+    },
+    {
+     "title": "e6",
+     "day": 2,
+     "start": 307,
+     "end": 341
+    },
+    {
+     "title": "e7",
+     "day": 1,
+     "start": 346,
+     "end": 444
+    },
+    {
+     "title": "e8",
+     "day": 5,
+     "start": 803,
+     "end": 864
+    },
+    {
+     "title": "e9",
+     "day": 3,
+     "start": 473,
+     "end": 478
+    },
+    {
+     "title": "e10",
+     "day": 4,
+     "start": 588,
+     "end": 630
+    },
+    {
+     "title": "e11",
+     "day": 5,
+     "start": 685,
+     "end": 728
+    },
+    {
+     "title": "e12",
+     "day": 1,
+     "start": 358,
+     "end": 471
+    },
+    {
+     "title": "e13",
+     "day": 4,
+     "start": 221,
+     "end": 250
+    },
+    {
+     "title": "e14",
+     "day": 2,
+     "start": 92,
+     "end": 134
+    },
+    {
+     "title": "e15",
+     "day": 1,
+     "start": 518,
+     "end": 594
+    },
+    {
+     "title": "e16",
+     "day": 2,
+     "start": 874,
+     "end": 945
+    }
+   ]
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 1,
+     "start": 433,
+     "end": 456
+    },
+    {
+     "title": "e1",
+     "day": 2,
+     "start": 593,
+     "end": 665
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 844,
+     "end": 858
+    },
+    {
+     "title": "e3",
+     "day": 5,
+     "start": 99,
+     "end": 101
+    },
+    {
+     "title": "e4",
+     "day": 1,
+     "start": 213,
+     "end": 240
+    },
+    {
+     "title": "e5",
+     "day": 3,
+     "start": 486,
+     "end": 503
+    },
+    {
+     "title": "e6",
+     "day": 1,
+     "start": 633,
+     "end": 721
+    },
+    {
+     "title": "e7",
+     "day": 1,
+     "start": 520,
+     "end": 549
+    },
+    {
+     "title": "e8",
+     "day": 2,
+     "start": 283,
+     "end": 296
+    },
+    {
+     "title": "e9",
+     "day": 1,
+     "start": 386,
+     "end": 428
+    },
+    {
+     "title": "e10",
+     "day": 3,
+     "start": 575,
+     "end": 661
+    },
+    {
+     "title": "e11",
+     "day": 1,
+     "start": 340,
+     "end": 356
+    },
+    {
+     "title": "e12",
+     "day": 3,
+     "start": 230,
+     "end": 327
+    },
+    {
+     "title": "e13",
+     "day": 2,
+     "start": 208,
+     "end": 251
+    },
+    {
+     "title": "e14",
+     "day": 2,
+     "start": 71,
+     "end": 161
+    },
+    {
+     "title": "e15",
+     "day": 2,
+     "start": 938,
+     "end": 1028
+    },
+    {
+     "title": "e16",
+     "day": 1,
+     "start": 748,
+     "end": 785
+    },
+    {
+     "title": "e17",
+     "day": 4,
+     "start": 845,
+     "end": 866
+    }
+   ]
+  },
+  {
+   "events": [
+    {
+     "title": "e0",
+     "day": 4,
+     "start": 671,
+     "end": 742
+    },
+    {
+     "title": "e1",
+     "day": 2,
+     "start": 73,
+     "end": 81
+    }
+   ]
+  }
+ ],
+ "expected": [
+  17,
+  18,
+  17,
+  18,
+  2
+ ],
+ "source": "PROMPT = \"`events` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int), \\\"start\\\" and \\\"end\\\" (int minutes); build tally.Schedule(events). Return the number of events in total.\"\n\ndef make_case(rng):\n    n = rng.randint(0, 30)\n    ev = []\n    for k in range(n):\n        s = rng.randint(0, 1000)\n        ev.append({\"title\": \"e%d\" % k, \"day\": rng.randint(1, 5), \"start\": s, \"end\": s + rng.randint(1, 120)})\n    return {\"events\": ev}\n\ndef reference(events):\n    return len(events)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(events):\n    return tally.Schedule(events).size()\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(events):\n    return tally.Schedule(events).size()\n"
+}

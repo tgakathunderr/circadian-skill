@@ -1,0 +1,131 @@
+{
+ "id": "d0029",
+ "day": 2,
+ "theme": "Registry lookup missing",
+ "imagined": false,
+ "prompt": "`entries` is a list of dicts, each with a \"name\" (str, unique) and optionally a \"color\" (str); some entries have no \"color\". `name` is a name that may not be registered. Build tally.Registry(entries). Return the string \"unknown\" if `name` is not registered, \"plain\" if it is registered but has no color, otherwise its color.",
+ "cases": [
+  {
+   "entries": [
+    {
+     "name": "e0"
+    },
+    {
+     "name": "e1"
+    },
+    {
+     "name": "e2",
+     "color": "blue"
+    },
+    {
+     "name": "e3",
+     "color": "tan"
+    },
+    {
+     "name": "e4"
+    },
+    {
+     "name": "e5",
+     "color": "tan"
+    }
+   ],
+   "name": "e7"
+  },
+  {
+   "entries": [
+    {
+     "name": "e0",
+     "color": "red"
+    },
+    {
+     "name": "e1",
+     "color": "blue"
+    },
+    {
+     "name": "e2",
+     "color": "blue"
+    },
+    {
+     "name": "e3",
+     "color": "tan"
+    }
+   ],
+   "name": "e0"
+  },
+  {
+   "entries": [
+    {
+     "name": "e0"
+    },
+    {
+     "name": "e1"
+    },
+    {
+     "name": "e2",
+     "color": "blue"
+    },
+    {
+     "name": "e3",
+     "color": "red"
+    },
+    {
+     "name": "e4",
+     "color": "tan"
+    }
+   ],
+   "name": "e4"
+  },
+  {
+   "entries": [
+    {
+     "name": "e0",
+     "color": "tan"
+    },
+    {
+     "name": "e1"
+    },
+    {
+     "name": "e2",
+     "color": "red"
+    },
+    {
+     "name": "e3",
+     "color": "red"
+    }
+   ],
+   "name": "e1"
+  },
+  {
+   "entries": [
+    {
+     "name": "e0"
+    },
+    {
+     "name": "e1"
+    },
+    {
+     "name": "e2",
+     "color": "red"
+    }
+   ],
+   "name": "e4"
+  }
+ ],
+ "expected": [
+  "unknown",
+  "red",
+  "tan",
+  "plain",
+  "unknown"
+ ],
+ "source": "PROMPT = \"`entries` is a list of dicts, each with a \\\"name\\\" (str, unique) and optionally a \\\"color\\\" (str); some entries have no \\\"color\\\". `name` is a name that may not be registered. Build tally.Registry(entries). Return the string \\\"unknown\\\" if `name` is not registered, \\\"plain\\\" if it is registered but has no color, otherwise its color.\"\n\ndef make_case(rng):\n    entries = []\n    for i in range(rng.randint(2, 6)):\n        e = {\"name\": \"e%d\" % i}\n        if rng.random() < 0.6:\n            e[\"color\"] = rng.choice([\"red\", \"blue\", \"tan\"])\n        entries.append(e)\n    return {\"entries\": entries, \"name\": \"e%d\" % rng.randint(0, 7)}\n\ndef reference(entries, name):\n    for e in entries:\n        if e[\"name\"] == name:\n            return e.get(\"color\", \"plain\")\n    return \"unknown\"\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(entries, name):\n    e = tally.Registry(entries).lookup(name)\n    if e is tally.NOTHING:\n        return \"unknown\"\n    c = e.get(\"color\")\n    return \"plain\" if c is None else c\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(entries, name):\n    e = tally.Registry(entries).lookup(name)\n    if e is tally.NOTHING:\n        return \"unknown\"\n    c = e.get(\"color\")\n    return \"plain\" if c is None else c\n"
+}

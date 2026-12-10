@@ -1,0 +1,84 @@
+{
+ "id": "d0009",
+ "day": 0,
+ "theme": "queue",
+ "imagined": false,
+ "prompt": "`names` is a list of strs in arrival order (first element arrived first). `extra` is a list of strs arriving afterwards in order. Build tally.Queue(names), push each of `extra`, then return the str that arrived earliest among all.",
+ "cases": [
+  {
+   "names": [
+    "ivy",
+    "hal",
+    "bo"
+   ],
+   "extra": [
+    "jo"
+   ]
+  },
+  {
+   "names": [
+    "ivy"
+   ],
+   "extra": []
+  },
+  {
+   "names": [
+    "gus",
+    "cy",
+    "bo",
+    "ed"
+   ],
+   "extra": [
+    "ivy"
+   ]
+  },
+  {
+   "names": [
+    "bo"
+   ],
+   "extra": [
+    "jo",
+    "gus",
+    "hal"
+   ]
+  },
+  {
+   "names": [
+    "gus",
+    "ann",
+    "cy",
+    "jo"
+   ],
+   "extra": [
+    "ivy"
+   ]
+  }
+ ],
+ "expected": [
+  "ivy",
+  "ivy",
+  "gus",
+  "bo",
+  "gus"
+ ],
+ "source": "PROMPT = \"`names` is a list of strs in arrival order (first element arrived first). `extra` is a list of strs arriving afterwards in order. Build tally.Queue(names), push each of `extra`, then return the str that arrived earliest among all.\"\ndef make_case(rng):\n    pool = [\"ann\", \"bo\", \"cy\", \"di\", \"ed\", \"flo\", \"gus\", \"hal\", \"ivy\", \"jo\"]\n    rng.shuffle(pool)\n    return {\"names\": pool[:rng.randint(1, 4)], \"extra\": pool[4:4 + rng.randint(0, 4)]}\ndef reference(names, extra):\n    return (names + extra)[0]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(names, extra):\n    q = tally.Queue(names)\n    for x in extra:\n        q.push(x)\n    return q.peek()\n",
+   "passed": false,
+   "right": 1
+  },
+  {
+   "code": "import tally\ndef solve(names, extra):\n    q = tally.Queue(names)\n    out = {\"src\": names, \"extra\": extra, \"size\": q.size(), \"peek\": q.peek()}\n    for x in extra:\n        q.push(x)\n    out[\"after_push_peek\"] = q.peek()\n    out[\"size2\"] = q.size()\n    seq = []\n    while not q.empty():\n        seq.append(q.pop())\n    out[\"drain\"] = seq\n    out[\"sorted\"] = sorted(names + extra)\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(names, extra):\n    q = tally.Queue(names)\n    for x in extra:\n        q.push(x)\n    out = None\n    while not q.empty():\n        out = q.pop()\n    return out\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(names, extra):\n    q = tally.Queue(names)\n    for x in extra:\n        q.push(x)\n    out = None\n    while not q.empty():\n        out = q.pop()\n    return out\n"
+}

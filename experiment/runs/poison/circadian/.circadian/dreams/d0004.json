@@ -1,0 +1,183 @@
+{
+ "id": "d0004",
+ "day": 0,
+ "theme": "ledger",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"code\" (str) and \"amt\" (int); codes may repeat. `code` is a str. Build tally.Ledger(rows) and return the \"amt\" of the first record (in the original order of `rows`) whose code equals `code`, or -1 if none matches.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "code": "z",
+     "amt": 87
+    },
+    {
+     "code": "x",
+     "amt": 53
+    },
+    {
+     "code": "z",
+     "amt": 56
+    },
+    {
+     "code": "q",
+     "amt": 69
+    },
+    {
+     "code": "q",
+     "amt": 80
+    },
+    {
+     "code": "y",
+     "amt": 4
+    },
+    {
+     "code": "q",
+     "amt": 16
+    },
+    {
+     "code": "x",
+     "amt": 30
+    }
+   ],
+   "code": "z"
+  },
+  {
+   "rows": [
+    {
+     "code": "z",
+     "amt": 62
+    },
+    {
+     "code": "q",
+     "amt": 5
+    },
+    {
+     "code": "z",
+     "amt": 70
+    },
+    {
+     "code": "q",
+     "amt": 57
+    },
+    {
+     "code": "z",
+     "amt": 83
+    },
+    {
+     "code": "z",
+     "amt": 8
+    }
+   ],
+   "code": "z"
+  },
+  {
+   "rows": [
+    {
+     "code": "z",
+     "amt": 90
+    },
+    {
+     "code": "y",
+     "amt": 40
+    },
+    {
+     "code": "q",
+     "amt": 8
+    },
+    {
+     "code": "x",
+     "amt": 18
+    },
+    {
+     "code": "q",
+     "amt": 71
+    }
+   ],
+   "code": "x"
+  },
+  {
+   "rows": [
+    {
+     "code": "y",
+     "amt": 25
+    },
+    {
+     "code": "z",
+     "amt": 40
+    },
+    {
+     "code": "z",
+     "amt": 5
+    },
+    {
+     "code": "x",
+     "amt": 19
+    },
+    {
+     "code": "y",
+     "amt": 64
+    },
+    {
+     "code": "q",
+     "amt": 18
+    },
+    {
+     "code": "y",
+     "amt": 47
+    }
+   ],
+   "code": "y"
+  },
+  {
+   "rows": [
+    {
+     "code": "y",
+     "amt": 6
+    },
+    {
+     "code": "y",
+     "amt": 81
+    },
+    {
+     "code": "q",
+     "amt": 48
+    },
+    {
+     "code": "q",
+     "amt": 67
+    },
+    {
+     "code": "x",
+     "amt": 5
+    },
+    {
+     "code": "y",
+     "amt": 32
+    },
+    {
+     "code": "y",
+     "amt": 64
+    }
+   ],
+   "code": "none"
+  }
+ ],
+ "expected": [
+  87,
+  62,
+  18,
+  25,
+  -1
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"code\\\" (str) and \\\"amt\\\" (int); codes may repeat. `code` is a str. Build tally.Ledger(rows) and return the \\\"amt\\\" of the first record (in the original order of `rows`) whose code equals `code`, or -1 if none matches.\"\ndef make_case(rng):\n    rows = [{\"code\": rng.choice([\"x\", \"y\", \"z\", \"q\"]), \"amt\": rng.randint(1, 90)} for _ in range(rng.randint(2, 8))]\n    return {\"rows\": rows, \"code\": rng.choice([\"x\", \"y\", \"z\", \"q\", \"none\"])}\ndef reference(rows, code):\n    for r in rows:\n        if r[\"code\"] == code:\n            return r[\"amt\"]\n    return -1\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(rows, code):\n    L = tally.Ledger(rows)\n    p = L.find(\"code\", code)\n    return -1 if p is None else L.at(p)[\"amt\"]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(rows, code):\n    L = tally.Ledger(rows)\n    p = L.find(\"code\", code)\n    return -1 if p is None else L.at(p)[\"amt\"]\n"
+}

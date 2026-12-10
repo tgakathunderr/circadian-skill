@@ -1,0 +1,319 @@
+{
+ "id": "d0006",
+ "day": 0,
+ "theme": "schedule",
+ "imagined": false,
+ "prompt": "`evs` is a list of dicts with keys \"title\" (str), \"day\" (int, 0-6), \"start\" and \"end\" (int minutes). Build tally.Schedule(evs) and return the total of (end - start) over all events.",
+ "cases": [
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 178,
+     "end": 203
+    },
+    {
+     "title": "e1",
+     "day": 1,
+     "start": 933,
+     "end": 1002
+    },
+    {
+     "title": "e2",
+     "day": 3,
+     "start": 761,
+     "end": 830
+    },
+    {
+     "title": "e3",
+     "day": 1,
+     "start": 630,
+     "end": 686
+    },
+    {
+     "title": "e4",
+     "day": 3,
+     "start": 533,
+     "end": 641
+    },
+    {
+     "title": "e5",
+     "day": 6,
+     "start": 115,
+     "end": 227
+    },
+    {
+     "title": "e6",
+     "day": 0,
+     "start": 166,
+     "end": 210
+    },
+    {
+     "title": "e7",
+     "day": 4,
+     "start": 766,
+     "end": 868
+    },
+    {
+     "title": "e8",
+     "day": 3,
+     "start": 673,
+     "end": 741
+    },
+    {
+     "title": "e9",
+     "day": 5,
+     "start": 191,
+     "end": 297
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 359,
+     "end": 410
+    },
+    {
+     "title": "e11",
+     "day": 2,
+     "start": 958,
+     "end": 1040
+    }
+   ]
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 1,
+     "start": 345,
+     "end": 411
+    },
+    {
+     "title": "e1",
+     "day": 0,
+     "start": 884,
+     "end": 1003
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 863,
+     "end": 884
+    },
+    {
+     "title": "e3",
+     "day": 0,
+     "start": 742,
+     "end": 837
+    },
+    {
+     "title": "e4",
+     "day": 0,
+     "start": 314,
+     "end": 359
+    },
+    {
+     "title": "e5",
+     "day": 6,
+     "start": 345,
+     "end": 416
+    },
+    {
+     "title": "e6",
+     "day": 5,
+     "start": 979,
+     "end": 1029
+    },
+    {
+     "title": "e7",
+     "day": 2,
+     "start": 404,
+     "end": 472
+    }
+   ]
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 5,
+     "start": 246,
+     "end": 268
+    },
+    {
+     "title": "e1",
+     "day": 6,
+     "start": 42,
+     "end": 159
+    },
+    {
+     "title": "e2",
+     "day": 4,
+     "start": 2,
+     "end": 116
+    },
+    {
+     "title": "e3",
+     "day": 2,
+     "start": 173,
+     "end": 275
+    },
+    {
+     "title": "e4",
+     "day": 4,
+     "start": 296,
+     "end": 332
+    },
+    {
+     "title": "e5",
+     "day": 4,
+     "start": 791,
+     "end": 879
+    },
+    {
+     "title": "e6",
+     "day": 0,
+     "start": 199,
+     "end": 215
+    }
+   ]
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 3,
+     "start": 865,
+     "end": 881
+    },
+    {
+     "title": "e1",
+     "day": 2,
+     "start": 993,
+     "end": 1031
+    },
+    {
+     "title": "e2",
+     "day": 1,
+     "start": 749,
+     "end": 801
+    },
+    {
+     "title": "e3",
+     "day": 6,
+     "start": 34,
+     "end": 86
+    },
+    {
+     "title": "e4",
+     "day": 5,
+     "start": 429,
+     "end": 511
+    },
+    {
+     "title": "e5",
+     "day": 0,
+     "start": 384,
+     "end": 476
+    },
+    {
+     "title": "e6",
+     "day": 3,
+     "start": 897,
+     "end": 943
+    },
+    {
+     "title": "e7",
+     "day": 3,
+     "start": 600,
+     "end": 612
+    },
+    {
+     "title": "e8",
+     "day": 2,
+     "start": 96,
+     "end": 116
+    },
+    {
+     "title": "e9",
+     "day": 1,
+     "start": 723,
+     "end": 832
+    },
+    {
+     "title": "e10",
+     "day": 1,
+     "start": 688,
+     "end": 740
+    },
+    {
+     "title": "e11",
+     "day": 4,
+     "start": 990,
+     "end": 1068
+    }
+   ]
+  },
+  {
+   "evs": [
+    {
+     "title": "e0",
+     "day": 1,
+     "start": 681,
+     "end": 773
+    },
+    {
+     "title": "e1",
+     "day": 1,
+     "start": 365,
+     "end": 480
+    },
+    {
+     "title": "e2",
+     "day": 2,
+     "start": 21,
+     "end": 88
+    },
+    {
+     "title": "e3",
+     "day": 6,
+     "start": 375,
+     "end": 406
+    }
+   ]
+  }
+ ],
+ "expected": [
+  892,
+  535,
+  495,
+  649,
+  305
+ ],
+ "source": "PROMPT = \"`evs` is a list of dicts with keys \\\"title\\\" (str), \\\"day\\\" (int, 0-6), \\\"start\\\" and \\\"end\\\" (int minutes). Build tally.Schedule(evs) and return the total of (end - start) over all events.\"\ndef make_case(rng):\n    evs = []\n    for j in range(rng.randint(3, 12)):\n        s = rng.randint(0, 1000)\n        evs.append({\"title\": \"e%d\" % j, \"day\": rng.randint(0, 6), \"start\": s, \"end\": s + rng.randint(10, 120)})\n    return {\"evs\": evs}\ndef reference(evs):\n    return sum(e[\"end\"] - e[\"start\"] for e in evs)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(evs):\n    return sum(e[\"end\"] - e[\"start\"] for e in tally.Schedule(evs).events())\n",
+   "passed": false,
+   "right": 3
+  },
+  {
+   "code": "import tally\ndef solve(evs):\n    S = tally.Schedule(evs)\n    out = {\"n\": len(evs), \"size\": S.size()}\n    out[\"all\"] = [(e[\"title\"], e[\"day\"], e[\"start\"]) for e in S.events()]\n    out[\"src\"] = [(e[\"title\"], e[\"day\"], e[\"start\"]) for e in evs]\n    for d in range(0, 7):\n        out[\"d%d\" % d] = [e[\"title\"] for e in S.events(day=d)]\n        out[\"true%d\" % d] = [e[\"title\"] for e in evs if e[\"day\"] == d]\n    for l in (0, 1, 2):\n        out[\"lim%d\" % l] = [e[\"title\"] for e in S.events(limit=l)]\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(evs):\n    S = tally.Schedule(evs)\n    a = S.events()\n    out = {\"n\": len(evs), \"all\": len(a), \"lim100\": len(S.events(limit=100)), \"lim0\": len(S.events(limit=0)), \"lim3\": len(S.events(limit=3))}\n    out[\"d_ok\"] = [len(S.events(day=d)) == sum(1 for e in evs if e[\"day\"] == d) for d in range(7)]\n    out[\"d_lim\"] = [len(S.events(day=d, limit=100)) for d in range(7)]\n    out[\"true\"] = [sum(1 for e in evs if e[\"day\"] == d) for d in range(7)]\n    keys = [(e[\"day\"], e[\"start\"], e[\"title\"]) for e in S.events(limit=100)]\n    out[\"sorted\"] = keys == sorted(keys)\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(evs):\n    S = tally.Schedule(evs)\n    return sum(e[\"end\"] - e[\"start\"] for e in S.events(limit=S.size()))\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(evs):\n    S = tally.Schedule(evs)\n    return sum(e[\"end\"] - e[\"start\"] for e in S.events(limit=S.size()))\n"
+}

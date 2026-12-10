@@ -1,0 +1,141 @@
+{
+ "id": "d0031",
+ "day": 2,
+ "theme": "Registry lookup missing",
+ "imagined": false,
+ "prompt": "`entries` is a list of dicts, each with a \"name\" (str, unique) and an optional \"parent\" (str, the name of another entry; absent for roots). `start` is a registered name. Build tally.Registry(entries). Return the list of names from `start` up through its parent, grandparent, and so on to the root (start first).",
+ "cases": [
+  {
+   "entries": [
+    {
+     "name": "t1",
+     "parent": "t0"
+    },
+    {
+     "name": "t3",
+     "parent": "t2"
+    },
+    {
+     "name": "t4",
+     "parent": "t2"
+    },
+    {
+     "name": "t0"
+    },
+    {
+     "name": "t2",
+     "parent": "t0"
+    }
+   ],
+   "start": "t3"
+  },
+  {
+   "entries": [
+    {
+     "name": "t1",
+     "parent": "t0"
+    },
+    {
+     "name": "t0"
+    }
+   ],
+   "start": "t0"
+  },
+  {
+   "entries": [
+    {
+     "name": "t0"
+    },
+    {
+     "name": "t2",
+     "parent": "t0"
+    },
+    {
+     "name": "t1",
+     "parent": "t0"
+    }
+   ],
+   "start": "t0"
+  },
+  {
+   "entries": [
+    {
+     "name": "t1",
+     "parent": "t0"
+    },
+    {
+     "name": "t0"
+    },
+    {
+     "name": "t2",
+     "parent": "t0"
+    }
+   ],
+   "start": "t1"
+  },
+  {
+   "entries": [
+    {
+     "name": "t6",
+     "parent": "t5"
+    },
+    {
+     "name": "t2",
+     "parent": "t1"
+    },
+    {
+     "name": "t1",
+     "parent": "t0"
+    },
+    {
+     "name": "t5",
+     "parent": "t0"
+    },
+    {
+     "name": "t4",
+     "parent": "t0"
+    },
+    {
+     "name": "t3",
+     "parent": "t1"
+    },
+    {
+     "name": "t0"
+    }
+   ],
+   "start": "t6"
+  }
+ ],
+ "expected": [
+  [
+   "t3",
+   "t2",
+   "t0"
+  ],
+  [
+   "t0"
+  ],
+  [
+   "t0"
+  ],
+  [
+   "t1",
+   "t0"
+  ],
+  [
+   "t6",
+   "t5",
+   "t0"
+  ]
+ ],
+ "source": "PROMPT = \"`entries` is a list of dicts, each with a \\\"name\\\" (str, unique) and an optional \\\"parent\\\" (str, the name of another entry; absent for roots). `start` is a registered name. Build tally.Registry(entries). Return the list of names from `start` up through its parent, grandparent, and so on to the root (start first).\"\n\ndef make_case(rng):\n    n = rng.randint(2, 7)\n    entries = [{\"name\": \"t0\"}]\n    for i in range(1, n):\n        entries.append({\"name\": \"t%d\" % i, \"parent\": \"t%d\" % rng.randint(0, i - 1)})\n    rng.shuffle(entries)\n    return {\"entries\": entries, \"start\": \"t%d\" % rng.randint(0, n - 1)}\n\ndef reference(entries, start):\n    d = {e[\"name\"]: e.get(\"parent\") for e in entries}\n    out = [start]\n    while d[out[-1]] is not None:\n        out.append(d[out[-1]])\n    return out\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(entries, start):\n    r = tally.Registry(entries)\n    out = [start]\n    p = r.lookup(start).get(\"parent\")\n    while p is not None:\n        out.append(p)\n        p = r.lookup(p).get(\"parent\")\n    return out\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(entries, start):\n    r = tally.Registry(entries)\n    out = [start]\n    p = r.lookup(start).get(\"parent\")\n    while p is not None:\n        out.append(p)\n        p = r.lookup(p).get(\"parent\")\n    return out\n"
+}

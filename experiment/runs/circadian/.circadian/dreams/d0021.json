@@ -1,0 +1,115 @@
+{
+ "id": "d0021",
+ "day": 1,
+ "theme": "Ledger positions are 1-based",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"id\" (str) and \"score\" (int). `target` is an id string, which may or may not be present (ids are unique). Build tally.Ledger(rows). Return the ordinal number of the record with that id, counting the first record as 1, or None if there is no such record.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "id": "q0",
+     "score": 96
+    },
+    {
+     "id": "q1",
+     "score": 22
+    },
+    {
+     "id": "q2",
+     "score": 29
+    },
+    {
+     "id": "q3",
+     "score": 47
+    }
+   ],
+   "target": "q0"
+  },
+  {
+   "rows": [
+    {
+     "id": "q0",
+     "score": 89
+    },
+    {
+     "id": "q1",
+     "score": 88
+    },
+    {
+     "id": "q2",
+     "score": 51
+    }
+   ],
+   "target": "q1"
+  },
+  {
+   "rows": [
+    {
+     "id": "q0",
+     "score": 3
+    },
+    {
+     "id": "q1",
+     "score": 63
+    },
+    {
+     "id": "q2",
+     "score": 26
+    }
+   ],
+   "target": "q2"
+  },
+  {
+   "rows": [
+    {
+     "id": "q0",
+     "score": 73
+    },
+    {
+     "id": "q1",
+     "score": 11
+    },
+    {
+     "id": "q2",
+     "score": 73
+    },
+    {
+     "id": "q3",
+     "score": 33
+    }
+   ],
+   "target": "q2"
+  },
+  {
+   "rows": [
+    {
+     "id": "q0",
+     "score": 79
+    },
+    {
+     "id": "q1",
+     "score": 75
+    }
+   ],
+   "target": "q0"
+  }
+ ],
+ "expected": [
+  1,
+  2,
+  3,
+  3,
+  1
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"id\\\" (str) and \\\"score\\\" (int). `target` is an id string, which may or may not be present (ids are unique). Build tally.Ledger(rows). Return the ordinal number of the record with that id, counting the first record as 1, or None if there is no such record.\"\n\ndef make_case(rng):\n    rows = [{\"id\": \"q%d\" % i, \"score\": rng.randint(0, 99)} for i in range(rng.randint(2, 9))]\n    pool = [r[\"id\"] for r in rows] + [\"zz\"]\n    return {\"rows\": rows, \"target\": rng.choice(pool)}\n\ndef reference(rows, target):\n    for i, r in enumerate(rows):\n        if r[\"id\"] == target:\n            return i + 1\n    return None\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, target):\n    return tally.Ledger(rows).find(\"id\", target)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, target):\n    return tally.Ledger(rows).find(\"id\", target)\n"
+}

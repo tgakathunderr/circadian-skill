@@ -54,15 +54,29 @@ def find_home() -> Path:
 
 def load(home: Path, name: str, default):
     path = home / name
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        if name == "recalls.json":          # bookkeeping only: never let it block recall or record
+            return default
+        raise
 
 
 def save(home: Path, name: str, value) -> None:
     path = home / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{time.monotonic_ns()}.tmp")   # unique per writer
     tmp.write_text(json.dumps(value, indent=1), encoding="utf-8")
-    tmp.replace(path)
+    for attempt in range(20):
+        try:
+            tmp.replace(path)               # atomic; retried while another process holds the file
+            return
+        except PermissionError:
+            time.sleep(0.05 * (attempt + 1))
+    tmp.unlink(missing_ok=True)
+    raise SystemExit(f"circadian: could not write {path}; another process kept it locked")
 
 
 def lines(home: Path, name: str) -> list:
@@ -93,17 +107,22 @@ def words(text: str) -> set[str]:
 
 
 # ---------------------------------------------------------------- sandbox
-def library_files(home: Path) -> dict[str, str]:
-    """The project's libraries named at init, copied beside every run so checks use the real code."""
+def library_files(home: Path) -> dict[str, str | bytes]:
+    """The project's libraries named at init, copied beside every run so checks use the real code.
+
+    Source files and compiled ``.pyc`` files (sourceless libraries) are both supported."""
     state = load(home, "state.json", {})
     base = home.resolve().parent
     files = {}
     for name, rel in state.get("library", {}).items():
         path = (base / rel)
         if path.is_dir():
-            for f in sorted(path.rglob("*.py")):
-                if "__pycache__" not in f.parts:
-                    files[f"{name}/{f.relative_to(path).as_posix()}"] = f.read_text(encoding="utf-8")
+            for f in sorted(path.rglob("*")):
+                if f.suffix in (".py", ".pyc") and "__pycache__" not in f.parts:
+                    rel = f"{name}/{f.relative_to(path).as_posix()}"
+                    files[rel] = f.read_bytes() if f.suffix == ".pyc" else f.read_text(encoding="utf-8")
+        elif path.is_file() and path.suffix == ".pyc":
+            files[f"{name}.pyc"] = path.read_bytes()
         elif path.is_file():
             files[f"{name}.py"] = path.read_text(encoding="utf-8")
         else:
@@ -116,7 +135,7 @@ def helpers_module(cards: list[dict]) -> str:
     return ("\n\n\n".join(parts) + "\n") if parts else "# no helpers yet\n"
 
 
-def run(main: str, files: dict[str, str], read_back: str | None = None) -> tuple[int, str, str, str | None]:
+def run(main: str, files: dict[str, str | bytes], read_back: str | None = None) -> tuple[int, str, str, str | None]:
     """Run ``main`` in a fresh folder, isolated, with no environment variables (no secrets) and a time limit."""
     keep = ("PATH", "SYSTEMROOT", "SystemRoot", "TEMP", "TMP", "WINDIR")
     env = {k: v for k, v in os.environ.items() if k in keep}
@@ -126,7 +145,10 @@ def run(main: str, files: dict[str, str], read_back: str | None = None) -> tuple
         for name, text in {**files, "main.py": main}.items():
             target = folder / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+            if isinstance(text, bytes):
+                target.write_bytes(text)
+            else:
+                target.write_text(text, encoding="utf-8")
         try:
             proc = subprocess.run([sys.executable, "-I", "main.py"], cwd=folder, capture_output=True,
                                   text=True, timeout=TIMEOUT, env=env)

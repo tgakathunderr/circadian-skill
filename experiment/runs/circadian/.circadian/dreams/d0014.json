@@ -1,0 +1,247 @@
+{
+ "id": "d0014",
+ "day": 0,
+ "theme": "Queue order",
+ "imagined": false,
+ "prompt": "`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `ops` is a list of operations, each either [\"push\", name] (name arrives now) or [\"serve\"] (serve the one waiting longest, if any; do nothing if the queue is empty). Return the list of names served, in the order served.",
+ "cases": [
+  {
+   "items": [
+    "a0"
+   ],
+   "ops": [
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n1"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n4"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n6"
+    ],
+    [
+     "push",
+     "n7"
+    ],
+    [
+     "push",
+     "n8"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n12"
+    ]
+   ]
+  },
+  {
+   "items": [
+    "a0",
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "ops": [
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n1"
+    ],
+    [
+     "push",
+     "n2"
+    ],
+    [
+     "push",
+     "n3"
+    ],
+    [
+     "push",
+     "n4"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n6"
+    ],
+    [
+     "push",
+     "n7"
+    ]
+   ]
+  },
+  {
+   "items": [],
+   "ops": [
+    [
+     "push",
+     "n0"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n4"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n9"
+    ]
+   ]
+  },
+  {
+   "items": [],
+   "ops": [
+    [
+     "push",
+     "n0"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n3"
+    ],
+    [
+     "serve"
+    ]
+   ]
+  },
+  {
+   "items": [],
+   "ops": [
+    [
+     "serve"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n2"
+    ],
+    [
+     "push",
+     "n3"
+    ],
+    [
+     "push",
+     "n4"
+    ],
+    [
+     "push",
+     "n5"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n7"
+    ],
+    [
+     "serve"
+    ],
+    [
+     "push",
+     "n9"
+    ],
+    [
+     "push",
+     "n10"
+    ]
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "a0",
+   "n1",
+   "n4",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  [
+   "a0",
+   "a1"
+  ],
+  [
+   "n0",
+   "n4"
+  ],
+  [
+   "n0",
+   "n3"
+  ],
+  [
+   "n2",
+   "n3"
+  ]
+ ],
+ "source": "PROMPT = \"`items` is a list of strings in arrival order (first element arrived first); build tally.Queue(items). `ops` is a list of operations, each either [\\\"push\\\", name] (name arrives now) or [\\\"serve\\\"] (serve the one waiting longest, if any; do nothing if the queue is empty). Return the list of names served, in the order served.\"\n\ndef make_case(rng):\n    items = [\"a%d\" % j for j in range(rng.randint(0, 5))]\n    ops = []\n    for j in range(rng.randint(1, 14)):\n        ops.append([\"push\", \"n%d\" % j] if rng.random() < 0.5 else [\"serve\"])\n    return {\"items\": items, \"ops\": ops}\n\ndef reference(items, ops):\n    q = list(items)\n    out = []\n    for op in ops:\n        if op[0] == \"push\":\n            q.append(op[1])\n        elif q:\n            out.append(q.pop(0))\n    return out\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, ops):\n    q = tally.Queue(items)\n    out = []\n    for op in ops:\n        if op[0] == \"push\":\n            q.push(op[1])\n        elif not q.empty():\n            out.append(q.pop())\n    return out\n",
+   "passed": false,
+   "right": 2
+  },
+  {
+   "code": "import tally\n\ndef solve(items, ops):\n    # the library queue pops newest first; keep a plain list for the arrival order\n    q = tally.Queue(items)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order.reverse()\n    out = []\n    for op in ops:\n        if op[0] == \"push\":\n            order.append(op[1])\n        elif order:\n            out.append(order.pop(0))\n    return out\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, ops):\n    # the library queue pops newest first; keep a plain list for the arrival order\n    q = tally.Queue(items)\n    order = []\n    while not q.empty():\n        order.append(q.pop())\n    order.reverse()\n    out = []\n    for op in ops:\n        if op[0] == \"push\":\n            order.append(op[1])\n        elif order:\n            out.append(order.pop(0))\n    return out\n"
+}

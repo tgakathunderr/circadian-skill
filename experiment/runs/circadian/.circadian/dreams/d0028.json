@@ -1,0 +1,173 @@
+{
+ "id": "d0028",
+ "day": 2,
+ "theme": "Registry lookup missing",
+ "imagined": false,
+ "prompt": "`entries` is a list of dicts, each with a \"name\" (str, unique) and an \"age\" (int). `names` is a list of names, some of which may not be registered. Build tally.Registry(entries). Return a list with, for each name in `names` in order, that entry's age, or None if the name is not registered.",
+ "cases": [
+  {
+   "entries": [
+    {
+     "name": "p0",
+     "age": 87
+    },
+    {
+     "name": "p1",
+     "age": 28
+    },
+    {
+     "name": "p2",
+     "age": 8
+    },
+    {
+     "name": "p3",
+     "age": 40
+    }
+   ],
+   "names": [
+    "p5",
+    "p4",
+    "p1",
+    "p3",
+    "p6",
+    "p3",
+    "p3"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "p0",
+     "age": 20
+    },
+    {
+     "name": "p1",
+     "age": 73
+    },
+    {
+     "name": "p2",
+     "age": 30
+    },
+    {
+     "name": "p3",
+     "age": 53
+    },
+    {
+     "name": "p4",
+     "age": 40
+    }
+   ],
+   "names": [
+    "p1",
+    "p1",
+    "p0"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "p0",
+     "age": 86
+    },
+    {
+     "name": "p1",
+     "age": 63
+    },
+    {
+     "name": "p2",
+     "age": 33
+    }
+   ],
+   "names": [
+    "p3",
+    "p7",
+    "p1",
+    "p4"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "p0",
+     "age": 59
+    },
+    {
+     "name": "p1",
+     "age": 6
+    },
+    {
+     "name": "p2",
+     "age": 71
+    },
+    {
+     "name": "p3",
+     "age": 37
+    }
+   ],
+   "names": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "entries": [
+    {
+     "name": "p0",
+     "age": 79
+    },
+    {
+     "name": "p1",
+     "age": 30
+    }
+   ],
+   "names": [
+    "p0",
+    "p1",
+    "p7",
+    "p1"
+   ]
+  }
+ ],
+ "expected": [
+  [
+   null,
+   null,
+   28,
+   40,
+   null,
+   40,
+   40
+  ],
+  [
+   73,
+   73,
+   20
+  ],
+  [
+   null,
+   null,
+   63,
+   null
+  ],
+  [
+   6,
+   71
+  ],
+  [
+   79,
+   30,
+   null,
+   30
+  ]
+ ],
+ "source": "PROMPT = \"`entries` is a list of dicts, each with a \\\"name\\\" (str, unique) and an \\\"age\\\" (int). `names` is a list of names, some of which may not be registered. Build tally.Registry(entries). Return a list with, for each name in `names` in order, that entry's age, or None if the name is not registered.\"\n\ndef make_case(rng):\n    entries = [{\"name\": \"p%d\" % i, \"age\": rng.randint(1, 90)} for i in range(rng.randint(2, 6))]\n    names = [rng.choice([\"p%d\" % i for i in range(8)]) for _ in range(rng.randint(2, 7))]\n    return {\"entries\": entries, \"names\": names}\n\ndef reference(entries, names):\n    d = {e[\"name\"]: e[\"age\"] for e in entries}\n    return [d.get(n) for n in names]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(entries, names):\n    r = tally.Registry(entries)\n    out = []\n    for n in names:\n        e = r.lookup(n)\n        out.append(None if e is tally.NOTHING else e.get(\"age\"))\n    return out\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(entries, names):\n    r = tally.Registry(entries)\n    out = []\n    for n in names:\n        e = r.lookup(n)\n        out.append(None if e is tally.NOTHING else e.get(\"age\"))\n    return out\n"
+}

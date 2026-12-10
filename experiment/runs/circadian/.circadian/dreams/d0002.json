@@ -1,0 +1,205 @@
+{
+ "id": "d0002",
+ "day": 0,
+ "theme": "Ledger positions",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"city\" (str) and \"temp\" (int); build tally.Ledger(rows). `a` and `b` are ints with 0 <= a <= b <= len(rows). Return the list of \"city\" values of the rows at indexes a, a+1, ..., b-1 (the plain Python slice rows[a:b]), in order.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "city": "c40",
+     "temp": 14
+    },
+    {
+     "city": "c84",
+     "temp": 8
+    },
+    {
+     "city": "c74",
+     "temp": 5
+    },
+    {
+     "city": "c18",
+     "temp": -8
+    },
+    {
+     "city": "c48",
+     "temp": 1
+    },
+    {
+     "city": "c86",
+     "temp": 32
+    },
+    {
+     "city": "c95",
+     "temp": 33
+    }
+   ],
+   "a": 4,
+   "b": 5
+  },
+  {
+   "rows": [
+    {
+     "city": "c3",
+     "temp": 1
+    },
+    {
+     "city": "c95",
+     "temp": -7
+    },
+    {
+     "city": "c15",
+     "temp": 39
+    },
+    {
+     "city": "c91",
+     "temp": 24
+    },
+    {
+     "city": "c34",
+     "temp": 16
+    },
+    {
+     "city": "c56",
+     "temp": 11
+    },
+    {
+     "city": "c86",
+     "temp": 32
+    },
+    {
+     "city": "c57",
+     "temp": 9
+    },
+    {
+     "city": "c97",
+     "temp": -6
+    },
+    {
+     "city": "c28",
+     "temp": 32
+    }
+   ],
+   "a": 0,
+   "b": 0
+  },
+  {
+   "rows": [
+    {
+     "city": "c82",
+     "temp": -10
+    },
+    {
+     "city": "c37",
+     "temp": 15
+    },
+    {
+     "city": "c95",
+     "temp": -4
+    },
+    {
+     "city": "c11",
+     "temp": -9
+    },
+    {
+     "city": "c80",
+     "temp": 14
+    },
+    {
+     "city": "c42",
+     "temp": 18
+    }
+   ],
+   "a": 5,
+   "b": 6
+  },
+  {
+   "rows": [
+    {
+     "city": "c45",
+     "temp": -6
+    },
+    {
+     "city": "c53",
+     "temp": 1
+    }
+   ],
+   "a": 2,
+   "b": 2
+  },
+  {
+   "rows": [
+    {
+     "city": "c63",
+     "temp": 27
+    },
+    {
+     "city": "c69",
+     "temp": 2
+    },
+    {
+     "city": "c92",
+     "temp": 13
+    },
+    {
+     "city": "c31",
+     "temp": 3
+    },
+    {
+     "city": "c34",
+     "temp": -1
+    },
+    {
+     "city": "c68",
+     "temp": 25
+    },
+    {
+     "city": "c57",
+     "temp": 33
+    },
+    {
+     "city": "c24",
+     "temp": 19
+    },
+    {
+     "city": "c62",
+     "temp": 36
+    },
+    {
+     "city": "c80",
+     "temp": 33
+    }
+   ],
+   "a": 10,
+   "b": 10
+  }
+ ],
+ "expected": [
+  [
+   "c48"
+  ],
+  [],
+  [
+   "c42"
+  ],
+  [],
+  []
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"city\\\" (str) and \\\"temp\\\" (int); build tally.Ledger(rows). `a` and `b` are ints with 0 <= a <= b <= len(rows). Return the list of \\\"city\\\" values of the rows at indexes a, a+1, ..., b-1 (the plain Python slice rows[a:b]), in order.\"\n\ndef make_case(rng):\n    n = rng.randint(2, 12)\n    rows = [{\"city\": \"c%d\" % rng.randint(0, 99), \"temp\": rng.randint(-10, 40)} for _ in range(n)]\n    a = rng.randint(0, n)\n    b = rng.randint(a, n)\n    return {\"rows\": rows, \"a\": a, \"b\": b}\n\ndef reference(rows, a, b):\n    return [r[\"city\"] for r in rows[a:b]]\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, a, b):\n    led = tally.Ledger(rows)\n    return [r[\"city\"] for r in led.window(a, b)]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\n\ndef solve(rows, a, b):\n    if a >= b:\n        return []\n    led = tally.Ledger(rows)\n    return [r[\"city\"] for r in led.window(a + 1, b)]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, a, b):\n    if a >= b:\n        return []\n    led = tally.Ledger(rows)\n    return [r[\"city\"] for r in led.window(a + 1, b)]\n"
+}

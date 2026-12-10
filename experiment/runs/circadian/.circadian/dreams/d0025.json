@@ -1,0 +1,112 @@
+{
+ "id": "d0025",
+ "day": 2,
+ "theme": "Bag add remove",
+ "imagined": false,
+ "prompt": "`stock` is a dict mapping fruit name (str) to a non-negative int. `sold` is a list of fruit names, one entry per unit sold (names may repeat or be absent from stock). Build tally.Bag(stock), remove one unit per sold entry, and return the sorted list of fruits that still have at least one unit.",
+ "cases": [
+  {
+   "stock": {
+    "lime": 0,
+    "fig": 4,
+    "plum": 1
+   },
+   "sold": [
+    "plum",
+    "lime",
+    "fig",
+    "lime",
+    "pear",
+    "pear",
+    "plum",
+    "pear",
+    "lime"
+   ]
+  },
+  {
+   "stock": {
+    "kiwi": 0,
+    "pear": 4,
+    "lime": 4
+   },
+   "sold": [
+    "pear",
+    "fig",
+    "pear",
+    "fig"
+   ]
+  },
+  {
+   "stock": {
+    "lime": 4,
+    "fig": 0
+   },
+   "sold": [
+    "lime",
+    "plum"
+   ]
+  },
+  {
+   "stock": {
+    "plum": 1,
+    "fig": 1,
+    "pear": 4,
+    "kiwi": 3,
+    "lime": 0
+   },
+   "sold": [
+    "plum",
+    "pear",
+    "fig",
+    "pear",
+    "lime",
+    "kiwi"
+   ]
+  },
+  {
+   "stock": {
+    "plum": 0,
+    "fig": 2
+   },
+   "sold": [
+    "lime",
+    "kiwi",
+    "kiwi",
+    "lime",
+    "lime",
+    "kiwi",
+    "fig",
+    "pear",
+    "pear",
+    "fig"
+   ]
+  }
+ ],
+ "expected": [
+  [
+   "fig"
+  ],
+  [
+   "lime",
+   "pear"
+  ],
+  [
+   "lime"
+  ],
+  [
+   "kiwi",
+   "pear"
+  ],
+  []
+ ],
+ "source": "PROMPT = \"`stock` is a dict mapping fruit name (str) to a non-negative int. `sold` is a list of fruit names, one entry per unit sold (names may repeat or be absent from stock). Build tally.Bag(stock), remove one unit per sold entry, and return the sorted list of fruits that still have at least one unit.\"\n\ndef make_case(rng):\n    names = [\"fig\", \"plum\", \"kiwi\", \"lime\", \"pear\"]\n    stock = {k: rng.randint(0, 4) for k in rng.sample(names, rng.randint(2, 5))}\n    sold = [rng.choice(names) for _ in range(rng.randint(1, 12))]\n    return {\"stock\": stock, \"sold\": sold}\n\ndef reference(stock, sold):\n    c = dict(stock)\n    for s in sold:\n        c[s] = max(0, c.get(s, 0) - 1)\n    return sorted(k for k, v in c.items() if v > 0)\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(stock, sold):\n    b = tally.Bag(stock)\n    for s in sold:\n        b = b.remove(s, 1)\n    return b.items()\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(stock, sold):\n    b = tally.Bag(stock)\n    for s in sold:\n        b = b.remove(s, 1)\n    return b.items()\n"
+}

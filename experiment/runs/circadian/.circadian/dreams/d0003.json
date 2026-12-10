@@ -1,0 +1,180 @@
+{
+ "id": "d0003",
+ "day": 0,
+ "theme": "Ledger positions",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"book\" (str) and \"pages\" (int); build tally.Ledger(rows). `title` is a str. Return the index (0 = first row of `rows`) of the first row whose \"book\" equals `title`, or -1 if there is none.",
+ "cases": [
+  {
+   "rows": [
+    {
+     "book": "b2",
+     "pages": 408
+    },
+    {
+     "book": "b6",
+     "pages": 461
+    },
+    {
+     "book": "b6",
+     "pages": 308
+    },
+    {
+     "book": "b4",
+     "pages": 17
+    },
+    {
+     "book": "b0",
+     "pages": 24
+    },
+    {
+     "book": "b5",
+     "pages": 434
+    },
+    {
+     "book": "b1",
+     "pages": 172
+    },
+    {
+     "book": "b4",
+     "pages": 247
+    }
+   ],
+   "title": "b3"
+  },
+  {
+   "rows": [
+    {
+     "book": "b6",
+     "pages": 87
+    },
+    {
+     "book": "b0",
+     "pages": 66
+    },
+    {
+     "book": "b0",
+     "pages": 440
+    },
+    {
+     "book": "b3",
+     "pages": 256
+    }
+   ],
+   "title": "b0"
+  },
+  {
+   "rows": [
+    {
+     "book": "b2",
+     "pages": 94
+    },
+    {
+     "book": "b2",
+     "pages": 479
+    },
+    {
+     "book": "b1",
+     "pages": 171
+    },
+    {
+     "book": "b6",
+     "pages": 78
+    },
+    {
+     "book": "b2",
+     "pages": 21
+    }
+   ],
+   "title": "b1"
+  },
+  {
+   "rows": [
+    {
+     "book": "b0",
+     "pages": 380
+    },
+    {
+     "book": "b3",
+     "pages": 10
+    },
+    {
+     "book": "b0",
+     "pages": 473
+    },
+    {
+     "book": "b6",
+     "pages": 78
+    },
+    {
+     "book": "b2",
+     "pages": 58
+    },
+    {
+     "book": "b0",
+     "pages": 186
+    },
+    {
+     "book": "b1",
+     "pages": 263
+    },
+    {
+     "book": "b6",
+     "pages": 151
+    },
+    {
+     "book": "b3",
+     "pages": 307
+    }
+   ],
+   "title": "b8"
+  },
+  {
+   "rows": [
+    {
+     "book": "b0",
+     "pages": 362
+    },
+    {
+     "book": "b3",
+     "pages": 488
+    },
+    {
+     "book": "b3",
+     "pages": 15
+    },
+    {
+     "book": "b6",
+     "pages": 328
+    },
+    {
+     "book": "b1",
+     "pages": 284
+    }
+   ],
+   "title": "b2"
+  }
+ ],
+ "expected": [
+  -1,
+  1,
+  2,
+  -1,
+  -1
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"book\\\" (str) and \\\"pages\\\" (int); build tally.Ledger(rows). `title` is a str. Return the index (0 = first row of `rows`) of the first row whose \\\"book\\\" equals `title`, or -1 if there is none.\"\n\ndef make_case(rng):\n    n = rng.randint(2, 12)\n    rows = [{\"book\": \"b%d\" % rng.randint(0, 6), \"pages\": rng.randint(10, 500)} for _ in range(n)]\n    return {\"rows\": rows, \"title\": \"b%d\" % rng.randint(0, 8)}\n\ndef reference(rows, title):\n    for i, r in enumerate(rows):\n        if r[\"book\"] == title:\n            return i\n    return -1\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(rows, title):\n    led = tally.Ledger(rows)\n    p = led.find(\"book\", title)\n    return -1 if p is None else p\n",
+   "passed": false,
+   "right": 3
+  },
+  {
+   "code": "import tally\n\ndef solve(rows, title):\n    led = tally.Ledger(rows)\n    p = led.find(\"book\", title)\n    return -1 if p is None else p - 1\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(rows, title):\n    led = tally.Ledger(rows)\n    p = led.find(\"book\", title)\n    return -1 if p is None else p - 1\n"
+}

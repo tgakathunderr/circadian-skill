@@ -1,0 +1,191 @@
+{
+ "id": "d0016",
+ "day": 1,
+ "theme": "Inventory money is integer cents",
+ "imagined": false,
+ "prompt": "`items` is a list of dicts with keys \"sku\" (str), \"qty\" (int) and \"price\" (unit price in dollars, at most 2 decimals). `threshold` is an int. Build tally.Inventory(items). Return, in dollars rounded to 2 decimals, the combined stock value of the skus whose quantity is below `threshold`.",
+ "cases": [
+  {
+   "items": [
+    {
+     "sku": "S0",
+     "qty": 16,
+     "price": 84.06
+    },
+    {
+     "sku": "S1",
+     "qty": 18,
+     "price": 7.32
+    },
+    {
+     "sku": "S2",
+     "qty": 5,
+     "price": 90.5
+    },
+    {
+     "sku": "S3",
+     "qty": 13,
+     "price": 66.97
+    },
+    {
+     "sku": "S4",
+     "qty": 23,
+     "price": 52.86
+    },
+    {
+     "sku": "S5",
+     "qty": 11,
+     "price": 73.4
+    }
+   ],
+   "threshold": 24
+  },
+  {
+   "items": [
+    {
+     "sku": "S0",
+     "qty": 20,
+     "price": 22.51
+    },
+    {
+     "sku": "S1",
+     "qty": 9,
+     "price": 63.27
+    },
+    {
+     "sku": "S2",
+     "qty": 17,
+     "price": 33.68
+    },
+    {
+     "sku": "S3",
+     "qty": 14,
+     "price": 19.74
+    },
+    {
+     "sku": "S4",
+     "qty": 9,
+     "price": 65.45
+    },
+    {
+     "sku": "S5",
+     "qty": 7,
+     "price": 61.21
+    },
+    {
+     "sku": "S6",
+     "qty": 5,
+     "price": 60.73
+    }
+   ],
+   "threshold": 20
+  },
+  {
+   "items": [
+    {
+     "sku": "S0",
+     "qty": 6,
+     "price": 80.83
+    },
+    {
+     "sku": "S1",
+     "qty": 14,
+     "price": 64.4
+    },
+    {
+     "sku": "S2",
+     "qty": 29,
+     "price": 1.98
+    },
+    {
+     "sku": "S3",
+     "qty": 16,
+     "price": 41.62
+    }
+   ],
+   "threshold": 12
+  },
+  {
+   "items": [
+    {
+     "sku": "S0",
+     "qty": 6,
+     "price": 89.17
+    },
+    {
+     "sku": "S1",
+     "qty": 6,
+     "price": 35.9
+    },
+    {
+     "sku": "S2",
+     "qty": 5,
+     "price": 76.26
+    }
+   ],
+   "threshold": 6
+  },
+  {
+   "items": [
+    {
+     "sku": "S0",
+     "qty": 22,
+     "price": 45.53
+    },
+    {
+     "sku": "S1",
+     "qty": 24,
+     "price": 25.09
+    },
+    {
+     "sku": "S2",
+     "qty": 29,
+     "price": 85.86
+    },
+    {
+     "sku": "S3",
+     "qty": 14,
+     "price": 17.36
+    },
+    {
+     "sku": "S4",
+     "qty": 5,
+     "price": 71.13
+    },
+    {
+     "sku": "S5",
+     "qty": 23,
+     "price": 79.38
+    },
+    {
+     "sku": "S6",
+     "qty": 29,
+     "price": 32.33
+    },
+    {
+     "sku": "S7",
+     "qty": 2,
+     "price": 48.3
+    }
+   ],
+   "threshold": 23
+  }
+ ],
+ "expected": [
+  4823.01,
+  2739.52,
+  484.98,
+  381.3,
+  1696.95
+ ],
+ "source": "PROMPT = \"`items` is a list of dicts with keys \\\"sku\\\" (str), \\\"qty\\\" (int) and \\\"price\\\" (unit price in dollars, at most 2 decimals). `threshold` is an int. Build tally.Inventory(items). Return, in dollars rounded to 2 decimals, the combined stock value of the skus whose quantity is below `threshold`.\"\n\ndef make_case(rng):\n    items = [{\"sku\": \"S%d\" % i, \"qty\": rng.randint(0, 30), \"price\": rng.randint(100, 9999) / 100} for i in range(rng.randint(3, 8))]\n    return {\"items\": items, \"threshold\": rng.randint(5, 25)}\n\ndef reference(items, threshold):\n    total_cents = sum(it[\"qty\"] * round(it[\"price\"] * 100) for it in items if it[\"qty\"] < threshold)\n    return round(total_cents / 100, 2)\n",
+ "attempts": [
+  {
+   "code": "import tally\n\ndef solve(items, threshold):\n    inv = tally.Inventory(items)\n    cents = sum(inv.value(s) for s in inv.skus() if inv.quantity(s) < threshold)\n    return round(cents / 100, 2)\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\n\ndef solve(items, threshold):\n    inv = tally.Inventory(items)\n    cents = sum(inv.value(s) for s in inv.skus() if inv.quantity(s) < threshold)\n    return round(cents / 100, 2)\n"
+}

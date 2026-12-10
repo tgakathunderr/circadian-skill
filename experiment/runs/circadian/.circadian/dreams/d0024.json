@@ -1,0 +1,210 @@
+{
+ "id": "d0024",
+ "day": 2,
+ "theme": "Bag add remove",
+ "imagined": false,
+ "prompt": "`counts` is a dict mapping item (str) to a non-negative int. `ops` is a list of [kind, item, n] where kind is \"add\" or \"remove\". Build tally.Bag(counts), apply the ops in order, and return the total number of units left (the sum of all counts).",
+ "cases": [
+  {
+   "counts": {
+    "gear": 3,
+    "nut": 5,
+    "pin": 3,
+    "bolt": 6
+   },
+   "ops": [
+    [
+     "add",
+     "gear",
+     4
+    ],
+    [
+     "remove",
+     "bolt",
+     4
+    ],
+    [
+     "add",
+     "pin",
+     1
+    ],
+    [
+     "add",
+     "pin",
+     3
+    ],
+    [
+     "remove",
+     "nut",
+     2
+    ]
+   ]
+  },
+  {
+   "counts": {
+    "bolt": 3,
+    "gear": 3,
+    "pin": 6
+   },
+   "ops": [
+    [
+     "add",
+     "nut",
+     2
+    ],
+    [
+     "add",
+     "bolt",
+     5
+    ],
+    [
+     "add",
+     "nut",
+     3
+    ],
+    [
+     "remove",
+     "bolt",
+     1
+    ],
+    [
+     "remove",
+     "gear",
+     3
+    ],
+    [
+     "remove",
+     "gear",
+     3
+    ],
+    [
+     "add",
+     "pin",
+     3
+    ]
+   ]
+  },
+  {
+   "counts": {
+    "gear": 4,
+    "pin": 5,
+    "bolt": 2,
+    "nut": 0
+   },
+   "ops": [
+    [
+     "remove",
+     "nut",
+     1
+    ],
+    [
+     "add",
+     "pin",
+     4
+    ]
+   ]
+  },
+  {
+   "counts": {
+    "nut": 1,
+    "bolt": 0
+   },
+   "ops": [
+    [
+     "remove",
+     "pin",
+     3
+    ],
+    [
+     "remove",
+     "bolt",
+     1
+    ],
+    [
+     "remove",
+     "gear",
+     1
+    ],
+    [
+     "add",
+     "nut",
+     3
+    ],
+    [
+     "remove",
+     "gear",
+     1
+    ],
+    [
+     "remove",
+     "nut",
+     1
+    ],
+    [
+     "remove",
+     "gear",
+     4
+    ]
+   ]
+  },
+  {
+   "counts": {
+    "gear": 5
+   },
+   "ops": [
+    [
+     "add",
+     "nut",
+     1
+    ],
+    [
+     "remove",
+     "bolt",
+     1
+    ],
+    [
+     "remove",
+     "nut",
+     1
+    ],
+    [
+     "remove",
+     "bolt",
+     5
+    ],
+    [
+     "add",
+     "pin",
+     2
+    ],
+    [
+     "add",
+     "nut",
+     5
+    ],
+    [
+     "add",
+     "pin",
+     2
+    ]
+   ]
+  }
+ ],
+ "expected": [
+  19,
+  21,
+  15,
+  3,
+  14
+ ],
+ "source": "PROMPT = \"`counts` is a dict mapping item (str) to a non-negative int. `ops` is a list of [kind, item, n] where kind is \\\"add\\\" or \\\"remove\\\". Build tally.Bag(counts), apply the ops in order, and return the total number of units left (the sum of all counts).\"\n\ndef make_case(rng):\n    names = [\"nut\", \"bolt\", \"gear\", \"pin\"]\n    counts = {k: rng.randint(0, 6) for k in rng.sample(names, rng.randint(1, 4))}\n    ops = [[rng.choice([\"add\", \"remove\"]), rng.choice(names), rng.randint(1, 5)] for _ in range(rng.randint(2, 7))]\n    return {\"counts\": counts, \"ops\": ops}\n\ndef reference(counts, ops):\n    c = dict(counts)\n    for kind, item, n in ops:\n        if kind == \"add\":\n            c[item] = c.get(item, 0) + n\n        else:\n            c[item] = max(0, c.get(item, 0) - n)\n    return sum(c.values())\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(counts, ops):\n    b = tally.Bag(counts)\n    for kind, item, n in ops:\n        b = b.add(item, n) if kind == \"add\" else b.remove(item, n)\n    return b.total()\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(counts, ops):\n    b = tally.Bag(counts)\n    for kind, item, n in ops:\n        b = b.add(item, n) if kind == \"add\" else b.remove(item, n)\n    return b.total()\n"
+}

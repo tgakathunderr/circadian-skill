@@ -1,0 +1,95 @@
+{
+ "id": "d0027",
+ "day": 2,
+ "theme": "Bag add remove",
+ "imagined": false,
+ "prompt": "`counts` is a dict mapping item (str) to a non-negative int. `want` is a dict mapping item to a requested int (items may be absent from `counts`). Build tally.Bag(counts). Fulfil the requests one item at a time in the order of `want`: for each item, take min(requested, available) units out of the bag. Return a list [filled, shortfall] where filled is the total units actually taken and shortfall the total units that could not be supplied.",
+ "cases": [
+  {
+   "counts": {
+    "elm": 7,
+    "ash": 4,
+    "fir": 1
+   },
+   "want": {
+    "ash": 4
+   }
+  },
+  {
+   "counts": {
+    "oak": 0,
+    "yew": 6,
+    "elm": 0
+   },
+   "want": {
+    "oak": 9
+   }
+  },
+  {
+   "counts": {
+    "yew": 6,
+    "elm": 6,
+    "ash": 5
+   },
+   "want": {
+    "elm": 3
+   }
+  },
+  {
+   "counts": {
+    "oak": 4,
+    "yew": 6,
+    "ash": 0
+   },
+   "want": {
+    "ash": 7,
+    "fir": 2,
+    "elm": 9
+   }
+  },
+  {
+   "counts": {
+    "elm": 6,
+    "ash": 0
+   },
+   "want": {
+    "ash": 4,
+    "yew": 9,
+    "elm": 7,
+    "oak": 4
+   }
+  }
+ ],
+ "expected": [
+  [
+   4,
+   0
+  ],
+  [
+   0,
+   9
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   0,
+   18
+  ],
+  [
+   6,
+   18
+  ]
+ ],
+ "source": "PROMPT = \"`counts` is a dict mapping item (str) to a non-negative int. `want` is a dict mapping item to a requested int (items may be absent from `counts`). Build tally.Bag(counts). Fulfil the requests one item at a time in the order of `want`: for each item, take min(requested, available) units out of the bag. Return a list [filled, shortfall] where filled is the total units actually taken and shortfall the total units that could not be supplied.\"\n\ndef make_case(rng):\n    names = [\"oak\", \"elm\", \"ash\", \"yew\", \"fir\"]\n    counts = {k: rng.randint(0, 7) for k in rng.sample(names, rng.randint(1, 5))}\n    want = {k: rng.randint(1, 9) for k in rng.sample(names, rng.randint(1, 4))}\n    return {\"counts\": counts, \"want\": want}\n\ndef reference(counts, want):\n    filled = short = 0\n    for k, n in want.items():\n        t = min(n, counts.get(k, 0))\n        filled += t\n        short += n - t\n    return [filled, short]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(counts, want):\n    bag = tally.Bag(counts)\n    filled = short = 0\n    for k, n in want.items():\n        t = min(n, bag.count(k))\n        bag = bag.remove(k, t)\n        filled += t\n        short += n - t\n    return [filled, short]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(counts, want):\n    bag = tally.Bag(counts)\n    filled = short = 0\n    for k, n in want.items():\n        t = min(n, bag.count(k))\n        bag = bag.remove(k, t)\n        filled += t\n        short += n - t\n    return [filled, short]\n"
+}

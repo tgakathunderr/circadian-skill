@@ -1,0 +1,176 @@
+{
+ "id": "d0001",
+ "day": 0,
+ "theme": "ledger",
+ "imagined": false,
+ "prompt": "`rows` is a list of dicts with keys \"name\" (str) and \"n\" (int). `i` is an int, 0 <= i < len(rows). Build tally.Ledger(rows) and return the \"name\" of the record at position `i` (0 is the first row of `rows`).",
+ "cases": [
+  {
+   "rows": [
+    {
+     "name": "w961",
+     "n": 31
+    },
+    {
+     "name": "w709",
+     "n": 18
+    },
+    {
+     "name": "w378",
+     "n": 19
+    }
+   ],
+   "i": 2
+  },
+  {
+   "rows": [
+    {
+     "name": "w597",
+     "n": 20
+    },
+    {
+     "name": "w994",
+     "n": 50
+    },
+    {
+     "name": "w812",
+     "n": 35
+    },
+    {
+     "name": "w139",
+     "n": 47
+    },
+    {
+     "name": "w922",
+     "n": 43
+    },
+    {
+     "name": "w663",
+     "n": 31
+    }
+   ],
+   "i": 4
+  },
+  {
+   "rows": [
+    {
+     "name": "w872",
+     "n": 1
+    },
+    {
+     "name": "w760",
+     "n": 23
+    },
+    {
+     "name": "w723",
+     "n": 12
+    }
+   ],
+   "i": 1
+  },
+  {
+   "rows": [
+    {
+     "name": "w461",
+     "n": 39
+    },
+    {
+     "name": "w924",
+     "n": 27
+    },
+    {
+     "name": "w523",
+     "n": 47
+    },
+    {
+     "name": "w83",
+     "n": 7
+    },
+    {
+     "name": "w943",
+     "n": 23
+    },
+    {
+     "name": "w432",
+     "n": 1
+    }
+   ],
+   "i": 0
+  },
+  {
+   "rows": [
+    {
+     "name": "w726",
+     "n": 16
+    },
+    {
+     "name": "w592",
+     "n": 31
+    },
+    {
+     "name": "w733",
+     "n": 25
+    },
+    {
+     "name": "w942",
+     "n": 42
+    },
+    {
+     "name": "w855",
+     "n": 16
+    },
+    {
+     "name": "w162",
+     "n": 23
+    },
+    {
+     "name": "w50",
+     "n": 14
+    }
+   ],
+   "i": 5
+  }
+ ],
+ "expected": [
+  "w378",
+  "w922",
+  "w760",
+  "w461",
+  "w162"
+ ],
+ "source": "PROMPT = \"`rows` is a list of dicts with keys \\\"name\\\" (str) and \\\"n\\\" (int). `i` is an int, 0 <= i < len(rows). Build tally.Ledger(rows) and return the \\\"name\\\" of the record at position `i` (0 is the first row of `rows`).\"\ndef make_case(rng):\n    rows = [{\"name\": \"w%d\" % rng.randint(0, 999), \"n\": rng.randint(1, 50)} for _ in range(rng.randint(2, 9))]\n    return {\"rows\": rows, \"i\": rng.randint(0, len(rows) - 1)}\ndef reference(rows, i):\n    return rows[i][\"name\"]\n",
+ "attempts": [
+  {
+   "code": "import tally\ndef solve(rows, i):\n    return tally.Ledger(rows).at(i)[\"name\"]\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, i):\n    L = tally.Ledger(rows)\n    out = {\"n\": len(rows), \"size\": L.size(), \"ids\": [r[\"name\"] for r in rows]}\n    for j in range(-1, len(rows) + 2):\n        try:\n            out[\"at%d\" % j] = L.at(j)[\"name\"]\n        except Exception as e:\n            out[\"at%d\" % j] = type(e).__name__\n    for a, b in [(0, 1), (0, 2), (1, 2), (1, 3), (0, len(rows)), (0, len(rows)+1)]:\n        try:\n            out[\"w%d_%d\" % (a, b)] = [r[\"name\"] for r in L.window(a, b)]\n        except Exception as e:\n            out[\"w%d_%d\" % (a, b)] = type(e).__name__\n    out[\"find\"] = [L.find(\"name\", r[\"name\"]) for r in rows]\n    out[\"findn\"] = L.find(\"name\", \"zzz\")\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, i):\n    L = tally.Ledger(rows)\n    n = len(rows)\n    out = {\"n\": n, \"size\": L.size()}\n    out[\"at\"] = [L.at(j)[\"name\"] == rows[j - 1][\"name\"] for j in range(1, n + 1)]\n    for a, b in [(1, 1), (1, 2), (2, 3), (1, n), (1, n + 1), (2, n + 1), (0, 1), (0, n)]:\n        try:\n            out[\"w%d_%d\" % (a, b)] = [r[\"name\"] for r in L.window(a, b)] == [r[\"name\"] for r in rows[a - 1:b]] or [r[\"name\"] for r in L.window(a, b)] == [r[\"name\"] for r in rows[a - 1:b - 1]]\n            out[\"wl%d_%d\" % (a, b)] = len(L.window(a, b))\n        except Exception as e:\n            out[\"w%d_%d\" % (a, b)] = type(e).__name__\n    out[\"find\"] = [L.find(\"name\", r[\"name\"]) for r in rows]\n    out[\"findn\"] = L.find(\"name\", \"zzz\")\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, i):\n    L = tally.Ledger(rows)\n    n = len(rows)\n    out = {\"n\": n, \"size\": L.size()}\n    out[\"at\"] = [L.at(j)[\"name\"] == rows[j - 1][\"name\"] for j in range(1, n + 1)]\n    for a, b in [(1, 1), (1, 2), (2, 3), (1, n), (1, n + 1), (2, n + 1), (0, 1), (0, n)]:\n        try:\n            out[\"w%d_%d\" % (a, b)] = [r[\"name\"] for r in L.window(a, b)] == [r[\"name\"] for r in rows[a - 1:b]] or [r[\"name\"] for r in L.window(a, b)] == [r[\"name\"] for r in rows[a - 1:b - 1]]\n            out[\"wl%d_%d\" % (a, b)] = len(L.window(a, b))\n        except Exception as e:\n            out[\"w%d_%d\" % (a, b)] = type(e).__name__\n    out[\"find\"] = [L.find(\"name\", r[\"name\"]) for r in rows]\n    out[\"findn\"] = L.find(\"name\", \"zzz\")\n    return str(out)\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, i):\n    L = tally.Ledger(rows)\n    n = len(rows)\n    f = [L.find(\"name\", r[\"name\"]) for r in rows]\n    return \"find=%s none=%s w0=%s\" % (f, L.find(\"name\", \"zzz\"), [type(e).__name__ for e in [_try(lambda: L.window(0, 1))]])\ndef _try(fn):\n    try:\n        return fn()\n    except Exception as e:\n        return e\n",
+   "passed": false,
+   "right": 0
+  },
+  {
+   "code": "import tally\ndef solve(rows, i):\n    return tally.Ledger(rows).at(i + 1)[\"name\"]\n",
+   "passed": true,
+   "right": 5
+  }
+ ],
+ "trusted": true,
+ "solution": "import tally\ndef solve(rows, i):\n    return tally.Ledger(rows).at(i + 1)[\"name\"]\n"
+}
